@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-19T12:22:55.471422+00:00",
+  "postalCode": "J4H",
+  "catalog": [
+    {
+      "key": "lait_2",
+      "name": "Lait 2%",
+      "family": "lait",
+      "baseUnit": "ml",
+      "offers": []
+    },
+    {
+      "key": "beurre",
+      "name": "Beurre salé",
+      "family": "beurre",
+      "baseUnit": "g",
+      "offers": []
+    },
+    {
+      "key": "cafe_moulu_starbucks",
+      "name": "Café moulu Starbucks",
+      "family": "cafe_moulu",
+      "baseUnit": "g",
+      "offers": []
+    },
+    {
+      "key": "cafe_moulu_lavazza",
+      "name": "Café moulu Lavazza",
+      "family": "cafe_moulu",
+      "baseUnit": "g",
+      "offers": []
+    },
+    {
+      "key": "pates",
+      "name": "Pâtes alimentaires",
+      "family": "pates",
+      "baseUnit": "g",
+      "offers": []
+    },
+    {
+      "key": "oeufs",
+      "name": "Œufs gros",
+      "family": "oeufs",
+      "baseUnit": "œuf",
+      "offers": []
+    },
+    {
+      "key": "papier_toilette",
+      "name": "Papier toilette",
+      "family": "papier_toilette",
+      "baseUnit": "rouleau",
+      "offers": []
+    }
+  ]
+}
