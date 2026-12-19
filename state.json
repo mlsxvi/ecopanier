@@ -85,7 +85,7 @@
       "id": "wk_1797714250114_tqz8r",
       "name": "Poulet cuisse",
       "normalizedKey": "poulet_cuisse",
-      "qty": 1,
+      "qty": 2,
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
       "purchased": false
@@ -127,14 +127,6 @@
       "updatedAt": "2026-12-19T20:57:14.675Z"
     },
     {
-      "id": "inv_1797713835049_1kud7",
-      "name": "Poulet cuisse",
-      "normalizedKey": "poulet_cuisse",
-      "qty": 1,
-      "unit": "unité",
-      "updatedAt": "2026-12-19T20:57:15.049Z"
-    },
-    {
       "id": "inv_1797713835457_lnzua",
       "name": "Œufs gros",
       "normalizedKey": "oeufs",
@@ -154,6 +146,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797714250114
+    "stateUpdatedAt": 1797714254508
   }
 }
