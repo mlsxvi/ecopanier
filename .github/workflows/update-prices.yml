@@ -2,7 +2,8 @@ name: Mise à jour des prix Québec
 
 on:
   schedule:
-    - cron: '0 12 * * *'
+    # Tous les jeudis à 12h00 UTC (7h00 hiver / 8h00 été au Québec)
+    - cron: '0 12 * * 4'
   workflow_dispatch:
 
 permissions:
@@ -21,10 +22,7 @@ jobs:
           python-version: '3.12'
 
       - name: Installer les dépendances
-        run: pip install requests playwright
-
-      - name: Installer Chromium pour Playwright
-        run: playwright install --with-deps chromium
+        run: pip install requests
 
       - name: Exécuter la collecte de prix
         run: python scripts/collect_prices.py
