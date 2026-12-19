@@ -53,6 +53,15 @@
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
       "purchased": false
+    },
+    {
+      "id": "wk_1797713740445_jh0ht",
+      "name": "Poulet cuisse",
+      "normalizedKey": "poulet_cuisse",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -72,6 +81,12 @@
       "id": "res_1797709238107_fu4k9",
       "name": "LAIT 1%",
       "normalizedKey": "lait_1",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797713740445_al0dn",
+      "name": "Poulet cuisse",
+      "normalizedKey": "poulet_cuisse",
       "targetUnitPrice": null
     }
   ],
@@ -104,6 +119,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713733386
+    "stateUpdatedAt": 1797713740445
   }
 }
