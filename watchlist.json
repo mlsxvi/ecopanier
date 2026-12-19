@@ -126,15 +126,6 @@
       "query": "SPAGHETTI",
       "defaultSize": 500,
       "defaultFormat": "500 g"
-    },
-    {
-      "key": "noix",
-      "name": "noix",
-      "family": "noix",
-      "baseUnit": "unité",
-      "query": "noix",
-      "defaultSize": 1,
-      "defaultFormat": "1 unité"
     }
   ]
 }
