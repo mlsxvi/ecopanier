@@ -16,7 +16,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797708415979_yigcv",
@@ -97,11 +97,19 @@
       "qty": 2,
       "unit": "brique",
       "updatedAt": "2026-12-19T18:27:39.051Z"
+    },
+    {
+      "id": "inv_1797710204176_0gdbj",
+      "name": "Poulet cuisse",
+      "normalizedKey": "poulet_cuisse",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T19:56:44.176Z"
     }
   ],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797710199187
+    "stateUpdatedAt": 1797710204176
   }
 }
