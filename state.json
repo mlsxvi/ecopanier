@@ -1,7 +1,7 @@
 {
   "week": [
     {
-      "id": "wk_1797683967097_3ez3q",
+      "id": "wk_1797704859051_bnfk0",
       "name": "Lait 2%",
       "normalizedKey": "lait_2",
       "qty": 1,
@@ -10,7 +10,7 @@
       "purchased": false
     },
     {
-      "id": "wk_1797683967097_snuc1",
+      "id": "wk_1797704859051_n0pgq",
       "name": "Café moulu Starbucks",
       "normalizedKey": "cafe_moulu_starbucks",
       "qty": 1,
@@ -19,7 +19,7 @@
       "purchased": false
     },
     {
-      "id": "wk_1797683967097_nknuf",
+      "id": "wk_1797704859051_qoxvg",
       "name": "Pâtes alimentaires",
       "normalizedKey": "pates",
       "qty": 2,
@@ -30,40 +30,57 @@
   ],
   "reserve": [
     {
-      "id": "res_1797683967097_9ktuy",
+      "id": "res_1797704859051_v2yqv",
       "name": "Lait 2%",
       "normalizedKey": "lait_2",
       "targetUnitPrice": 0.2
     },
     {
-      "id": "res_1797683967097_anfrt",
+      "id": "res_1797704859051_k6nqz",
       "name": "Beurre salé",
       "normalizedKey": "beurre",
       "targetUnitPrice": 1.15
     },
     {
-      "id": "res_1797683967097_lrr51",
+      "id": "res_1797704859051_9xp9h",
       "name": "Café moulu Lavazza",
       "normalizedKey": "cafe_moulu_lavazza",
       "targetUnitPrice": 2.3
     },
     {
-      "id": "res_1797683967097_v0aln",
+      "id": "res_1797704859051_41log",
       "name": "Pâtes alimentaires",
       "normalizedKey": "pates",
       "targetUnitPrice": 0.25
     },
     {
-      "id": "res_1797683967097_8dj76",
+      "id": "res_1797704859051_hcemz",
       "name": "Papier toilette",
       "normalizedKey": "papier_toilette",
       "targetUnitPrice": 0.65
     }
   ],
-  "inventory": [],
+  "inventory": [
+    {
+      "id": "inv_1797704859051_nqqge",
+      "name": "Œufs gros",
+      "normalizedKey": "oeufs",
+      "qty": 1,
+      "unit": "paquet",
+      "updatedAt": "2026-12-19T18:27:39.051Z"
+    },
+    {
+      "id": "inv_1797704859051_rsa2f",
+      "name": "Beurre salé",
+      "normalizedKey": "beurre",
+      "qty": 2,
+      "unit": "brique",
+      "updatedAt": "2026-12-19T18:27:39.051Z"
+    }
+  ],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797704844566
+    "stateUpdatedAt": 1797704859080
   }
 }
