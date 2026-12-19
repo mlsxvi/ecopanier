@@ -110,14 +110,6 @@
   ],
   "inventory": [
     {
-      "id": "inv_1797713833706_qxuea",
-      "name": "SPAGHETTI",
-      "normalizedKey": "spaghetti",
-      "qty": 1,
-      "unit": "unité",
-      "updatedAt": "2026-12-19T20:57:13.706Z"
-    },
-    {
       "id": "inv_1797713834675_0f33q",
       "name": "Poulet",
       "normalizedKey": "poulet",
@@ -161,6 +153,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797714202587
+    "stateUpdatedAt": 1797714227165
   }
 }
