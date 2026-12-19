@@ -1,15 +1,6 @@
 {
   "week": [
     {
-      "id": "wk_1797706659109_0uwf1",
-      "name": "aliment test",
-      "normalizedKey": "aliment_test",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1797706753044_4pztd",
       "name": "Testtt",
       "normalizedKey": "testtt",
@@ -84,6 +75,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797706753044
+    "stateUpdatedAt": 1797706756237
   }
 }
