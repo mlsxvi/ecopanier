@@ -66,8 +66,13 @@ def search_flipp(query, postal_code, locale):
         "postal_code": postal_code,
         "q": query,
     }
-    headers = {"User-Agent": "Mozilla/5.0"}
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://flipp.com/",
+    }
     resp = requests.get(FLIPP_SEARCH_URL, params=params, headers=headers, timeout=15)
+    print(f"  -> HTTP {resp.status_code} pour '{query}'")
     resp.raise_for_status()
     return resp.json().get("items", [])
 
@@ -84,19 +89,31 @@ def main():
     existing_by_key = {item["key"]: item for item in existing.get("catalog", [])}
     new_catalog = []
 
+    print(f"Démarrage collecte : {len(products)} produits | code postal={postal_code} | locale={locale}")
+
     for p in products:
         key = p["key"]
+        query = (p.get("query") or p.get("name") or "").strip()
         best_by_store = {}
 
+        if not query or len(query) > 80:
+            print(f"[IGNORE] '{key}' : requête invalide ou trop longue ({len(query)} car.)")
+            continue
+
+        print(f"Recherche '{query}' ({key})...")
         try:
-            items = search_flipp(p["query"], postal_code, locale)
+            items = search_flipp(query, postal_code, locale)
+            print(f"  -> {len(items)} résultat(s) brut(s) retourné(s) par Flipp")
         except Exception as e:
-            print(f"[AVERTISSEMENT] Échec recherche '{p['query']}': {e}")
+            print(f"[AVERTISSEMENT] Échec recherche '{query}': {e}")
             items = []
 
         for it in items:
-            store = match_banner(it.get("merchant_name"), banners)
+            merchant = it.get("merchant_name") or it.get("merchant")
+            store = match_banner(merchant, banners)
             price = it.get("current_price")
+            if price is None:
+                price = it.get("price")
             if not store or price is None:
                 continue
             try:
@@ -106,8 +123,10 @@ def main():
             if price_val <= 0:
                 continue
 
-            item_name = it.get("name") or ""
-            size, fmt = parse_size(item_name, p["baseUnit"], p["defaultSize"], p["defaultFormat"])
+            combined_text = " ".join(
+                str(x or "") for x in (it.get("name"), it.get("description"), it.get("post_price_text"))
+            )
+            size, fmt = parse_size(combined_text, p["baseUnit"], p["defaultSize"], p["defaultFormat"])
 
             offer = {
                 "store": store,
@@ -117,12 +136,12 @@ def main():
                 "onSale": True,
             }
 
-            # Garder le meilleur prix unitaire par magasin
             prev = best_by_store.get(store)
             if not prev or (offer["price"] / max(offer["size"], 1)) < (prev["price"] / max(prev["size"], 1)):
                 best_by_store[store] = offer
 
-        # Conserver les anciens prix réguliers ou circulaires si un magasin n'a rien retourné
+        print(f"  -> {len(best_by_store)} offre(s) retenue(s) pour '{key}' : {list(best_by_store.keys())}")
+
         prev_entry = existing_by_key.get(key, {})
         for old_offer in prev_entry.get("offers", []):
             st = old_offer.get("store")
