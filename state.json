@@ -1,42 +1,5 @@
 {
-  "week": [
-    {
-      "id": "wk_1797681067043_jv7i3",
-      "name": "Lait 2%",
-      "normalizedKey": "lait_2",
-      "qty": 1,
-      "source": "iphone",
-      "sourceLabel": "Rappels",
-      "purchased": false
-    },
-    {
-      "id": "wk_1797681067043_0lc34",
-      "name": "Café moulu Starbucks",
-      "normalizedKey": "cafe_moulu_starbucks",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
-      "id": "wk_1797681067043_22pt1",
-      "name": "Pâtes alimentaires",
-      "normalizedKey": "pates",
-      "qty": 2,
-      "source": "reserve",
-      "sourceLabel": "Liste produits",
-      "purchased": false
-    },
-    {
-      "id": "wk_1797684156764_cbic0",
-      "name": "Jus orange",
-      "normalizedKey": "jus_orange",
-      "qty": 1,
-      "source": "iphone",
-      "sourceLabel": "Rappels",
-      "purchased": false
-    }
-  ],
+  "week": [],
   "reserve": [
     {
       "id": "res_1797681067043_1o85w",
@@ -102,6 +65,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797704153281
+    "stateUpdatedAt": 1797704158044
   }
 }
