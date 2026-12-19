@@ -117,6 +117,15 @@
       "query": "Poulet",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "poulet_cuisse",
+      "name": "Poulet cuisse",
+      "family": "poulet_cuisse",
+      "baseUnit": "g",
+      "query": "Poulet cuisse",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
