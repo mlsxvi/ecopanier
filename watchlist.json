@@ -126,6 +126,15 @@
       "query": "Poulet cuisse",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "dinde",
+      "name": "dinde",
+      "family": "dinde",
+      "baseUnit": "unité",
+      "query": "dinde",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
