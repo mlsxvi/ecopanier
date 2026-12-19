@@ -79,7 +79,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     }
   ],
   "reserve": [
@@ -148,11 +148,19 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-19T20:57:16.081Z"
+    },
+    {
+      "id": "inv_1797714202587_1dspv",
+      "name": "noix",
+      "normalizedKey": "noix",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T21:03:22.587Z"
     }
   ],
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797714186241
+    "stateUpdatedAt": 1797714202587
   }
 }
