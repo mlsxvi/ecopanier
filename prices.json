@@ -1,20 +1,50 @@
 {
-  "updatedAt": "2026-12-19T19:32:57.767829+00:00",
-  "postalCode": "J4H",
+  "updatedAt": "2026-12-19T19:38:55.127149+00:00",
+  "postalCode": "J4M2Y2",
   "catalog": [
     {
       "key": "lait_2",
       "name": "Lait 2%",
       "family": "lait",
       "baseUnit": "ml",
-      "offers": []
+      "offers": [
+        {
+          "store": "Maxi",
+          "format": "2 L",
+          "size": 2000.0,
+          "price": 5.77,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "4 L",
+          "size": 4000,
+          "price": 5.99,
+          "onSale": true
+        }
+      ]
     },
     {
       "key": "beurre",
       "name": "Beurre salé",
       "family": "beurre",
       "baseUnit": "g",
-      "offers": []
+      "offers": [
+        {
+          "store": "Maxi",
+          "format": "454 g",
+          "size": 454.0,
+          "price": 3.99,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "454 g",
+          "size": 454.0,
+          "price": 6.5,
+          "onSale": true
+        }
+      ]
     },
     {
       "key": "cafe_moulu_starbucks",
@@ -77,21 +107,129 @@
       "name": "Poulet",
       "family": "poulet",
       "baseUnit": "g",
-      "offers": []
+      "offers": [
+        {
+          "store": "Super C",
+          "format": "500 g",
+          "size": 500,
+          "price": 1.85,
+          "onSale": true
+        },
+        {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 2.71,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "954 g",
+          "size": 954.0,
+          "price": 9.0,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 2.99,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "500 g",
+          "size": 500,
+          "price": 4.49,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "500 g",
+          "size": 500,
+          "price": 4.0,
+          "onSale": true
+        }
+      ]
     },
     {
       "key": "poulet_cuisse",
       "name": "Poulet cuisse",
       "family": "poulet_cuisse",
       "baseUnit": "g",
-      "offers": []
+      "offers": [
+        {
+          "store": "Super C",
+          "format": "500 g",
+          "size": 500,
+          "price": 1.85,
+          "onSale": true
+        },
+        {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 2.71,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 2.99,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "954 g",
+          "size": 954.0,
+          "price": 9.0,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "500 g",
+          "size": 500,
+          "price": 4.0,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "500 g",
+          "size": 500,
+          "price": 8.99,
+          "onSale": true
+        }
+      ]
     },
     {
       "key": "dinde",
       "name": "dinde",
       "family": "dinde",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.44,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true
+        }
+      ]
     }
   ]
 }
