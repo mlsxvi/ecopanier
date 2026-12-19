@@ -8,6 +8,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797706753044_4pztd",
+      "name": "Testtt",
+      "normalizedKey": "testtt",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -46,6 +55,12 @@
       "name": "aliment test",
       "normalizedKey": "aliment_test",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797706753043_irboa",
+      "name": "Testtt",
+      "normalizedKey": "testtt",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -69,6 +84,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797706665319
+    "stateUpdatedAt": 1797706753044
   }
 }
