@@ -30,36 +30,6 @@
   ],
   "reserve": [
     {
-      "id": "res_1797704859051_v2yqv",
-      "name": "Lait 2%",
-      "normalizedKey": "lait_2",
-      "targetUnitPrice": 0.2
-    },
-    {
-      "id": "res_1797704859051_k6nqz",
-      "name": "Beurre salé",
-      "normalizedKey": "beurre",
-      "targetUnitPrice": 1.15
-    },
-    {
-      "id": "res_1797704859051_9xp9h",
-      "name": "Café moulu Lavazza",
-      "normalizedKey": "cafe_moulu_lavazza",
-      "targetUnitPrice": 2.3
-    },
-    {
-      "id": "res_1797704859051_41log",
-      "name": "Pâtes alimentaires",
-      "normalizedKey": "pates",
-      "targetUnitPrice": 0.25
-    },
-    {
-      "id": "res_1797704859051_hcemz",
-      "name": "Papier toilette",
-      "normalizedKey": "papier_toilette",
-      "targetUnitPrice": 0.65
-    },
-    {
       "id": "res_1797706659108_unywt",
       "name": "aliment test",
       "normalizedKey": "aliment_test",
@@ -111,6 +81,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797708415979
+    "stateUpdatedAt": 1797708995040
   }
 }
