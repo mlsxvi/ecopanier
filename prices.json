@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:40:52.861244+00:00",
+  "updatedAt": "2026-12-19T19:41:16.986965+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -249,6 +249,49 @@
           "format": "1.75 L",
           "size": 1750.0,
           "price": 3.98,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "spaghetti",
+      "name": "SPAGHETTI",
+      "family": "pates",
+      "baseUnit": "g",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 6.99,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "500 g",
+          "size": 500,
+          "price": 2.97,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "250 g",
+          "size": 250.0,
+          "price": 6.99,
+          "onSale": true
+        },
+        {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 3.98,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "700 g",
+          "size": 700.0,
+          "price": 9.0,
           "onSale": true
         }
       ]
