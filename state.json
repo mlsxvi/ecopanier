@@ -92,7 +92,7 @@
       "id": "inv_1797704859051_rsa2f",
       "name": "Beurre salé",
       "normalizedKey": "beurre",
-      "qty": 2,
+      "qty": 3,
       "unit": "brique",
       "updatedAt": "2026-12-19T18:27:39.051Z"
     }
@@ -100,6 +100,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713789089
+    "stateUpdatedAt": 1797713792555
   }
 }
