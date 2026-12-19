@@ -28,15 +28,6 @@
       "purchased": true
     },
     {
-      "id": "wk_1797709238107_jyo8s",
-      "name": "LAIT 1%",
-      "normalizedKey": "lait_1",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1797709251542_h1v1b",
       "name": "SPAGHETTI",
       "normalizedKey": "spaghetti",
@@ -106,6 +97,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713815221
+    "stateUpdatedAt": 1797713829111
   }
 }
