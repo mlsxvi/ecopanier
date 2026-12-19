@@ -213,7 +213,7 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold text-gray-900">Extraction quotidienne des circulaires</h2>
-            <p id="last-sync-text" class="text-xs text-gray-500 mt-0.5">Simulation prête · Données de démonstration</p>
+            <p id="last-sync-text" class="text-xs text-gray-500 mt-0.5">Source : prices.json (GitHub Actions)</p>
           </div>
           <button id="btn-sync-flyers" type="button"
             class="px-3 py-2 rounded-xl bg-green-600 text-white text-xs font-bold shrink-0 hover:bg-green-700 active:scale-95 transition">
@@ -221,7 +221,7 @@
           </button>
         </div>
         <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-800 leading-relaxed">
-          Les épiceries du Québec n'offrent pas d'API publique en direct. Ce bouton simule une mise à jour quotidienne (comme le ferait un script <strong>GitHub Actions</strong> écrivant un fichier <code>prices.json</code>) et déclenche des alertes sur vos produits suivis.
+          L'application charge automatiquement les vrais prix de circulaires depuis <code>prices.json</code> (mis à jour chaque matin par <strong>GitHub Actions</strong>) tout en conservant vos prix réguliers enregistrés.
         </div>
       </div>
 
@@ -1366,28 +1366,77 @@
         showToast('Prix enregistré');
       });
 
-      // Flyers sync simulation
-      document.getElementById('btn-sync-flyers').addEventListener('click', () => {
-        const beurre = getCatalogEntry('beurre');
-        if (beurre && beurre.offers.length) {
-          const maxi = beurre.offers.find(o => o.store === 'Maxi');
-          if (maxi) {
-            const old = maxi.price;
-            const next = old > 4.6 ? 4.49 : 4.99;
-            maxi.price = next;
-            maxi.onSale = next < old;
-            state.alerts.unshift({
-              id: uid('alt'),
-              type: next < old ? 'drop' : 'up',
-              title: `Beurre salé (${maxi.store})`,
-              message: `${next < old ? 'Baisse' : 'Hausse'} de ${formatCAD(old)} à ${formatCAD(next)} (${maxi.format}).`,
-              date: new Date().toLocaleString('fr-CA')
-            });
+      // Lecture automatique de prices.json (généré par GitHub Actions)
+      async function loadRemotePrices(manual = false) {
+        const syncText = document.getElementById('last-sync-text');
+        if (manual) showToast('Chargement de prices.json…');
+        try {
+          const res = await fetch('./prices.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!Array.isArray(data.catalog)) throw new Error('Format prices.json invalide');
+
+          let updatedCount = 0;
+          let alertCount = 0;
+
+          data.catalog.forEach(remoteItem => {
+            if (!remoteItem || !remoteItem.key) return;
+            const local = state.catalog.find(c => c.key === remoteItem.key);
+            const remoteOffers = Array.isArray(remoteItem.offers) ? remoteItem.offers : [];
+            if (!remoteOffers.length) return;
+
+            if (!local) {
+              state.catalog.push(remoteItem);
+              updatedCount++;
+            } else {
+              const oldBest = getBestOffer(local);
+              // Mettre à jour/ajouter les offres distantes sans effacer les offres manuelles absentes
+              const merged = (local.offers || []).slice();
+              remoteOffers.forEach(ro => {
+                const idx = merged.findIndex(o => o.store === ro.store && o.format === ro.format);
+                if (idx >= 0) merged[idx] = ro;
+                else merged.push(ro);
+              });
+              local.offers = merged;
+              updatedCount++;
+
+              const newBest = getBestOffer(local);
+              if (oldBest && newBest && newBest.price < oldBest.price - 0.05) {
+                state.alerts.unshift({
+                  id: uid('alt'),
+                  type: 'drop',
+                  title: `${local.name} (${newBest.store})`,
+                  message: `Baisse de ${formatCAD(oldBest.price)} à ${formatCAD(newBest.price)} (${newBest.format}).`,
+                  date: new Date().toLocaleDateString('fr-CA')
+                });
+                alertCount++;
+              }
+            }
+          });
+
+          if (data.updatedAt) {
+            const dt = new Date(data.updatedAt);
+            state.settings.lastSync = isNaN(dt)
+              ? data.updatedAt
+              : dt.toLocaleString('fr-CA', { dateStyle: 'short', timeStyle: 'short' });
+          } else {
+            state.settings.lastSync = new Date().toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' });
           }
+
+          if (syncText) syncText.textContent = `Dernière synchro : ${state.settings.lastSync}`;
+          saveAll();
+          renderAll();
+          if (manual) {
+            showToast(alertCount ? `${updatedCount} produits mis à jour · ${alertCount} baisse(s)` : `${updatedCount} produit(s) synchronisé(s)`);
+          }
+        } catch (err) {
+          console.warn('prices.json non disponible :', err);
+          if (manual) showToast('prices.json introuvable (mode hors ligne)');
         }
-        state.settings.lastSync = new Date().toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' });
-        saveAll(); renderAll();
-        showToast('Circulaires analysées');
+      }
+
+      document.getElementById('btn-sync-flyers').addEventListener('click', () => {
+        loadRemotePrices(true);
       });
 
       document.getElementById('btn-clear-alerts').addEventListener('click', () => {
@@ -1433,6 +1482,7 @@
 
       setupVoiceButtons();
       renderAll();
+      loadRemotePrices(false);
     });
   </script>
 </body>
