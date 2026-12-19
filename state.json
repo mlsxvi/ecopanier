@@ -71,6 +71,15 @@
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
       "purchased": true
+    },
+    {
+      "id": "wk_1797714186241_4szrf",
+      "name": "noix",
+      "normalizedKey": "noix",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -90,6 +99,12 @@
       "id": "res_1797713815220_n8rq5",
       "name": "Beurre salé",
       "normalizedKey": "beurre",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797714186241_2hw9a",
+      "name": "noix",
+      "normalizedKey": "noix",
       "targetUnitPrice": null
     }
   ],
@@ -138,6 +153,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797713933780
+    "stateUpdatedAt": 1797714186241
   }
 }
