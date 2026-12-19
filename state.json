@@ -26,6 +26,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1797706659109_0uwf1",
+      "name": "aliment test",
+      "normalizedKey": "aliment_test",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -58,6 +67,12 @@
       "name": "Papier toilette",
       "normalizedKey": "papier_toilette",
       "targetUnitPrice": 0.65
+    },
+    {
+      "id": "res_1797706659108_unywt",
+      "name": "aliment test",
+      "normalizedKey": "aliment_test",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -81,6 +96,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797705323328
+    "stateUpdatedAt": 1797706659109
   }
 }
