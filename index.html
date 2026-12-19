@@ -767,15 +767,21 @@
             query: cleanName
           })
         });
-        if (res.ok) {
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok !== false) {
           showToast(`Recherche circulaire lancée pour ${cleanName}…`);
           // Relire prices.json automatiquement ~75 s plus tard
           setTimeout(() => {
             if (typeof window._loadRemotePrices === 'function') window._loadRemotePrices(false);
           }, 75000);
+        } else {
+          const msg = data.error || `HTTP ${res.status}`;
+          console.warn('Erreur Worker (ajout produit) :', msg);
+          showToast(`Erreur recherche (${cleanName}) : ${msg}`);
         }
       } catch (err) {
         console.warn('Worker non joignable :', err);
+        showToast(`Worker inaccessible pour ${cleanName}`);
       }
     }
 
@@ -1023,7 +1029,7 @@
                 <span class="text-gray-500">(${formatCAD(best.unitPrice)} / ${formatUnitLabel(best.baseUnit)})</span>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${best.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}">${best.onSale ? 'En vente' : 'Prix régulier'}</span>
               </div>
-            ` : `<p class="mt-1 text-xs text-gray-400">Aucun prix enregistré — touchez pour ajouter</p>`}
+            ` : `<p class="mt-1 text-xs text-amber-700 font-medium">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
             ${alt ? `
               <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium">
                 💡 Autre marque en vente : <strong>${alt.product.name}</strong> (${alt.offer.store} · ${formatCAD(alt.offer.price)} / ${alt.offer.format})
@@ -1065,7 +1071,7 @@
                   (${formatCAD(best.unitPrice)} / ${formatUnitLabel(best.baseUnit)})
                   <span class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${best.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}">${best.onSale ? 'En vente' : 'Prix régulier'}</span>
                 </p>
-              ` : `<p class="text-xs text-gray-400 mt-0.5">Touchez pour ajouter un prix de référence</p>`}
+              ` : `<p class="text-xs text-amber-700 font-medium mt-0.5">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
               ${alt ? `<p class="text-[11px] text-amber-800 mt-1">💡 Autre marque en vente : <strong>${alt.product.name}</strong> (${alt.offer.store})</p>` : ''}
             </div>
             <button type="button" data-action="del-reserve" data-id="${r.id}" class="p-1 text-gray-300 hover:text-red-500 text-lg leading-none" title="Effacer">&times;</button>
@@ -1399,7 +1405,13 @@
           state.week = state.week.filter(i => i.id !== btn.dataset.id);
           saveAll(); renderWeek();
         } else if (action === 'detail') {
-          openDetailModal(btn.dataset.key);
+          const entry = getCatalogEntry(btn.dataset.key);
+          if (!getBestOffer(entry)) {
+            const item = state.week.find(i => i.normalizedKey === btn.dataset.key);
+            notifyWorkerAddProduct(item ? item.name : (entry ? entry.name : btn.dataset.key), btn.dataset.key);
+          } else {
+            openDetailModal(btn.dataset.key);
+          }
         }
       });
 
@@ -1412,7 +1424,15 @@
         else if (action === 'del-reserve') {
           state.reserve = state.reserve.filter(r => r.id !== btn.dataset.id);
           saveAll(); renderReserve();
-        } else if (action === 'detail') openDetailModal(btn.dataset.key);
+        } else if (action === 'detail') {
+          const entry = getCatalogEntry(btn.dataset.key);
+          if (!getBestOffer(entry)) {
+            const item = state.reserve.find(i => i.normalizedKey === btn.dataset.key);
+            notifyWorkerAddProduct(item ? item.name : (entry ? entry.name : btn.dataset.key), btn.dataset.key);
+          } else {
+            openDetailModal(btn.dataset.key);
+          }
+        }
       });
 
       // Delegation: Inventaire
