@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:42:24.252825+00:00",
+  "updatedAt": "2026-12-19T21:03:18.754368+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -153,107 +153,6 @@
       ]
     },
     {
-      "key": "poulet_cuisse",
-      "name": "Poulet cuisse",
-      "family": "poulet_cuisse",
-      "baseUnit": "g",
-      "offers": [
-        {
-          "store": "Super C",
-          "format": "500 g",
-          "size": 500,
-          "price": 1.85,
-          "onSale": true
-        },
-        {
-          "store": "Walmart",
-          "format": "500 g",
-          "size": 500,
-          "price": 2.71,
-          "onSale": true
-        },
-        {
-          "store": "Metro",
-          "format": "500 g",
-          "size": 500,
-          "price": 2.99,
-          "onSale": true
-        },
-        {
-          "store": "Maxi",
-          "format": "954 g",
-          "size": 954.0,
-          "price": 9.0,
-          "onSale": true
-        },
-        {
-          "store": "Provigo",
-          "format": "500 g",
-          "size": 500,
-          "price": 4.0,
-          "onSale": true
-        },
-        {
-          "store": "IGA",
-          "format": "500 g",
-          "size": 500,
-          "price": 8.99,
-          "onSale": true
-        }
-      ]
-    },
-    {
-      "key": "dinde",
-      "name": "dinde",
-      "family": "dinde",
-      "baseUnit": "unité",
-      "offers": [
-        {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.99,
-          "onSale": true
-        },
-        {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.44,
-          "onSale": true
-        },
-        {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.99,
-          "onSale": true
-        }
-      ]
-    },
-    {
-      "key": "lait_1",
-      "name": "LAIT 1%",
-      "family": "lait",
-      "baseUnit": "ml",
-      "offers": [
-        {
-          "store": "IGA",
-          "format": "1 L",
-          "size": 1000.0,
-          "price": 6.99,
-          "onSale": true
-        },
-        {
-          "store": "Walmart",
-          "format": "1.75 L",
-          "size": 1750.0,
-          "price": 3.98,
-          "onSale": true
-        }
-      ]
-    },
-    {
       "key": "spaghetti",
       "name": "SPAGHETTI",
       "family": "pates",
@@ -292,6 +191,49 @@
           "format": "700 g",
           "size": 700.0,
           "price": 9.0,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "noix",
+      "name": "noix",
+      "family": "noix",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.98,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 8.99,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.5,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.99,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 7.49,
           "onSale": true
         }
       ]
