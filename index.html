@@ -1,3 +1,5 @@
+index.html
+100 %
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -346,17 +348,30 @@
       </div>
       <div id="detail-alt-brand-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-amber-800"></div>
       <div id="detail-offers-list" class="space-y-2"></div>
-      <div class="border-t border-gray-100 pt-3 space-y-2">
-        <p class="text-xs font-bold text-gray-700">Ajouter / Mettre à jour un prix</p>
+      <div class="border-t border-gray-100 pt-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-bold text-gray-700">Ajouter / Mettre à jour un prix</p>
+          <label class="flex items-center gap-1 text-[11px] text-gray-500">
+            Unité :
+            <select id="detail-base-unit" class="rounded-md border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[11px] font-semibold text-gray-800">
+              <option value="ml">ml (liquide)</option>
+              <option value="g">g (poids)</option>
+              <option value="unité">unité</option>
+              <option value="œuf">œuf</option>
+              <option value="rouleau">rouleau</option>
+            </select>
+          </label>
+        </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
           <select id="offer-store" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50">
             <option>Maxi</option><option>Super C</option><option>Walmart</option><option>Metro</option><option>IGA</option><option>Provigo</option>
           </select>
-          <input id="offer-format" type="text" placeholder="Format (ex. 4 L, 454 g)" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50" />
-          <input id="offer-size" type="number" step="any" placeholder="Quantité (ex. 4000)" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50" />
-          <input id="offer-price" type="number" step="0.01" placeholder="Prix $ (ex. 7.99)" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50" />
+          <input id="offer-format" type="text" placeholder="Format (ex. 1.54 L, 454 g)" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50" />
+          <input id="offer-size" type="number" step="any" placeholder="Quantité (auto si L/g)" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50" />
+          <input id="offer-price" type="number" step="0.01" placeholder="Prix $ (ex. 4.99)" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50" />
         </div>
-        <div class="flex items-center justify-between pt-1">
+        <p class="text-[10px] text-gray-400">Astuce : tapez un format comme <code>1.54 L</code>, <code>2 L</code> ou <code>900 g</code> et la quantité se remplit toute seule.</p>
+        <div class="flex items-center justify-between pt-0.5">
           <label class="flex items-center gap-1.5 text-xs font-medium text-gray-700">
             <input id="offer-onsale" type="checkbox" class="rounded accent-green-600" />
             En vente (circulaire)
@@ -392,6 +407,9 @@
   <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-gray-900 text-white text-xs font-semibold shadow-lg transition-opacity"></div>
 
   <script>
+    // Colle ici l'URL de ton Cloudflare Worker (ex: https://ecopanier-sync.ton-nom.workers.dev)
+    const WORKER_URL = 'https://ecopanier-sync.marclouisseize.workers.dev';
+
     const KEYS = {
       week: 'ecopanier_week_v1',
       reserve: 'ecopanier_reserve_v1',
@@ -433,6 +451,7 @@
       if (k.includes('cafe_moulu') || (k.includes('cafe') && (k.includes('starbuck') || k.includes('lavazza') || k.includes('folgers') || k.includes('nabob') || k.includes('tim')))) return 'cafe_moulu';
       if (k.includes('lait_2') || k.includes('lait_1') || k.includes('lait_3')) return 'lait';
       if (k.includes('pates') || k.includes('spaghetti') || k.includes('penne') || k.includes('macaroni')) return 'pates';
+      if (k.includes('jus_d_orange') || k.includes('jus_orange')) return 'jus_orange';
       if (k.includes('beurre')) return 'beurre';
       if (k.includes('oeuf')) return 'oeufs';
       if (k.includes('yogourt')) return 'yogourt';
@@ -446,6 +465,7 @@
         cafe_moulu: 'Café moulu',
         lait: 'Lait',
         pates: 'Pâtes',
+        jus_orange: 'Jus d\'orange',
         beurre: 'Beurre',
         oeufs: 'Œufs',
         yogourt: 'Yogourt',
@@ -624,10 +644,61 @@
       }
     }
 
+    function inferBaseUnit(name) {
+      const k = normalizeKey(name);
+      if (/(jus|lait|creme|huile|eau|boisson|sirop|bouillon|vinaigre|sauce_soya|ketchup|yogourt_a_boire)/.test(k)) return 'ml';
+      if (/(beurre|cafe|pates|spaghetti|penne|macaroni|riz|farine|sucre|fromage|viande|poulet|boeuf|porc|jambon|bacon|cereale|avoine|margarine|yogourt)/.test(k)) return 'g';
+      if (/oeuf/.test(k)) return 'œuf';
+      if (/papier_toilette|papier_hygienique|essuie_tout/.test(k)) return 'rouleau';
+      return 'unité';
+    }
+
+    function parseFormatToSize(fmt, baseUnit) {
+      const s = String(fmt || '').toLowerCase().replace(',', '.').trim();
+      let m;
+      if ((m = s.match(/(\d+(?:\.\d+)?)\s*l\b/))) return Math.round(parseFloat(m[1]) * 1000);
+      if ((m = s.match(/(\d+(?:\.\d+)?)\s*ml\b/))) return parseFloat(m[1]);
+      if ((m = s.match(/(\d+(?:\.\d+)?)\s*kg\b/))) return Math.round(parseFloat(m[1]) * 1000);
+      if ((m = s.match(/(\d+(?:\.\d+)?)\s*g\b/))) return parseFloat(m[1]);
+      if ((m = s.match(/^(\d+(?:\.\d+)?)$/))) return parseFloat(m[1]);
+      if ((baseUnit === 'œuf' || baseUnit === 'rouleau' || baseUnit === 'unité') && (m = s.match(/(\d+)/))) return parseInt(m[1], 10);
+      return null;
+    }
+
+    async function notifyWorkerAddProduct(name, key) {
+      if (!WORKER_URL) return;
+      const cleanName = String(name || '').trim();
+      if (!cleanName) return;
+      const baseUnit = inferBaseUnit(cleanName);
+      const family = inferFamily(cleanName);
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            key: key || normalizeKey(cleanName),
+            name: cleanName,
+            family,
+            baseUnit,
+            query: cleanName
+          })
+        });
+        if (res.ok) {
+          showToast(`Recherche circulaire lancée pour ${cleanName}…`);
+          // Relire prices.json automatiquement ~75 s plus tard
+          setTimeout(() => {
+            if (typeof window._loadRemotePrices === 'function') window._loadRemotePrices(false);
+          }, 75000);
+        }
+      } catch (err) {
+        console.warn('Worker non joignable :', err);
+      }
+    }
+
     function getCatalogEntry(key, fallbackName) {
       let entry = state.catalog.find(c => c.key === key);
       if (!entry && fallbackName) {
-        entry = { key, name: fallbackName, family: inferFamily(fallbackName), baseUnit: 'unité', offers: [] };
+        entry = { key, name: fallbackName, family: inferFamily(fallbackName), baseUnit: inferBaseUnit(fallbackName), offers: [] };
         state.catalog.push(entry);
         saveAll();
       }
@@ -761,8 +832,10 @@
       const cleanName = name.trim();
       if (!cleanName) return;
       const key = forcedKey || normalizeKey(cleanName);
+      const isNew = !state.catalog.some(c => c.key === key && Array.isArray(c.offers) && c.offers.length > 0);
       getCatalogEntry(key, cleanName);
       addToReserveIfMissing(cleanName, key);
+      if (isNew) notifyWorkerAddProduct(cleanName, key);
 
       const existing = state.week.find(i => !i.purchased && i.normalizedKey === key);
       if (existing) {
@@ -780,7 +853,9 @@
       const cleanName = name.trim();
       if (!cleanName) return;
       const key = forcedKey || normalizeKey(cleanName);
+      const isNew = !state.catalog.some(c => c.key === key && Array.isArray(c.offers) && c.offers.length > 0);
       getCatalogEntry(key, cleanName);
+      if (isNew) notifyWorkerAddProduct(cleanName, key);
       const existing = state.inventory.find(i => i.normalizedKey === key);
       if (existing) {
         existing.qty = (Number(existing.qty) || 0) + Math.max(1, Number(qty) || 1);
@@ -1077,6 +1152,8 @@
       activeDetailKey = key;
       document.getElementById('detail-title').textContent = entry.name;
       document.getElementById('detail-subtitle').textContent = `Famille : ${familyLabel(entry.family || inferFamily(entry.name))} · Unité : ${formatUnitLabel(entry.baseUnit)}`;
+      const unitSel = document.getElementById('detail-base-unit');
+      if (unitSel) unitSel.value = entry.baseUnit || 'unité';
 
       const altBox = document.getElementById('detail-alt-brand-box');
       const alt = getAlternativeBrandSale(entry);
@@ -1188,8 +1265,10 @@
         if (!inp.value.trim()) return;
         const p = parseItemAndQty(inp.value);
         const key = normalizeKey(p.name);
+        const isNew = !state.catalog.some(c => c.key === key && Array.isArray(c.offers) && c.offers.length > 0);
         getCatalogEntry(key, p.name);
         addToReserveIfMissing(p.name, key);
+        if (isNew) notifyWorkerAddProduct(p.name, key);
         saveAll(); renderReserve();
         inp.value = '';
         showToast(`Ajouté à Liste produits`);
@@ -1209,8 +1288,10 @@
         showToast(`Ajouté : ${name} (x${qty})`);
       });
       setupSuggestions('input-reserve-add', 'suggest-reserve', (name, _qty, key) => {
+        const isNew = !state.catalog.some(c => c.key === key && Array.isArray(c.offers) && c.offers.length > 0);
         getCatalogEntry(key, name);
         addToReserveIfMissing(name, key);
+        if (isNew) notifyWorkerAddProduct(name, key);
         saveAll(); renderReserve();
         showToast(`Ajouté à Liste produits`);
       });
@@ -1348,17 +1429,43 @@
         }
       });
 
+      // Auto-remplir la quantité à partir du format (ex. "1.54 L" -> 1540)
+      document.getElementById('offer-format').addEventListener('input', (e) => {
+        const entry = getCatalogEntry(activeDetailKey);
+        const baseUnit = document.getElementById('detail-base-unit').value || (entry ? entry.baseUnit : 'unité');
+        const autoSize = parseFormatToSize(e.target.value, baseUnit);
+        if (autoSize && autoSize > 0) {
+          document.getElementById('offer-size').value = String(autoSize);
+        }
+      });
+
+      document.getElementById('detail-base-unit').addEventListener('change', (e) => {
+        const entry = getCatalogEntry(activeDetailKey);
+        if (!entry) return;
+        entry.baseUnit = e.target.value;
+        saveAll(); renderAll(); openDetailModal(activeDetailKey);
+      });
+
       // Save offer in detail modal
       document.getElementById('btn-save-offer').addEventListener('click', () => {
         const entry = getCatalogEntry(activeDetailKey);
         if (!entry) return;
+        const baseUnit = document.getElementById('detail-base-unit').value || entry.baseUnit || 'unité';
+        entry.baseUnit = baseUnit;
         const store = document.getElementById('offer-store').value;
         const format = document.getElementById('offer-format').value.trim();
-        const size = parseFloat(document.getElementById('offer-size').value);
+        let size = parseFloat(document.getElementById('offer-size').value);
+        if (!size && format) size = parseFormatToSize(format, baseUnit);
         const price = parseFloat(document.getElementById('offer-price').value);
         const onSale = document.getElementById('offer-onsale').checked;
-        if (!format || !size || !price) { showToast('Remplissez format, quantité et prix'); return; }
-        entry.offers.push({ store, format, size, price, onSale });
+        if (!format || !size || !price) { showToast('Remplissez format (ex. 1.54 L) et prix'); return; }
+
+        if (!Array.isArray(entry.offers)) entry.offers = [];
+        const existingIdx = entry.offers.findIndex(o => o.store === store && o.format.toLowerCase() === format.toLowerCase());
+        const newOffer = { store, format, size, price, onSale };
+        if (existingIdx >= 0) entry.offers[existingIdx] = newOffer;
+        else entry.offers.push(newOffer);
+
         saveAll(); renderAll(); openDetailModal(activeDetailKey);
         document.getElementById('offer-format').value = '';
         document.getElementById('offer-size').value = '';
@@ -1480,6 +1587,7 @@
         showToast('Données de démo restaurées');
       });
 
+      window._loadRemotePrices = loadRemotePrices;
       setupVoiceButtons();
       renderAll();
       loadRemotePrices(false);
@@ -1487,3 +1595,4 @@
   </script>
 </body>
 </html>
+Affichage de index.html en cours.
