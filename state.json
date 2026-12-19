@@ -35,6 +35,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797709251542_h1v1b",
+      "name": "SPAGHETTI",
+      "normalizedKey": "spaghetti",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -73,6 +82,12 @@
       "name": "LAIT 1%",
       "normalizedKey": "lait_1",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797709251542_wbn27",
+      "name": "SPAGHETTI",
+      "normalizedKey": "spaghetti",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -96,6 +111,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797709238107
+    "stateUpdatedAt": 1797709251542
   }
 }
