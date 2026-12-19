@@ -108,6 +108,15 @@
       "query": "Testtt",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "poulet",
+      "name": "Poulet",
+      "family": "poulet",
+      "baseUnit": "g",
+      "query": "Poulet",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
