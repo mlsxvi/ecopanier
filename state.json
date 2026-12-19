@@ -76,12 +76,6 @@
       "name": "dinde",
       "normalizedKey": "dinde",
       "targetUnitPrice": null
-    },
-    {
-      "id": "res_1797713740445_al0dn",
-      "name": "Poulet cuisse",
-      "normalizedKey": "poulet_cuisse",
-      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -113,6 +107,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713761572
+    "stateUpdatedAt": 1797713769886
   }
 }
