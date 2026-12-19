@@ -81,6 +81,15 @@
       "query": "Fromage pour la lasagne Lait d'avoine  épinard pour lasagne  5 tasses de coconut 5 tasses de beurre peanut croquant 5 tasses de sucre en poudre - Vérifier si nous en avons 10 tasses de Rice Krispies 4 tasses de caramel Gamache Chocolat brun / Chocolat nor mi-sucré  Lasagne 2 boites Lentille en boîte ou haricot noire 8 boites de crème de champignon Thé noir Poudre à pâte - vérifier si nous en avons Savon à vaisselle (petite bouteille)",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "aliment_test",
+      "name": "aliment test",
+      "family": "aliment_test",
+      "baseUnit": "unité",
+      "query": "aliment test",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
