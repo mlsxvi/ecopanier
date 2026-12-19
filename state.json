@@ -8,6 +8,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797705287635_9cp88",
+      "name": "test2",
+      "normalizedKey": "test2",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -58,6 +67,12 @@
       "name": "aliment test",
       "normalizedKey": "aliment_test",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797705287635_8ysus",
+      "name": "test2",
+      "normalizedKey": "test2",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -81,6 +96,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797705280286
+    "stateUpdatedAt": 1797705287635
   }
 }
