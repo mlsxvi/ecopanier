@@ -25,7 +25,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797709238107_jyo8s",
@@ -91,11 +91,19 @@
       "qty": 2,
       "unit": "brique",
       "updatedAt": "2026-12-19T18:27:39.051Z"
+    },
+    {
+      "id": "inv_1797713733386_eyho6",
+      "name": "dinde",
+      "normalizedKey": "dinde",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T20:55:33.386Z"
     }
   ],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713729317
+    "stateUpdatedAt": 1797713733386
   }
 }
