@@ -90,6 +90,15 @@
       "query": "aliment test",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "test2",
+      "name": "test2",
+      "family": "test2",
+      "baseUnit": "unité",
+      "query": "test2",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
