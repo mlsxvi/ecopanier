@@ -590,7 +590,7 @@
         const remoteTs = Number(remote.settings?.stateUpdatedAt || 0);
         const localTs = Number(state.settings?.stateUpdatedAt || 0);
 
-        if (manual || remoteTs > localTs) {
+        if (manual || localTs === 0 || remoteTs > localTs) {
           isPullingCloud = true;
           try {
             if (Array.isArray(remote.week)) state.week = remote.week;
@@ -701,8 +701,8 @@
         { id: uid('alt'), type: 'brand', title: 'Autre marque de café moulu', message: 'Café moulu Lavazza en vente chez Maxi (7,49 $ / 340 g) vs Starbucks (10,97 $).', date: new Date().toLocaleDateString('fr-CA') }
       ];
 
-      state.settings = { maxStores: 2, minSave: 5, lastSync: null };
-      saveAll();
+      state.settings = { maxStores: 2, minSave: 5, lastSync: null, stateUpdatedAt: 0 };
+      saveAll(true);
     }
 
     function loadAll() {
@@ -1615,7 +1615,7 @@
           }
 
           if (syncText) syncText.textContent = `Dernière synchro : ${state.settings.lastSync}`;
-          saveAll();
+          saveAll(true);
           renderAll();
           if (manual) {
             showToast(alertCount ? `${updatedCount} produits mis à jour · ${alertCount} baisse(s)` : `${updatedCount} produit(s) synchronisé(s)`);
