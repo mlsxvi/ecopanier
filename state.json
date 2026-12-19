@@ -93,7 +93,7 @@
       "id": "inv_1797710190203_lz4pl",
       "name": "Poulet",
       "normalizedKey": "poulet",
-      "qty": 1,
+      "qty": 0,
       "unit": "unité",
       "updatedAt": "2026-12-19T19:56:30.203Z"
     }
@@ -101,6 +101,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797710190203
+    "stateUpdatedAt": 1797710196850
   }
 }
