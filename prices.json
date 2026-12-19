@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:04:50.483788+00:00",
+  "updatedAt": "2026-12-19T19:11:12.217851+00:00",
   "postalCode": "J4H",
   "catalog": [
     {
@@ -56,6 +56,41 @@
       "name": "Fromage pour la lasagne Lait d'avoine  épinard pour lasagne  5 tasses de coconut 5 tasses de beurre peanut croquant 5 tasses de sucre en poudre - Vérifier si nous en avons 10 tasses de Rice Krispies 4 tasses de caramel Gamache Chocolat brun / Chocolat nor mi-sucré  Lasagne 2 boites Lentille en boîte ou haricot noire 8 boites de crème de champignon Thé noir Poudre à pâte - vérifier si nous en avons Savon à vaisselle (petite bouteille)",
       "family": "beurre",
       "baseUnit": "ml",
+      "offers": []
+    },
+    {
+      "key": "aliment_test",
+      "name": "aliment test",
+      "family": "aliment_test",
+      "baseUnit": "unité",
+      "offers": []
+    },
+    {
+      "key": "test2",
+      "name": "test2",
+      "family": "test2",
+      "baseUnit": "unité",
+      "offers": []
+    },
+    {
+      "key": "testtt",
+      "name": "Testtt",
+      "family": "testtt",
+      "baseUnit": "unité",
+      "offers": []
+    },
+    {
+      "key": "poulet",
+      "name": "Poulet",
+      "family": "poulet",
+      "baseUnit": "g",
+      "offers": []
+    },
+    {
+      "key": "poulet_cuisse",
+      "name": "Poulet cuisse",
+      "family": "poulet_cuisse",
+      "baseUnit": "g",
       "offers": []
     }
   ]
