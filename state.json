@@ -8,6 +8,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797706861468_bpd8o",
+      "name": "Poulet",
+      "normalizedKey": "poulet",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -52,6 +61,12 @@
       "name": "Testtt",
       "normalizedKey": "testtt",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797706861467_vlg9a",
+      "name": "Poulet",
+      "normalizedKey": "poulet",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -75,6 +90,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797706756237
+    "stateUpdatedAt": 1797706861468
   }
 }
