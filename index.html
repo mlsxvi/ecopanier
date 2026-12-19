@@ -785,6 +785,26 @@
       }
     }
 
+    async function notifyWorkerRemoveProduct(key, name) {
+      if (!WORKER_URL || !key) return;
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'remove-product',
+            key,
+            name: String(name || key).trim()
+          })
+        });
+        if (!res.ok) {
+          console.warn('Erreur Worker (suppression produit) :', res.status);
+        }
+      } catch (err) {
+        console.warn('Worker inaccessible pour suppression :', err);
+      }
+    }
+
     function getCatalogEntry(key, fallbackName) {
       let entry = state.catalog.find(c => c.key === key);
       if (!entry && fallbackName) {
@@ -1422,8 +1442,14 @@
         const action = btn.dataset.action;
         if (action === 'send-reserve') openReserveQtyModal(btn.dataset.id);
         else if (action === 'del-reserve') {
+          const item = state.reserve.find(r => r.id === btn.dataset.id);
+          if (!item) return;
           state.reserve = state.reserve.filter(r => r.id !== btn.dataset.id);
-          saveAll(); renderReserve();
+          state.inventory = state.inventory.filter(inv => inv.normalizedKey !== item.normalizedKey);
+          saveAll();
+          renderAll();
+          notifyWorkerRemoveProduct(item.normalizedKey, item.name);
+          showToast(`${item.name} retiré (liste, inventaire, watchlist)`);
         } else if (action === 'detail') {
           const entry = getCatalogEntry(btn.dataset.key);
           if (!getBestOffer(entry)) {
