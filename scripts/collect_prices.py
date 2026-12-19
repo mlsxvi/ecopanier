@@ -19,6 +19,14 @@ def load_json(path, default):
         return default
 
 
+def normalize_postal_code(code):
+    c = re.sub(r"\s+", "", (code or "").strip().upper())
+    if len(c) == 3:
+        # Flipp refuse les codes à 3 caractères (HTTP 422)
+        c = c + "1A1"
+    return c or "J4H1A1"
+
+
 def match_banner(merchant_name, allowed_banners):
     if not merchant_name:
         return None
@@ -72,8 +80,10 @@ def search_flipp(query, postal_code, locale):
         "Referer": "https://flipp.com/",
     }
     resp = requests.get(FLIPP_SEARCH_URL, params=params, headers=headers, timeout=15)
-    print(f"  -> HTTP {resp.status_code} pour '{query}'")
-    resp.raise_for_status()
+    print(f"  -> HTTP {resp.status_code} pour '{query}' (postal_code={postal_code})")
+    if not resp.ok:
+        print(f"  -> Réponse serveur : {resp.text[:200]}")
+        resp.raise_for_status()
     return resp.json().get("items", [])
 
 
@@ -81,7 +91,7 @@ def main():
     watchlist = load_json(WATCHLIST_PATH, {})
     existing = load_json(PRICES_PATH, {"catalog": []})
 
-    postal_code = watchlist.get("postalCode", "J4H")
+    postal_code = normalize_postal_code(watchlist.get("postalCode", "J4H1A1"))
     locale = watchlist.get("locale", "fr-ca")
     banners = watchlist.get("banners", ["Maxi", "Super C", "Metro", "IGA", "Walmart", "Provigo"])
     products = watchlist.get("products", [])
