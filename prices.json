@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:38:55.127149+00:00",
+  "updatedAt": "2026-12-19T19:40:52.861244+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -227,6 +227,28 @@
           "format": "1 unité",
           "size": 1,
           "price": 3.99,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "lait_1",
+      "name": "LAIT 1%",
+      "family": "lait",
+      "baseUnit": "ml",
+      "offers": [
+        {
+          "store": "IGA",
+          "format": "1 L",
+          "size": 1000.0,
+          "price": 6.99,
+          "onSale": true
+        },
+        {
+          "store": "Walmart",
+          "format": "1.75 L",
+          "size": 1750.0,
+          "price": 3.98,
           "onSale": true
         }
       ]
