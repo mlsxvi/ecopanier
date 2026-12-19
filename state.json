@@ -70,12 +70,6 @@
       "name": "Poulet",
       "normalizedKey": "poulet",
       "targetUnitPrice": null
-    },
-    {
-      "id": "res_1797708415978_jyo1w",
-      "name": "dinde",
-      "normalizedKey": "dinde",
-      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -94,19 +88,11 @@
       "qty": 2,
       "unit": "brique",
       "updatedAt": "2026-12-19T18:27:39.051Z"
-    },
-    {
-      "id": "inv_1797713733386_eyho6",
-      "name": "dinde",
-      "normalizedKey": "dinde",
-      "qty": 1,
-      "unit": "unité",
-      "updatedAt": "2026-12-19T20:55:33.386Z"
     }
   ],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713769886
+    "stateUpdatedAt": 1797713776612
   }
 }
