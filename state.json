@@ -17,6 +17,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797708415979_yigcv",
+      "name": "dinde",
+      "normalizedKey": "dinde",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -73,6 +82,12 @@
       "name": "Poulet cuisse",
       "normalizedKey": "poulet_cuisse",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797708415978_jyo1w",
+      "name": "dinde",
+      "normalizedKey": "dinde",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -96,6 +111,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797708218952
+    "stateUpdatedAt": 1797708415979
   }
 }
