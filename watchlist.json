@@ -135,6 +135,15 @@
       "query": "dinde",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "lait_1",
+      "name": "LAIT 1%",
+      "family": "lait",
+      "baseUnit": "ml",
+      "query": "LAIT 1%",
+      "defaultSize": 1000,
+      "defaultFormat": "1 L"
     }
   ]
 }
