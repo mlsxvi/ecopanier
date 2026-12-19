@@ -1,86 +1,422 @@
 {
   "week": [
     {
-      "id": "wk_1797704170512_hfws4",
-      "name": "aliment test",
-      "normalizedKey": "aliment_test",
+      "id": "wk_1797692837982_v84pc",
+      "name": "Fromage pour la lasagne",
+      "normalizedKey": "fromage_pour_la_lasagne",
       "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837983_bzq2o",
+      "name": "Lait d'avoine",
+      "normalizedKey": "lait_d_avoine",
+      "qty": 1,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837984_bytgz",
+      "name": "épinard pour lasagne",
+      "normalizedKey": "epinard_pour_lasagne",
+      "qty": 1,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837985_cv2up",
+      "name": "tasses de coconut",
+      "normalizedKey": "tasses_de_coconut",
+      "qty": 5,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837986_w4h4n",
+      "name": "tasses de beurre peanut croquant",
+      "normalizedKey": "tasses_de_beurre_peanut_croquant",
+      "qty": 5,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837987_3nf90",
+      "name": "tasses de sucre en poudre - Vérifier si nous en avons",
+      "normalizedKey": "tasses_de_sucre_en_poudre_verifier_si_nous_en_avons",
+      "qty": 5,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837988_7vtz0",
+      "name": "tasses de Rice Krispies",
+      "normalizedKey": "tasses_de_rice_krispies",
+      "qty": 10,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837990_q0vxj",
+      "name": "tasses de caramel Gamache",
+      "normalizedKey": "tasses_de_caramel_gamache",
+      "qty": 4,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837992_c4pp6",
+      "name": "Chocolat brun / Chocolat nor mi-sucré",
+      "normalizedKey": "chocolat_brun_chocolat_nor_mi_sucre",
+      "qty": 1,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837993_7twa3",
+      "name": "Lasagne",
+      "normalizedKey": "lasagne",
+      "qty": 1,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837994_2cn2i",
+      "name": "boites Lentille en boîte ou haricot noire",
+      "normalizedKey": "boites_lentille_en_boite_ou_haricot_noire",
+      "qty": 2,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837995_my8ov",
+      "name": "boites de crème de champignon",
+      "normalizedKey": "boites_de_creme_de_champignon",
+      "qty": 8,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837997_woyuh",
+      "name": "Thé noir",
+      "normalizedKey": "the_noir",
+      "qty": 1,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837998_7shyj",
+      "name": "Poudre à pâte - vérifier si nous en avons",
+      "normalizedKey": "poudre_a_pate_verifier_si_nous_en_avons",
+      "qty": 1,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
+    },
+    {
+      "id": "wk_1797692837999_d36h8",
+      "name": "Savon à vaisselle (petite bouteille)",
+      "normalizedKey": "savon_a_vaisselle_petite_bouteille",
+      "qty": 1,
+      "source": "iphone",
+      "sourceLabel": "Rappels",
+      "purchased": true
     }
   ],
   "reserve": [
     {
-      "id": "res_1797681067043_1o85w",
+      "id": "res_1797684086086_hqnbq",
       "name": "Lait 2%",
       "normalizedKey": "lait_2",
       "targetUnitPrice": 0.2
     },
     {
-      "id": "res_1797681067043_mwic4",
+      "id": "res_1797684086086_06kx4",
       "name": "Beurre salé",
       "normalizedKey": "beurre",
       "targetUnitPrice": 1.15
     },
     {
-      "id": "res_1797681067043_2opnr",
+      "id": "res_1797684086086_g0y7h",
       "name": "Café moulu Lavazza",
       "normalizedKey": "cafe_moulu_lavazza",
       "targetUnitPrice": 2.3
     },
     {
-      "id": "res_1797681067043_s18rm",
+      "id": "res_1797684086086_1g1hu",
       "name": "Pâtes alimentaires",
       "normalizedKey": "pates",
       "targetUnitPrice": 0.25
     },
     {
-      "id": "res_1797681067043_oruw9",
+      "id": "res_1797684086086_uwqt1",
       "name": "Papier toilette",
       "normalizedKey": "papier_toilette",
       "targetUnitPrice": 0.65
     },
     {
-      "id": "res_1797684156764_mvzu4",
-      "name": "Jus orange",
-      "normalizedKey": "jus_orange",
+      "id": "res_1797689797366_xh5m5",
+      "name": "Bœuf haché maigre",
+      "normalizedKey": "b_uf_hache_maigre",
       "targetUnitPrice": null
     },
     {
-      "id": "res_1797692677769_l9p0v",
-      "name": "Fromage pour la lasagne Lait d'avoine  épinard pour lasagne  5 tasses de coconut 5 tasses de beurre peanut croquant 5 tasses de sucre en poudre - Vérifier si nous en avons 10 tasses de Rice Krispies 4 tasses de caramel Gamache Chocolat brun / Chocolat nor mi-sucré  Lasagne 2 boites Lentille en boîte ou haricot noire 8 boites de crème de champignon Thé noir Poudre à pâte - vérifier si nous en avons Savon à vaisselle (petite bouteille)",
-      "normalizedKey": "fromage_pour_la_lasagne_lait_d_avoine_epinard_pour_lasagne_5_tasses_de_coconut_5_tasses_de_beurre_peanut_croquant_5_tasses_de_sucre_en_poudre_verifier_si_nous_en_avons_10_tasses_de_rice_krispies_4_tasses_de_caramel_gamache_chocolat_brun_chocolat_nor_mi_sucre_lasagne_2_boites_lentille_en_boite_ou_haricot_noire_8_boites_de_creme_de_champignon_the_noir_poudre_a_pate_verifier_si_nous_en_avons_savon_a_vaisselle_petite_bouteille",
+      "id": "res_1797692758827_avtvi",
+      "name": "Fromage pour la lasagne",
+      "normalizedKey": "fromage_pour_la_lasagne",
       "targetUnitPrice": null
     },
     {
-      "id": "res_1797704170512_lqgta",
-      "name": "aliment test",
-      "normalizedKey": "aliment_test",
+      "id": "res_1797692758833_hszsg",
+      "name": "Lait d'avoine",
+      "normalizedKey": "lait_d_avoine",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692758835_10fzp",
+      "name": "épinard pour lasagne",
+      "normalizedKey": "epinard_pour_lasagne",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692821305_mo76o",
+      "name": "Liste besoin immédiat Fromage pour la lasagne Lait d'avoine  épinard pour lasagne  5 tasses de coconut 5 tasses de beurre peanut croquant 5 tasses de sucre en poudre - Vérifier si nous en avons 10 tasses de Rice Krispies 4 tasses de caramel Gamache Chocolat brun / Chocolat nor mi-sucré  Lasagne 2 boites Lentille en boîte ou haricot noire 8 boites de crème de champignon Thé noir Poudre à pâte - vérifier si nous en avons Savon à vaisselle (petite bouteille)",
+      "normalizedKey": "liste_besoin_immediat_fromage_pour_la_lasagne_lait_d_avoine_epinard_pour_lasagne_5_tasses_de_coconut_5_tasses_de_beurre_peanut_croquant_5_tasses_de_sucre_en_poudre_verifier_si_nous_en_avons_10_tasses_de_rice_krispies_4_tasses_de_caramel_gamache_chocolat_brun_chocolat_nor_mi_sucre_lasagne_2_boites_lentille_en_boite_ou_haricot_noire_8_boites_de_creme_de_champignon_the_noir_poudre_a_pate_verifier_si_nous_en_avons_savon_a_vaisselle_petite_bouteille",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837980_0zr31",
+      "name": "Liste besoin immédiat",
+      "normalizedKey": "liste_besoin_immediat",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837985_xxyis",
+      "name": "tasses de coconut",
+      "normalizedKey": "tasses_de_coconut",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837986_feg0i",
+      "name": "tasses de beurre peanut croquant",
+      "normalizedKey": "tasses_de_beurre_peanut_croquant",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837987_1jsuc",
+      "name": "tasses de sucre en poudre - Vérifier si nous en avons",
+      "normalizedKey": "tasses_de_sucre_en_poudre_verifier_si_nous_en_avons",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837988_tq8b6",
+      "name": "tasses de Rice Krispies",
+      "normalizedKey": "tasses_de_rice_krispies",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837990_9xnm6",
+      "name": "tasses de caramel Gamache",
+      "normalizedKey": "tasses_de_caramel_gamache",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837992_j3dfs",
+      "name": "Chocolat brun / Chocolat nor mi-sucré",
+      "normalizedKey": "chocolat_brun_chocolat_nor_mi_sucre",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837993_dlepf",
+      "name": "Lasagne",
+      "normalizedKey": "lasagne",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837994_2i81g",
+      "name": "boites Lentille en boîte ou haricot noire",
+      "normalizedKey": "boites_lentille_en_boite_ou_haricot_noire",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837995_vi2fm",
+      "name": "boites de crème de champignon",
+      "normalizedKey": "boites_de_creme_de_champignon",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837997_e92br",
+      "name": "Thé noir",
+      "normalizedKey": "the_noir",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837998_hkibq",
+      "name": "Poudre à pâte - vérifier si nous en avons",
+      "normalizedKey": "poudre_a_pate_verifier_si_nous_en_avons",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692837999_pa9ij",
+      "name": "Savon à vaisselle (petite bouteille)",
+      "normalizedKey": "savon_a_vaisselle_petite_bouteille",
       "targetUnitPrice": null
     }
   ],
   "inventory": [
     {
-      "id": "inv_1797681067043_bk26z",
+      "id": "inv_1797684086086_xh741",
       "name": "Œufs gros",
       "normalizedKey": "oeufs",
       "qty": 1,
       "unit": "paquet",
-      "updatedAt": "2026-12-19T11:51:07.043Z"
+      "updatedAt": "2026-12-19T12:41:26.086Z"
     },
     {
-      "id": "inv_1797681067043_pff24",
+      "id": "inv_1797684086086_7agth",
       "name": "Beurre salé",
       "normalizedKey": "beurre",
       "qty": 2,
       "unit": "brique",
-      "updatedAt": "2026-12-19T11:51:07.043Z"
+      "updatedAt": "2026-12-19T12:41:26.086Z"
+    },
+    {
+      "id": "inv_1797693582156_jksxu",
+      "name": "épinard pour lasagne",
+      "normalizedKey": "epinard_pour_lasagne",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:19:42.158Z"
+    },
+    {
+      "id": "inv_1797693674515_mzhaf",
+      "name": "tasses de beurre peanut croquant",
+      "normalizedKey": "tasses_de_beurre_peanut_croquant",
+      "qty": 5,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:21:14.515Z"
+    },
+    {
+      "id": "inv_1797693696218_9b8x2",
+      "name": "tasses de caramel Gamache",
+      "normalizedKey": "tasses_de_caramel_gamache",
+      "qty": 4,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:21:36.218Z"
+    },
+    {
+      "id": "inv_1797693738750_6ju9r",
+      "name": "Lait d'avoine",
+      "normalizedKey": "lait_d_avoine",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:22:18.750Z"
+    },
+    {
+      "id": "inv_1797693815599_n1pc9",
+      "name": "Thé noir",
+      "normalizedKey": "the_noir",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:23:35.599Z"
+    },
+    {
+      "id": "inv_1797693942552_8j7xf",
+      "name": "tasses de Rice Krispies",
+      "normalizedKey": "tasses_de_rice_krispies",
+      "qty": 10,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:25:42.552Z"
+    },
+    {
+      "id": "inv_1797694121626_92zqm",
+      "name": "Chocolat brun / Chocolat nor mi-sucré",
+      "normalizedKey": "chocolat_brun_chocolat_nor_mi_sucre",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:28:41.627Z"
+    },
+    {
+      "id": "inv_1797694140547_osf1n",
+      "name": "tasses de sucre en poudre - Vérifier si nous en avons",
+      "normalizedKey": "tasses_de_sucre_en_poudre_verifier_si_nous_en_avons",
+      "qty": 5,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:29:00.547Z"
+    },
+    {
+      "id": "inv_1797694172534_nhzhq",
+      "name": "Poudre à pâte - vérifier si nous en avons",
+      "normalizedKey": "poudre_a_pate_verifier_si_nous_en_avons",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:29:32.534Z"
+    },
+    {
+      "id": "inv_1797694234720_1mk0z",
+      "name": "tasses de coconut",
+      "normalizedKey": "tasses_de_coconut",
+      "qty": 5,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:30:34.720Z"
+    },
+    {
+      "id": "inv_1797694341340_k3t0h",
+      "name": "boites Lentille en boîte ou haricot noire",
+      "normalizedKey": "boites_lentille_en_boite_ou_haricot_noire",
+      "qty": 2,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:32:21.340Z"
+    },
+    {
+      "id": "inv_1797694401465_eh7iu",
+      "name": "boites de crème de champignon",
+      "normalizedKey": "boites_de_creme_de_champignon",
+      "qty": 8,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:33:21.466Z"
+    },
+    {
+      "id": "inv_1797694495262_fm5r5",
+      "name": "Fromage pour la lasagne",
+      "normalizedKey": "fromage_pour_la_lasagne",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:34:55.262Z"
+    },
+    {
+      "id": "inv_1797694617122_6i6dc",
+      "name": "Lasagne",
+      "normalizedKey": "lasagne",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:36:57.122Z"
+    },
+    {
+      "id": "inv_1797694671322_bfuda",
+      "name": "Savon à vaisselle (petite bouteille)",
+      "normalizedKey": "savon_a_vaisselle_petite_bouteille",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T15:37:51.322Z"
     }
   ],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797704170512
+    "stateUpdatedAt": 1797704185072
   }
 }
