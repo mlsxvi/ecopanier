@@ -34,7 +34,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797710199186_g39tl",
@@ -43,7 +43,7 @@
       "qty": 1,
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797713740445_jh0ht",
@@ -52,7 +52,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797713789088_n412c",
@@ -61,7 +61,7 @@
       "qty": 1,
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797713815220_nb746",
@@ -70,7 +70,7 @@
       "qty": 1,
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
-      "purchased": false
+      "purchased": true
     }
   ],
   "reserve": [
@@ -93,10 +93,51 @@
       "targetUnitPrice": null
     }
   ],
-  "inventory": [],
+  "inventory": [
+    {
+      "id": "inv_1797713833706_qxuea",
+      "name": "SPAGHETTI",
+      "normalizedKey": "spaghetti",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T20:57:13.706Z"
+    },
+    {
+      "id": "inv_1797713834675_0f33q",
+      "name": "Poulet",
+      "normalizedKey": "poulet",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T20:57:14.675Z"
+    },
+    {
+      "id": "inv_1797713835049_1kud7",
+      "name": "Poulet cuisse",
+      "normalizedKey": "poulet_cuisse",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T20:57:15.049Z"
+    },
+    {
+      "id": "inv_1797713835457_lnzua",
+      "name": "Œufs gros",
+      "normalizedKey": "oeufs",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T20:57:15.457Z"
+    },
+    {
+      "id": "inv_1797713836081_2ryyw",
+      "name": "Beurre salé",
+      "normalizedKey": "beurre",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-19T20:57:16.081Z"
+    }
+  ],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713829111
+    "stateUpdatedAt": 1797713836081
   }
 }
