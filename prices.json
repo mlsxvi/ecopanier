@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:25:42.627307+00:00",
+  "updatedAt": "2026-12-19T19:27:16.639110+00:00",
   "postalCode": "J4H",
   "catalog": [
     {
@@ -91,6 +91,13 @@
       "name": "Poulet cuisse",
       "family": "poulet_cuisse",
       "baseUnit": "g",
+      "offers": []
+    },
+    {
+      "key": "dinde",
+      "name": "dinde",
+      "family": "dinde",
+      "baseUnit": "unité",
       "offers": []
     }
   ]
