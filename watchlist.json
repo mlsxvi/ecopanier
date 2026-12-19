@@ -144,6 +144,15 @@
       "query": "LAIT 1%",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "spaghetti",
+      "name": "SPAGHETTI",
+      "family": "pates",
+      "baseUnit": "g",
+      "query": "SPAGHETTI",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
