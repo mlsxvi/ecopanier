@@ -71,6 +71,15 @@
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
       "purchased": false
+    },
+    {
+      "id": "wk_1797713815220_nb746",
+      "name": "Beurre salé",
+      "normalizedKey": "beurre",
+      "qty": 1,
+      "source": "restock",
+      "sourceLabel": "Rachat inventaire",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -85,21 +94,18 @@
       "name": "Œufs gros",
       "normalizedKey": "oeufs",
       "targetUnitPrice": null
-    }
-  ],
-  "inventory": [
+    },
     {
-      "id": "inv_1797704859051_rsa2f",
+      "id": "res_1797713815220_n8rq5",
       "name": "Beurre salé",
       "normalizedKey": "beurre",
-      "qty": 2,
-      "unit": "brique",
-      "updatedAt": "2026-12-19T18:27:39.051Z"
+      "targetUnitPrice": null
     }
   ],
+  "inventory": [],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713797624
+    "stateUpdatedAt": 1797713815221
   }
 }
