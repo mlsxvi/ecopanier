@@ -99,6 +99,15 @@
       "query": "test2",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "testtt",
+      "name": "Testtt",
+      "family": "testtt",
+      "baseUnit": "unité",
+      "query": "Testtt",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
