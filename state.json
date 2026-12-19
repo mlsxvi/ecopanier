@@ -44,6 +44,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797710199186_g39tl",
+      "name": "Poulet",
+      "normalizedKey": "poulet",
+      "qty": 1,
+      "source": "restock",
+      "sourceLabel": "Rachat inventaire",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -88,19 +97,11 @@
       "qty": 2,
       "unit": "brique",
       "updatedAt": "2026-12-19T18:27:39.051Z"
-    },
-    {
-      "id": "inv_1797710190203_lz4pl",
-      "name": "Poulet",
-      "normalizedKey": "poulet",
-      "qty": 0,
-      "unit": "unité",
-      "updatedAt": "2026-12-19T19:56:30.203Z"
     }
   ],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797710196850
+    "stateUpdatedAt": 1797710199187
   }
 }
