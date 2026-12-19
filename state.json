@@ -1,15 +1,6 @@
 {
   "week": [
     {
-      "id": "wk_1797706753044_4pztd",
-      "name": "Testtt",
-      "normalizedKey": "testtt",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1797706861468_bpd8o",
       "name": "Poulet",
       "normalizedKey": "poulet",
@@ -105,6 +96,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797707139586
+    "stateUpdatedAt": 1797708218952
   }
 }
