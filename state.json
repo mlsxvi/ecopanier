@@ -62,6 +62,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797713789088_n412c",
+      "name": "Œufs gros",
+      "normalizedKey": "oeufs",
+      "qty": 1,
+      "source": "restock",
+      "sourceLabel": "Rachat inventaire",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -70,17 +79,15 @@
       "name": "Poulet",
       "normalizedKey": "poulet",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797713789088_s3epk",
+      "name": "Œufs gros",
+      "normalizedKey": "oeufs",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
-    {
-      "id": "inv_1797704859051_nqqge",
-      "name": "Œufs gros",
-      "normalizedKey": "oeufs",
-      "qty": 1,
-      "unit": "paquet",
-      "updatedAt": "2026-12-19T18:27:39.051Z"
-    },
     {
       "id": "inv_1797704859051_rsa2f",
       "name": "Beurre salé",
@@ -93,6 +100,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797713776612
+    "stateUpdatedAt": 1797713789089
   }
 }
