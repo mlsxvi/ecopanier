@@ -965,6 +965,7 @@
       const key = forcedKey || normalizeKey(cleanName);
       const isNew = !state.catalog.some(c => c.key === key && Array.isArray(c.offers) && c.offers.length > 0);
       getCatalogEntry(key, cleanName);
+      addToReserveIfMissing(cleanName, key);
       if (isNew) notifyWorkerAddProduct(cleanName, key);
       const existing = state.inventory.find(i => i.normalizedKey === key);
       if (existing) {
@@ -1448,12 +1449,22 @@
           const targetKey = item.normalizedKey || normalizeKey(item.name);
           const targetNameKey = normalizeKey(item.name);
 
-          state.reserve = state.reserve.filter(r => r.id !== btn.dataset.id);
-          state.inventory = state.inventory.filter(inv => {
+          const matchInventory = (inv) => {
             const invKey = inv.normalizedKey || normalizeKey(inv.name);
             const invNameKey = normalizeKey(inv.name);
-            return invKey !== targetKey && invNameKey !== targetNameKey;
-          });
+            return invKey === targetKey || invNameKey === targetNameKey;
+          };
+
+          const existsInInventory = state.inventory.some(matchInventory);
+          let alsoDeleteInventory = false;
+          if (existsInInventory) {
+            alsoDeleteInventory = confirm(`Voulez-vous aussi effacer « ${item.name} » de l'inventaire ?`);
+          }
+
+          state.reserve = state.reserve.filter(r => r.id !== btn.dataset.id);
+          if (alsoDeleteInventory) {
+            state.inventory = state.inventory.filter(inv => !matchInventory(inv));
+          }
 
           saveAll(true); // sauvegarde locale immédiate
           state.settings.stateUpdatedAt = Date.now();
@@ -1461,7 +1472,9 @@
           renderAll();
           pushRemoteState(); // pousse state.json tout de suite
           notifyWorkerRemoveProduct(targetKey, item.name);
-          showToast(`${item.name} retiré (liste, inventaire, watchlist)`);
+          showToast(alsoDeleteInventory
+            ? `${item.name} retiré (liste, inventaire, watchlist)`
+            : `${item.name} retiré (liste, watchlist)`);
         } else if (action === 'detail') {
           const entry = getCatalogEntry(btn.dataset.key);
           if (!getBestOffer(entry)) {
