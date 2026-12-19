@@ -1,0 +1,70 @@
+{
+  "postalCode": "J4H",
+  "locale": "fr-ca",
+  "banners": ["Maxi", "Super C", "Metro", "IGA", "Walmart", "Provigo"],
+  "products": [
+    {
+      "key": "lait_2",
+      "name": "Lait 2%",
+      "family": "lait",
+      "baseUnit": "ml",
+      "query": "lait 2%",
+      "defaultSize": 4000,
+      "defaultFormat": "4 L"
+    },
+    {
+      "key": "beurre",
+      "name": "Beurre salé",
+      "family": "beurre",
+      "baseUnit": "g",
+      "query": "beurre 454",
+      "defaultSize": 454,
+      "defaultFormat": "454 g"
+    },
+    {
+      "key": "cafe_moulu_starbucks",
+      "name": "Café moulu Starbucks",
+      "family": "cafe_moulu",
+      "baseUnit": "g",
+      "query": "café moulu starbucks",
+      "defaultSize": 340,
+      "defaultFormat": "340 g"
+    },
+    {
+      "key": "cafe_moulu_lavazza",
+      "name": "Café moulu Lavazza",
+      "family": "cafe_moulu",
+      "baseUnit": "g",
+      "query": "café moulu lavazza",
+      "defaultSize": 340,
+      "defaultFormat": "340 g"
+    },
+    {
+      "key": "pates",
+      "name": "Pâtes alimentaires",
+      "family": "pates",
+      "baseUnit": "g",
+      "query": "pâtes 900g",
+      "defaultSize": 900,
+      "defaultFormat": "900 g"
+    },
+    {
+      "key": "oeufs",
+      "name": "Œufs gros",
+      "family": "oeufs",
+      "baseUnit": "œuf",
+      "query": "oeufs gros 12",
+      "defaultSize": 12,
+      "defaultFormat": "12 œufs"
+    },
+    {
+      "key": "papier_toilette",
+      "name": "Papier toilette",
+      "family": "papier_toilette",
+      "baseUnit": "rouleau",
+      "query": "papier toilette",
+      "defaultSize": 12,
+      "defaultFormat": "12 rouleaux"
+    }
+  ]
+}
