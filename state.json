@@ -70,12 +70,6 @@
       "name": "LAIT 1%",
       "normalizedKey": "lait_1",
       "targetUnitPrice": null
-    },
-    {
-      "id": "res_1797709251542_wbn27",
-      "name": "SPAGHETTI",
-      "normalizedKey": "spaghetti",
-      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -99,6 +93,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797709284231
+    "stateUpdatedAt": 1797710130897
   }
 }
