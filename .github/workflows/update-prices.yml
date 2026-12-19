@@ -1,0 +1,38 @@
+name: Mise à jour des prix Québec
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer les dépendances
+        run: pip install requests playwright
+
+      - name: Installer Chromium pour Playwright
+        run: playwright install --with-deps chromium
+
+      - name: Exécuter la collecte de prix
+        run: python scripts/collect_prices.py
+
+      - name: Sauvegarder prices.json
+        run: |
+          git config user.name "ecopanier-bot"
+          git config user.email "bot@ecopanier.local"
+          git add prices.json
+          git diff --staged --quiet || git commit -m "Mise à jour automatique des prix"
+          git push
