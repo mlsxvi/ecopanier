@@ -1,86 +1,86 @@
 {
   "week": [
     {
-      "id": "wk_1797704859051_bnfk0",
-      "name": "Lait 2%",
-      "normalizedKey": "lait_2",
-      "qty": 1,
-      "source": "iphone",
-      "sourceLabel": "Rappels",
-      "purchased": false
-    },
-    {
-      "id": "wk_1797704859051_n0pgq",
-      "name": "Café moulu Starbucks",
-      "normalizedKey": "cafe_moulu_starbucks",
+      "id": "wk_1797704170512_hfws4",
+      "name": "aliment test",
+      "normalizedKey": "aliment_test",
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
-      "id": "wk_1797704859051_qoxvg",
-      "name": "Pâtes alimentaires",
-      "normalizedKey": "pates",
-      "qty": 2,
-      "source": "reserve",
-      "sourceLabel": "Liste produits",
       "purchased": false
     }
   ],
   "reserve": [
     {
-      "id": "res_1797704859051_v2yqv",
+      "id": "res_1797681067043_1o85w",
       "name": "Lait 2%",
       "normalizedKey": "lait_2",
       "targetUnitPrice": 0.2
     },
     {
-      "id": "res_1797704859051_k6nqz",
+      "id": "res_1797681067043_mwic4",
       "name": "Beurre salé",
       "normalizedKey": "beurre",
       "targetUnitPrice": 1.15
     },
     {
-      "id": "res_1797704859051_9xp9h",
+      "id": "res_1797681067043_2opnr",
       "name": "Café moulu Lavazza",
       "normalizedKey": "cafe_moulu_lavazza",
       "targetUnitPrice": 2.3
     },
     {
-      "id": "res_1797704859051_41log",
+      "id": "res_1797681067043_s18rm",
       "name": "Pâtes alimentaires",
       "normalizedKey": "pates",
       "targetUnitPrice": 0.25
     },
     {
-      "id": "res_1797704859051_hcemz",
+      "id": "res_1797681067043_oruw9",
       "name": "Papier toilette",
       "normalizedKey": "papier_toilette",
       "targetUnitPrice": 0.65
+    },
+    {
+      "id": "res_1797684156764_mvzu4",
+      "name": "Jus orange",
+      "normalizedKey": "jus_orange",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797692677769_l9p0v",
+      "name": "Fromage pour la lasagne Lait d'avoine  épinard pour lasagne  5 tasses de coconut 5 tasses de beurre peanut croquant 5 tasses de sucre en poudre - Vérifier si nous en avons 10 tasses de Rice Krispies 4 tasses de caramel Gamache Chocolat brun / Chocolat nor mi-sucré  Lasagne 2 boites Lentille en boîte ou haricot noire 8 boites de crème de champignon Thé noir Poudre à pâte - vérifier si nous en avons Savon à vaisselle (petite bouteille)",
+      "normalizedKey": "fromage_pour_la_lasagne_lait_d_avoine_epinard_pour_lasagne_5_tasses_de_coconut_5_tasses_de_beurre_peanut_croquant_5_tasses_de_sucre_en_poudre_verifier_si_nous_en_avons_10_tasses_de_rice_krispies_4_tasses_de_caramel_gamache_chocolat_brun_chocolat_nor_mi_sucre_lasagne_2_boites_lentille_en_boite_ou_haricot_noire_8_boites_de_creme_de_champignon_the_noir_poudre_a_pate_verifier_si_nous_en_avons_savon_a_vaisselle_petite_bouteille",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797704170512_lqgta",
+      "name": "aliment test",
+      "normalizedKey": "aliment_test",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
     {
-      "id": "inv_1797704859051_nqqge",
+      "id": "inv_1797681067043_bk26z",
       "name": "Œufs gros",
       "normalizedKey": "oeufs",
       "qty": 1,
       "unit": "paquet",
-      "updatedAt": "2026-12-19T18:27:39.051Z"
+      "updatedAt": "2026-12-19T11:51:07.043Z"
     },
     {
-      "id": "inv_1797704859051_rsa2f",
+      "id": "inv_1797681067043_pff24",
       "name": "Beurre salé",
       "normalizedKey": "beurre",
       "qty": 2,
       "unit": "brique",
-      "updatedAt": "2026-12-19T18:27:39.051Z"
+      "updatedAt": "2026-12-19T11:51:07.043Z"
     }
   ],
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797704859080
+    "stateUpdatedAt": 1797705280286
   }
 }
