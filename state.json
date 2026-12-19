@@ -48,18 +48,6 @@
   ],
   "reserve": [
     {
-      "id": "res_1797706659108_unywt",
-      "name": "aliment test",
-      "normalizedKey": "aliment_test",
-      "targetUnitPrice": null
-    },
-    {
-      "id": "res_1797706753043_irboa",
-      "name": "Testtt",
-      "normalizedKey": "testtt",
-      "targetUnitPrice": null
-    },
-    {
       "id": "res_1797706861467_vlg9a",
       "name": "Poulet",
       "normalizedKey": "poulet",
@@ -111,6 +99,6 @@
   "settings": {
     "maxStores": 2,
     "minSave": 5,
-    "stateUpdatedAt": 1797709251542
+    "stateUpdatedAt": 1797709284231
   }
 }
