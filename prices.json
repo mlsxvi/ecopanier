@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T12:44:34.922944+00:00",
+  "updatedAt": "2026-12-19T15:04:50.483788+00:00",
   "postalCode": "J4H",
   "catalog": [
     {
@@ -49,6 +49,13 @@
       "name": "Papier toilette",
       "family": "papier_toilette",
       "baseUnit": "rouleau",
+      "offers": []
+    },
+    {
+      "key": "fromage_pour_la_lasagne_lait_d_avoine_epinard_pour_lasagne_5_tasses_de_coconut_5_tasses_de_beurre_peanut_croquant_5_tasses_de_sucre_en_poudre_verifier_si_nous_en_avons_10_tasses_de_rice_krispies_4_tasses_de_caramel_gamache_chocolat_brun_chocolat_nor_mi_sucre_lasagne_2_boites_lentille_en_boite_ou_haricot_noire_8_boites_de_creme_de_champignon_the_noir_poudre_a_pate_verifier_si_nous_en_avons_savon_a_vaisselle_petite_bouteille",
+      "name": "Fromage pour la lasagne Lait d'avoine  épinard pour lasagne  5 tasses de coconut 5 tasses de beurre peanut croquant 5 tasses de sucre en poudre - Vérifier si nous en avons 10 tasses de Rice Krispies 4 tasses de caramel Gamache Chocolat brun / Chocolat nor mi-sucré  Lasagne 2 boites Lentille en boîte ou haricot noire 8 boites de crème de champignon Thé noir Poudre à pâte - vérifier si nous en avons Savon à vaisselle (petite bouteille)",
+      "family": "beurre",
+      "baseUnit": "ml",
       "offers": []
     }
   ]
