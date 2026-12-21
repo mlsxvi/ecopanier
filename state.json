@@ -161,6 +161,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828527712_i7dsc",
+      "name": "Spaghettini",
+      "normalizedKey": "spaghettini",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -235,6 +244,12 @@
       "name": "Nutella",
       "normalizedKey": "nutella",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828527711_5gvcg",
+      "name": "Spaghettini",
+      "normalizedKey": "spaghettini",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -258,6 +273,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828515150
+    "stateUpdatedAt": 1797828527712
   }
 }
