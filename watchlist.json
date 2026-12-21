@@ -333,6 +333,15 @@
       "query": "Camembert",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "boeuf",
+      "name": "Boeuf",
+      "family": "oeufs",
+      "baseUnit": "g",
+      "query": "Boeuf",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
