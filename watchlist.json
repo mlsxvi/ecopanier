@@ -126,6 +126,15 @@
       "query": "SPAGHETTI",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "creton",
+      "name": "Creton",
+      "family": "creton",
+      "baseUnit": "unité",
+      "query": "Creton",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
