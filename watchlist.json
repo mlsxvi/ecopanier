@@ -135,6 +135,15 @@
       "query": "Creton",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "jambon",
+      "name": "Jambon",
+      "family": "jambon",
+      "baseUnit": "g",
+      "query": "Jambon",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
