@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:48:25.636754+00:00",
+  "updatedAt": "2026-12-21T04:48:54.073162+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -409,6 +409,49 @@
       "family": "sirop_d_eable_noix_haches_spaguettini_nutella",
       "baseUnit": "ml",
       "offers": []
+    },
+    {
+      "key": "noix_haches",
+      "name": "Noix Hachés",
+      "family": "noix_haches",
+      "baseUnit": "unité",
+      "offers": []
+    },
+    {
+      "key": "nutella",
+      "name": "Nutella",
+      "family": "nutella",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.97,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.96,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.99,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 7.5,
+          "onSale": true
+        }
+      ]
     }
   ]
 }
