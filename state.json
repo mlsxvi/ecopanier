@@ -251,6 +251,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828589555_2b56g",
+      "name": "Papier essuie tout",
+      "normalizedKey": "papier_essuie_tout",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -385,6 +394,12 @@
       "name": "Kleenex",
       "normalizedKey": "kleenex",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828589555_kfw45",
+      "name": "Papier essuie tout",
+      "normalizedKey": "papier_essuie_tout",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -408,6 +423,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828582356
+    "stateUpdatedAt": 1797828589555
   }
 }
