@@ -162,6 +162,15 @@
       "query": "bacon",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "fromage_raclette",
+      "name": "Fromage raclette",
+      "family": "fromage_raclette",
+      "baseUnit": "g",
+      "query": "Fromage raclette",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
