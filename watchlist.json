@@ -297,6 +297,15 @@
       "query": "Kleenex",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "papier_essuie_tout",
+      "name": "Papier essuie tout",
+      "family": "papier_essuie_tout",
+      "baseUnit": "rouleau",
+      "query": "Papier essuie tout",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
