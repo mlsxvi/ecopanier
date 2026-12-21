@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:47:36.961537+00:00",
+  "updatedAt": "2026-12-21T04:48:02.084172+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -280,6 +280,121 @@
       "family": "bacon_4x",
       "baseUnit": "g",
       "offers": []
+    },
+    {
+      "key": "bacon",
+      "name": "bacon",
+      "family": "bacon",
+      "baseUnit": "g",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 6.99,
+          "onSale": true
+        },
+        {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 3.97,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "500 g",
+          "size": 500,
+          "price": 14.99,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "500 g",
+          "size": 500.0,
+          "price": 4.99,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "500 g",
+          "size": 500,
+          "price": 15.0,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "375 g",
+          "size": 375.0,
+          "price": 12.0,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "fromage_raclette",
+      "name": "Fromage raclette",
+      "family": "fromage_raclette",
+      "baseUnit": "g",
+      "offers": [
+        {
+          "store": "Super C",
+          "format": "500 g",
+          "size": 500,
+          "price": 10.0,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 12.99,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "brie",
+      "name": "brie",
+      "family": "brie",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.98,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.5,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 9.99,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.0,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 13.49,
+          "onSale": true
+        }
+      ]
     }
   ]
 }
