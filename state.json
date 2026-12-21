@@ -341,6 +341,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797872922661_vakny",
+      "name": "Chou fleur",
+      "normalizedKey": "chou_fleur",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -529,6 +538,12 @@
       "name": "Broccoli",
       "normalizedKey": "broccoli",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797872922661_5aioc",
+      "name": "Chou fleur",
+      "normalizedKey": "chou_fleur",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -696,6 +711,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797872905337
+    "stateUpdatedAt": 1797872922661
   }
 }
