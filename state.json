@@ -124,7 +124,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797828465988_tdd1d",
@@ -556,11 +556,19 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-21T14:53:43.623Z"
+    },
+    {
+      "id": "inv_1797866211923_m0q2k",
+      "name": "Fromage raclette",
+      "normalizedKey": "fromage_raclette",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-21T15:16:51.923Z"
     }
   ],
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797864823623
+    "stateUpdatedAt": 1797866211924
   }
 }
