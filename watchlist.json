@@ -333,6 +333,15 @@
       "query": "Dentifrice",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "papier_mouchoir",
+      "name": "Papier mouchoir",
+      "family": "papier_mouchoir",
+      "baseUnit": "unité",
+      "query": "Papier mouchoir",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
