@@ -198,6 +198,15 @@
       "query": "Sirop d'éable Noix Hachés Spaguettini Nutella",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "noix_haches",
+      "name": "Noix Hachés",
+      "family": "noix_haches",
+      "baseUnit": "unité",
+      "query": "Noix Hachés",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
