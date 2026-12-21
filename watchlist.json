@@ -207,6 +207,15 @@
       "query": "Noix Hachés",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "nutella",
+      "name": "Nutella",
+      "family": "nutella",
+      "baseUnit": "unité",
+      "query": "Nutella",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
