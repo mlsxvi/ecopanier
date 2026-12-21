@@ -179,6 +179,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828536498_0u4tq",
+      "name": "Bières",
+      "normalizedKey": "bieres",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -265,6 +274,12 @@
       "name": "Sirop d'érable",
       "normalizedKey": "sirop_d_erable",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828536498_9rpym",
+      "name": "Bières",
+      "normalizedKey": "bieres",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -288,6 +303,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828530499
+    "stateUpdatedAt": 1797828536498
   }
 }
