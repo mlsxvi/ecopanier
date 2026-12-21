@@ -234,6 +234,15 @@
       "query": "Sirop d'érable",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "bieres",
+      "name": "Bières",
+      "family": "bieres",
+      "baseUnit": "unité",
+      "query": "Bières",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
