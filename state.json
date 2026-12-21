@@ -314,6 +314,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797864283438_yon3g",
+      "name": "Filet de porc",
+      "normalizedKey": "filet_de_porc",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -478,6 +487,12 @@
       "name": "Boeuf",
       "normalizedKey": "boeuf",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797864283437_9vsgv",
+      "name": "Filet de porc",
+      "normalizedKey": "filet_de_porc",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -501,6 +516,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797864265190
+    "stateUpdatedAt": 1797864283438
   }
 }
