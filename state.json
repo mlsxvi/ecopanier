@@ -304,7 +304,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797864265190_ksswc",
@@ -636,11 +636,19 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-21T15:26:02.566Z"
+    },
+    {
+      "id": "inv_1797866856768_wxfwf",
+      "name": "Fromage cottage",
+      "normalizedKey": "fromage_cottage",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-21T15:27:36.768Z"
     }
   ],
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797866762566
+    "stateUpdatedAt": 1797866856768
   }
 }
