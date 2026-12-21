@@ -272,15 +272,6 @@
       "defaultFormat": "1 unité"
     },
     {
-      "key": "kleenex",
-      "name": "Kleenex",
-      "family": "kleenex",
-      "baseUnit": "unité",
-      "query": "Kleenex",
-      "defaultSize": 1,
-      "defaultFormat": "1 unité"
-    },
-    {
       "key": "papier_essuie_tout",
       "name": "Papier essuie tout",
       "family": "papier_essuie_tout",
