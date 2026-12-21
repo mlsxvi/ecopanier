@@ -206,6 +206,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828555965_7d70h",
+      "name": "Thé vert",
+      "normalizedKey": "the_vert",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -310,6 +319,12 @@
       "name": "Savon à vaisselle",
       "normalizedKey": "savon_a_vaisselle",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828555965_cxa4y",
+      "name": "Thé vert",
+      "normalizedKey": "the_vert",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -333,6 +348,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828551087
+    "stateUpdatedAt": 1797828555965
   }
 }
