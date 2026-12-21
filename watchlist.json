@@ -306,6 +306,15 @@
       "query": "Papier essuie tout",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "savon_lessive",
+      "name": "Savon lessive",
+      "family": "savon_lessive",
+      "baseUnit": "unité",
+      "query": "Savon lessive",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
