@@ -369,6 +369,15 @@
       "query": "Broccoli",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "chou_fleur",
+      "name": "Chou fleur",
+      "family": "chou_fleur",
+      "baseUnit": "unité",
+      "query": "Chou fleur",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
