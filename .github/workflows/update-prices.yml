@@ -4,6 +4,11 @@ on:
   schedule:
     # Tous les jeudis à 12h00 UTC (7h00 hiver / 8h00 été au Québec)
     - cron: '0 12 * * 4'
+  push:
+    branches:
+      - main
+    paths:
+      - 'watchlist.json'
   workflow_dispatch:
 
 permissions:
