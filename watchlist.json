@@ -243,6 +243,15 @@
       "query": "Bières",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "coca_cola",
+      "name": "Coca cola",
+      "family": "coca_cola",
+      "baseUnit": "unité",
+      "query": "Coca cola",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
