@@ -315,12 +315,6 @@
       "targetUnitPrice": null
     },
     {
-      "id": "res_1797828419184_ozuf6",
-      "name": "bacon 4x",
-      "normalizedKey": "bacon_4x",
-      "targetUnitPrice": null
-    },
-    {
       "id": "res_1797828439137_gzgtu",
       "name": "bacon",
       "normalizedKey": "bacon",
@@ -474,6 +468,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797856300988
+    "stateUpdatedAt": 1797856314794
   }
 }
