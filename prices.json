@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:49:17.776266+00:00",
+  "updatedAt": "2026-12-21T04:50:03.045281+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -545,6 +545,128 @@
           "onSale": true
         }
       ]
+    },
+    {
+      "key": "coca_cola",
+      "name": "Coca cola",
+      "family": "coca_cola",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.98,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.25,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.97,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "savon_a_vaisselle",
+      "name": "Savon à vaisselle",
+      "family": "savon_a_vaisselle",
+      "baseUnit": "unité",
+      "offers": []
+    },
+    {
+      "key": "the_vert",
+      "name": "Thé vert",
+      "family": "the_vert",
+      "baseUnit": "unité",
+      "offers": []
+    },
+    {
+      "key": "vin_rouge",
+      "name": "Vin rouge",
+      "family": "vin_rouge",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 9.59,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 11.49,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 14.49,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 17.99,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "vin_blanc",
+      "name": "Vin blanc",
+      "family": "vin_blanc",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 9.59,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 11.49,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 14.49,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 17.99,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "kleenex",
+      "name": "Kleenex",
+      "family": "kleenex",
+      "baseUnit": "unité",
+      "offers": []
     }
   ]
 }
