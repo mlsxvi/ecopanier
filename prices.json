@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:44:40.649813+00:00",
+  "updatedAt": "2026-12-21T14:45:12.601237+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -1010,6 +1010,50 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "RÔTI DE CÔTE DE BŒUF PARÉ | CAP OFF BEEF RIB ROAST"
+        }
+      ]
+    },
+    {
+      "key": "haut_de_cuisse",
+      "name": "Haut de cuisse",
+      "family": "haut_de_cuisse",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "hauts de cuisse de poulet sans peau | boneless chicken thighs"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 9.0,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "PILONS OU HAUTS DE CUISSE DE POULET MAPLE LEAF PRIME, FRAIS | CHICKEN DRUMSTICKS OR THIGHS, FRESH, 872/954 G"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 8.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "HAUTS DE CUISSE DE POULET FRAIS DÉSOSSÉS"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 15.0,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "HAUTS DE CUISSE DE POULET PC MENU BLEU, 8 UN. | PC® BLUE MENU® CHICKEN THIGHS"
         }
       ]
     }
