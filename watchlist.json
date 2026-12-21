@@ -342,6 +342,15 @@
       "query": "Boeuf",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "haut_de_cuisse",
+      "name": "Haut de cuisse",
+      "family": "haut_de_cuisse",
+      "baseUnit": "unité",
+      "query": "Haut de cuisse",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
