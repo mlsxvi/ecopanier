@@ -324,6 +324,15 @@
       "query": "Piment Cayenne broyé",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "fromage_cottage",
+      "name": "Fromage cottage",
+      "family": "fromage_cottage",
+      "baseUnit": "g",
+      "query": "Fromage cottage",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
