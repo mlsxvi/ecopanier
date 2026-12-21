@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:32:29.369631+00:00",
+  "updatedAt": "2026-12-21T12:48:05.013745+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -397,13 +397,6 @@
       "offers": []
     },
     {
-      "key": "sirop_d_eable_noix_haches_spaguettini_nutella",
-      "name": "Sirop d'éable Noix Hachés Spaguettini Nutella",
-      "family": "sirop_d_eable_noix_haches_spaguettini_nutella",
-      "baseUnit": "ml",
-      "offers": []
-    },
-    {
       "key": "noix_haches",
       "name": "Noix Hachés",
       "family": "noix_haches",
@@ -655,13 +648,6 @@
       ]
     },
     {
-      "key": "kleenex",
-      "name": "Kleenex",
-      "family": "kleenex",
-      "baseUnit": "unité",
-      "offers": []
-    },
-    {
       "key": "papier_essuie_tout",
       "name": "Papier essuie tout",
       "family": "papier_essuie_tout",
@@ -768,6 +754,13 @@
           "onSale": true
         }
       ]
+    },
+    {
+      "key": "piment_cayenne_broye",
+      "name": "Piment Cayenne broyé",
+      "family": "piment_cayenne_broye",
+      "baseUnit": "unité",
+      "offers": []
     }
   ]
 }
