@@ -125,6 +125,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828465988_tdd1d",
+      "name": "brie",
+      "normalizedKey": "brie",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -169,6 +178,12 @@
       "name": "Fromage raclette",
       "normalizedKey": "fromage_raclette",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828465988_re8vr",
+      "name": "brie",
+      "normalizedKey": "brie",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -192,6 +207,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828454588
+    "stateUpdatedAt": 1797828465988
   }
 }
