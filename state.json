@@ -143,15 +143,6 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
-    },
-    {
-      "id": "wk_1797828483988_6j3yt",
-      "name": "Sirop d'éable Noix Hachés Spaguettini Nutella",
-      "normalizedKey": "sirop_d_eable_noix_haches_spaguettini_nutella",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
     }
   ],
   "reserve": [
@@ -237,6 +228,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828483988
+    "stateUpdatedAt": 1797828488848
   }
 }
