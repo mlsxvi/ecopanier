@@ -339,12 +339,6 @@
       "targetUnitPrice": null
     },
     {
-      "id": "res_1797828483987_22sjo",
-      "name": "Sirop d'éable Noix Hachés Spaguettini Nutella",
-      "normalizedKey": "sirop_d_eable_noix_haches_spaguettini_nutella",
-      "targetUnitPrice": null
-    },
-    {
       "id": "res_1797828496768_w9cj5",
       "name": "Noix Hachés",
       "normalizedKey": "noix_haches",
@@ -468,6 +462,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797856314794
+    "stateUpdatedAt": 1797856332034
   }
 }
