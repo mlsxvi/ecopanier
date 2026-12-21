@@ -173,15 +173,6 @@
       "defaultFormat": "1 unité"
     },
     {
-      "key": "camenbert",
-      "name": "Camenbert",
-      "family": "camenbert",
-      "baseUnit": "unité",
-      "query": "Camenbert",
-      "defaultSize": 1,
-      "defaultFormat": "1 unité"
-    },
-    {
       "key": "noix_haches",
       "name": "Noix Hachés",
       "family": "noix_haches",
