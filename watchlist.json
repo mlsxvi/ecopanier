@@ -216,6 +216,15 @@
       "query": "Nutella",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "spaghettini",
+      "name": "Spaghettini",
+      "family": "pates",
+      "baseUnit": "g",
+      "query": "Spaghettini",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
