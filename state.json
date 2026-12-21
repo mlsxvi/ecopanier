@@ -260,6 +260,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828593481_28wzm",
+      "name": "Savon lessive",
+      "normalizedKey": "savon_lessive",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -400,6 +409,12 @@
       "name": "Papier essuie tout",
       "normalizedKey": "papier_essuie_tout",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828593481_z1sgj",
+      "name": "Savon lessive",
+      "normalizedKey": "savon_lessive",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -423,6 +438,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828589555
+    "stateUpdatedAt": 1797828593481
   }
 }
