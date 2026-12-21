@@ -233,6 +233,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828578183_khgz6",
+      "name": "Papier toilette",
+      "normalizedKey": "papier_toilette",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -355,6 +364,12 @@
       "name": "Vin blanc",
       "normalizedKey": "vin_blanc",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828578183_p6t9x",
+      "name": "Papier toilette",
+      "normalizedKey": "papier_toilette",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -378,6 +393,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828572753
+    "stateUpdatedAt": 1797828578183
   }
 }
