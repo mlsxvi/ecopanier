@@ -152,6 +152,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828515150_z3p28",
+      "name": "Nutella",
+      "normalizedKey": "nutella",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -220,6 +229,12 @@
       "name": "Noix Hachés",
       "normalizedKey": "noix_haches",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828515150_kxis2",
+      "name": "Nutella",
+      "normalizedKey": "nutella",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -243,6 +258,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828496769
+    "stateUpdatedAt": 1797828515150
   }
 }
