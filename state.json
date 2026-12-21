@@ -160,7 +160,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797828527712_i7dsc",
@@ -660,11 +660,19 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-21T15:33:21.366Z"
+    },
+    {
+      "id": "inv_1797867231335_9m0o0",
+      "name": "Nutella",
+      "normalizedKey": "nutella",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-21T15:33:51.335Z"
     }
   ],
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797867201366
+    "stateUpdatedAt": 1797867231335
   }
 }
