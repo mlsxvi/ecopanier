@@ -215,6 +215,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828568288_m36gz",
+      "name": "Vin rouge",
+      "normalizedKey": "vin_rouge",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -325,6 +334,12 @@
       "name": "Thé vert",
       "normalizedKey": "the_vert",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828568287_58naf",
+      "name": "Vin rouge",
+      "normalizedKey": "vin_rouge",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -348,6 +363,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828555965
+    "stateUpdatedAt": 1797828568288
   }
 }
