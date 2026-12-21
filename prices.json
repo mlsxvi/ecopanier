@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T13:58:51.763583+00:00",
+  "updatedAt": "2026-12-21T14:44:40.649813+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -913,6 +913,103 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "FROMAGE COTTAGE SELECTION | SELECTION COTTAGE CHEESE"
+        }
+      ]
+    },
+    {
+      "key": "camembert",
+      "name": "Camembert",
+      "family": "camembert",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.0,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "FROMAGE BRIE OU CAMEMBERT AGROPUR | CHEESE, 170 G"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 9.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "FROMAGE BRIE OU CAMEMBERT ÎLE DE FRANCE"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.0,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "MONSIEUR GUSTAV DOUBLE CRÈME CAMEMBERT, 125 G"
+        }
+      ]
+    },
+    {
+      "key": "boeuf",
+      "name": "Boeuf",
+      "family": "oeufs",
+      "baseUnit": "g",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 6.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "BOEUF-PORC-VEAU HACHÉS MAIGRES | LEAN GROUND BEEF-PORK-VEAL"
+        },
+        {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 7.97,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Boeuf salé Purefoods"
+        },
+        {
+          "store": "Maxi",
+          "format": "500 g",
+          "size": 500,
+          "price": 6.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "BOEUF ET PORC HACHÉ FORMAT CLUB | LEAN GROUND BEEF AND PORK CLUB SIZE"
+        },
+        {
+          "store": "IGA",
+          "format": "500 g",
+          "size": 500,
+          "price": 5.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "POULET, PORC OU BŒUF POUR FONDUE CHINOISE SURGELÉS COMPLIMENTS"
+        },
+        {
+          "store": "Super C",
+          "format": "500 g",
+          "size": 500,
+          "price": 8.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "boeuf haché maigre | lean ground beef"
+        },
+        {
+          "store": "Provigo",
+          "format": "500 g",
+          "size": 500,
+          "price": 8.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "RÔTI DE CÔTE DE BŒUF PARÉ | CAP OFF BEEF RIB ROAST"
         }
       ]
     }
