@@ -143,6 +143,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828496769_mfcsq",
+      "name": "Noix Hachés",
+      "normalizedKey": "noix_haches",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -205,6 +214,12 @@
       "name": "Sirop d'éable Noix Hachés Spaguettini Nutella",
       "normalizedKey": "sirop_d_eable_noix_haches_spaguettini_nutella",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828496768_w9cj5",
+      "name": "Noix Hachés",
+      "normalizedKey": "noix_haches",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -228,6 +243,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828488848
+    "stateUpdatedAt": 1797828496769
   }
 }
