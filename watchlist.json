@@ -315,6 +315,15 @@
       "query": "Papier mouchoir",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "piment_cayenne_broye",
+      "name": "Piment Cayenne broyé",
+      "family": "piment_cayenne_broye",
+      "baseUnit": "unité",
+      "query": "Piment Cayenne broyé",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
