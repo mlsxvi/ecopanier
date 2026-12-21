@@ -171,6 +171,15 @@
       "query": "Fromage raclette",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "brie",
+      "name": "brie",
+      "family": "brie",
+      "baseUnit": "unité",
+      "query": "brie",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
