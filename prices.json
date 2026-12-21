@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:46:59.290381+00:00",
+  "updatedAt": "2026-12-21T04:47:36.961537+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -223,6 +223,63 @@
           "onSale": true
         }
       ]
+    },
+    {
+      "key": "jambon",
+      "name": "Jambon",
+      "family": "jambon",
+      "baseUnit": "g",
+      "offers": [
+        {
+          "store": "Super C",
+          "format": "500 g",
+          "size": 500,
+          "price": 2.99,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 6.99,
+          "onSale": true
+        },
+        {
+          "store": "Walmart",
+          "format": "800 g",
+          "size": 800.0,
+          "price": 8.97,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "500 g",
+          "size": 500,
+          "price": 3.19,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "500 g",
+          "size": 500,
+          "price": 2.99,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "550 g",
+          "size": 550.0,
+          "price": 6.0,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "bacon_4x",
+      "name": "bacon 4x",
+      "family": "bacon_4x",
+      "baseUnit": "g",
+      "offers": []
     }
   ]
 }
