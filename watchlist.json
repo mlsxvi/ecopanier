@@ -225,6 +225,15 @@
       "query": "Spaghettini",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "sirop_d_erable",
+      "name": "Sirop d'érable",
+      "family": "sirop_d_erable",
+      "baseUnit": "ml",
+      "query": "Sirop d'érable",
+      "defaultSize": 1000,
+      "defaultFormat": "1 L"
     }
   ]
 }
