@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T12:31:45.524140+00:00",
+  "updatedAt": "2026-12-21T12:32:29.369631+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -273,13 +273,6 @@
           "onSale": true
         }
       ]
-    },
-    {
-      "key": "bacon_4x",
-      "name": "bacon 4x",
-      "family": "bacon_4x",
-      "baseUnit": "g",
-      "offers": []
     },
     {
       "key": "bacon",
