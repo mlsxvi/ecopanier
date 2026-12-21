@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:45:12.601237+00:00",
+  "updatedAt": "2026-12-21T14:53:56.252876+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -1056,6 +1056,13 @@
           "title": "HAUTS DE CUISSE DE POULET PC MENU BLEU, 8 UN. | PC® BLUE MENU® CHICKEN THIGHS"
         }
       ]
+    },
+    {
+      "key": "camenbert",
+      "name": "Camenbert",
+      "family": "camenbert",
+      "baseUnit": "unité",
+      "offers": []
     }
   ]
 }
