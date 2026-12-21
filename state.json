@@ -142,7 +142,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797828496769_mfcsq",
@@ -508,6 +508,12 @@
       "name": "Haut de cuisse",
       "normalizedKey": "haut_de_cuisse",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797864823622_65g06",
+      "name": "Camenbert",
+      "normalizedKey": "camenbert",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -542,11 +548,19 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-21T14:51:16.137Z"
+    },
+    {
+      "id": "inv_1797864823623_zvczt",
+      "name": "Camenbert",
+      "normalizedKey": "camenbert",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-21T14:53:43.623Z"
     }
   ],
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797864676137
+    "stateUpdatedAt": 1797864823623
   }
 }
