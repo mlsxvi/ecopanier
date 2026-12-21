@@ -323,6 +323,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797864296090_7qwhg",
+      "name": "Haut de cuisse",
+      "normalizedKey": "haut_de_cuisse",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -493,6 +502,12 @@
       "name": "Filet de porc",
       "normalizedKey": "filet_de_porc",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797864296089_nb29z",
+      "name": "Haut de cuisse",
+      "normalizedKey": "haut_de_cuisse",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -516,6 +531,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797864283438
+    "stateUpdatedAt": 1797864296090
   }
 }
