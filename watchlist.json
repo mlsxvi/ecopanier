@@ -146,15 +146,6 @@
       "defaultFormat": "500 g"
     },
     {
-      "key": "bacon_4x",
-      "name": "bacon 4x",
-      "family": "bacon_4x",
-      "baseUnit": "g",
-      "query": "bacon 4x",
-      "defaultSize": 500,
-      "defaultFormat": "500 g"
-    },
-    {
       "key": "bacon",
       "name": "bacon",
       "family": "bacon",
