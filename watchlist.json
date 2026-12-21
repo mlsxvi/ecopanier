@@ -279,6 +279,15 @@
       "query": "Vin rouge",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "vin_blanc",
+      "name": "Vin blanc",
+      "family": "vin_blanc",
+      "baseUnit": "unité",
+      "query": "Vin blanc",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
