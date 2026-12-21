@@ -170,6 +170,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797828530499_8ympz",
+      "name": "Sirop d'érable",
+      "normalizedKey": "sirop_d_erable",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -250,6 +259,12 @@
       "name": "Spaghettini",
       "normalizedKey": "spaghettini",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797828530498_mqqej",
+      "name": "Sirop d'érable",
+      "normalizedKey": "sirop_d_erable",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -273,6 +288,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797828527712
+    "stateUpdatedAt": 1797828530499
   }
 }
