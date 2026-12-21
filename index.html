@@ -1050,7 +1050,9 @@
                 <span class="text-gray-500">(${formatCAD(best.unitPrice)} / ${formatUnitLabel(best.baseUnit)})</span>
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${best.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}">${best.onSale ? 'En vente' : 'Prix régulier'}</span>
               </div>
-            ` : `<p class="mt-1 text-xs text-amber-700 font-medium">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
+            ` : entry && entry.notFound
+              ? `<p class="mt-1 text-xs text-red-600 font-semibold">⚠️ ${entry.statusMessage || "Produit introuvable (vérifiez l'orthographe)"} · touchez pour relancer</p>`
+              : `<p class="mt-1 text-xs text-amber-700 font-medium">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
             ${alt ? `
               <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium">
                 💡 Autre marque en vente : <strong>${alt.product.name}</strong> (${alt.offer.store} · ${formatCAD(alt.offer.price)} / ${alt.offer.format})
@@ -1092,7 +1094,9 @@
                   (${formatCAD(best.unitPrice)} / ${formatUnitLabel(best.baseUnit)})
                   <span class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${best.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}">${best.onSale ? 'En vente' : 'Prix régulier'}</span>
                 </p>
-              ` : `<p class="text-xs text-amber-700 font-medium mt-0.5">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
+              ` : entry && entry.notFound
+                ? `<p class="text-xs text-red-600 font-semibold mt-0.5">⚠️ ${entry.statusMessage || "Produit introuvable (vérifiez l'orthographe)"} · touchez pour relancer</p>`
+                : `<p class="text-xs text-amber-700 font-medium mt-0.5">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
               ${alt ? `<p class="text-[11px] text-amber-800 mt-1">💡 Autre marque en vente : <strong>${alt.product.name}</strong> (${alt.offer.store})</p>` : ''}
             </div>
             <button type="button" data-action="del-reserve" data-id="${r.id}" class="p-1 text-gray-300 hover:text-red-500 text-lg leading-none" title="Effacer">&times;</button>
@@ -1645,6 +1649,11 @@
             if (!remoteItem || !remoteItem.key) return;
             const local = state.catalog.find(c => c.key === remoteItem.key);
             const remoteOffers = Array.isArray(remoteItem.offers) ? remoteItem.offers : [];
+
+            if (local) {
+              local.notFound = Boolean(remoteItem.notFound);
+              local.statusMessage = remoteItem.statusMessage || null;
+            }
             if (!remoteOffers.length) return;
 
             if (!local) {
