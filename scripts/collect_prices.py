@@ -68,26 +68,6 @@ def parse_size(text, base_unit, default_size, default_format):
     return default_size, default_format
 
 
-def is_active_flyer_item(it, now_utc):
-    """Retourne True uniquement si l'item provient d'une circulaire active."""
-    # Rejeter les résultats hors circulaire (ex. catalogue e-commerce régulier)
-    if not it.get("flyer_item_id") and it.get("item_type") != "flyer":
-        return False
-
-    valid_to = it.get("valid_to")
-    if valid_to:
-        try:
-            dt = datetime.fromisoformat(str(valid_to).replace("Z", "+00:00"))
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            if dt < now_utc:
-                return False
-        except ValueError:
-            pass
-
-    return True
-
-
 def search_flipp(query, postal_code, locale):
     params = {
         "locale": locale,
@@ -116,6 +96,7 @@ def main():
     now_utc = datetime.now(timezone.utc)
 
     new_catalog = []
+    not_found_list = []
 
     print(f"Démarrage collecte : {len(products)} produits | code postal={postal_code} | locale={locale}")
 
@@ -137,9 +118,6 @@ def main():
             items = []
 
         for it in items:
-            if not is_active_flyer_item(it, now_utc):
-                continue
-
             merchant = it.get("merchant_name") or it.get("merchant")
             store = match_banner(merchant, banners)
             price = it.get("current_price")
@@ -154,6 +132,19 @@ def main():
             if price_val <= 0:
                 continue
 
+            # Vérifie si c'est un rabais de circulaire actif ou un prix régulier
+            is_flyer = bool(it.get("flyer_item_id") or it.get("item_type") == "flyer")
+            valid_to = it.get("valid_to")
+            if is_flyer and valid_to:
+                try:
+                    dt = datetime.fromisoformat(str(valid_to).replace("Z", "+00:00"))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    if dt < now_utc:
+                        is_flyer = False  # Circulaire expirée
+                except ValueError:
+                    pass
+
             combined_text = " ".join(
                 str(x or "") for x in (it.get("name"), it.get("description"), it.get("post_price_text"))
             )
@@ -164,8 +155,8 @@ def main():
                 "format": fmt,
                 "size": size,
                 "price": price_val,
-                "onSale": True,
-                "validTo": it.get("valid_to"),
+                "onSale": is_flyer,
+                "validTo": valid_to if is_flyer else None,
                 "title": (it.get("name") or "").strip(),
             }
 
@@ -173,26 +164,42 @@ def main():
             if not prev or (offer["price"] / max(offer["size"], 1)) < (prev["price"] / max(prev["size"], 1)):
                 best_by_store[store] = offer
 
-        print(f"  -> {len(best_by_store)} offre(s) de circulaire retenue(s) pour '{key}' : {list(best_by_store.keys())}")
+        offers_list = list(best_by_store.values())
+        not_found = len(offers_list) == 0
 
-        new_catalog.append({
+        if not_found:
+            status_msg = f"Produit introuvable ({query}) — vérifiez l'orthographe ou utilisez un nom plus général"
+            not_found_list.append(p["name"])
+            print(f"  -> [INTROUVABLE] {status_msg}")
+        else:
+            status_msg = None
+            print(f"  -> {len(offers_list)} offre(s) retenue(s) pour '{key}' : {list(best_by_store.keys())}")
+
+        entry = {
             "key": key,
             "name": p["name"],
             "family": p["family"],
             "baseUnit": p["baseUnit"],
-            "offers": list(best_by_store.values()),
-        })
+            "offers": offers_list,
+            "notFound": not_found,
+        }
+        if status_msg:
+            entry["statusMessage"] = status_msg
+
+        new_catalog.append(entry)
 
     output = {
         "updatedAt": now_utc.isoformat(),
         "postalCode": postal_code,
+        "notFoundCount": len(not_found_list),
+        "notFoundProducts": not_found_list,
         "catalog": new_catalog,
     }
 
     with open(PRICES_PATH, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"prices.json mis à jour avec {len(new_catalog)} produits.")
+    print(f"prices.json mis à jour avec {len(new_catalog)} produits ({len(not_found_list)} introuvable(s)).")
 
 
 if __name__ == "__main__":
