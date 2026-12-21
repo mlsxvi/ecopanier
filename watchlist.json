@@ -288,6 +288,15 @@
       "query": "Vin blanc",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "kleenex",
+      "name": "Kleenex",
+      "family": "kleenex",
+      "baseUnit": "unité",
+      "query": "Kleenex",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
