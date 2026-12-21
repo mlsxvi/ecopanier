@@ -278,6 +278,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797856260677_9cg9b",
+      "name": "Papier mouchoir",
+      "normalizedKey": "papier_mouchoir",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -436,6 +445,12 @@
       "name": "Dentifrice",
       "normalizedKey": "dentifrice",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797856260676_5yrbb",
+      "name": "Papier mouchoir",
+      "normalizedKey": "papier_mouchoir",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -459,6 +474,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797856247163
+    "stateUpdatedAt": 1797856260677
   }
 }
