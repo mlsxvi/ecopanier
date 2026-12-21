@@ -268,7 +268,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797854571822_tts42",
@@ -628,11 +628,19 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-21T15:25:59.633Z"
+    },
+    {
+      "id": "inv_1797866762566_jm9vm",
+      "name": "Assouplisseur",
+      "normalizedKey": "assouplisseur",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-21T15:26:02.566Z"
     }
   ],
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797866759633
+    "stateUpdatedAt": 1797866762566
   }
 }
