@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T15:38:37.477607+00:00",
+  "updatedAt": "2026-12-21T17:08:39.894379+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -135,15 +135,6 @@
           "title": "CUISSES DE POULET FRAIS AVEC DOS | FRESH CHICKEN LEGS WITH BACK"
         },
         {
-          "store": "Maxi",
-          "format": "954 g",
-          "size": 954.0,
-          "price": 9.0,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "PILONS OU HAUTS DE CUISSE DE POULET MAPLE LEAF PRIME, FRAIS | CHICKEN DRUMSTICKS OR THIGHS, FRESH, 872/954 G"
-        },
-        {
           "store": "Metro",
           "format": "500 g",
           "size": 500,
@@ -151,6 +142,15 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "CUISSES DE POULET FRAIS AVEC DOS | FRESH CHICKEN LEGS WITH BACK, ECONOMIC PACK"
+        },
+        {
+          "store": "Maxi",
+          "format": "954 g",
+          "size": 954.0,
+          "price": 9.0,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "PILONS OU HAUTS DE CUISSE DE POULET MAPLE LEAF PRIME, FRAIS | CHICKEN DRUMSTICKS OR THIGHS, FRESH, 872/954 G"
         },
         {
           "store": "IGA",
@@ -1063,6 +1063,41 @@
       "family": "camenbert",
       "baseUnit": "unité",
       "offers": []
+    },
+    {
+      "key": "broccoli",
+      "name": "Broccoli",
+      "family": "broccoli",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.5,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "COURONNES DE BROCOLI | BROCCOLI CROWNS"
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "FLEURETTES DE BROCOLI OU DE CHOU-FLEUR | BROCCOLI OR CAULIFLOWER FLORETS"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.79,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "couronne de brocoli | broccoli crown"
+        }
+      ]
     }
   ]
 }
