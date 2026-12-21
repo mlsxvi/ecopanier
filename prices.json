@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:48:02.084172+00:00",
+  "updatedAt": "2026-12-21T04:48:25.636754+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -367,10 +367,10 @@
           "onSale": true
         },
         {
-          "store": "Provigo",
+          "store": "Maxi",
           "format": "1 unité",
           "size": 1,
-          "price": 3.5,
+          "price": 6.0,
           "onSale": true
         },
         {
@@ -381,10 +381,10 @@
           "onSale": true
         },
         {
-          "store": "Maxi",
+          "store": "Provigo",
           "format": "1 unité",
           "size": 1,
-          "price": 6.0,
+          "price": 3.5,
           "onSale": true
         },
         {
@@ -395,6 +395,20 @@
           "onSale": true
         }
       ]
+    },
+    {
+      "key": "camenbert",
+      "name": "Camenbert",
+      "family": "camenbert",
+      "baseUnit": "unité",
+      "offers": []
+    },
+    {
+      "key": "sirop_d_eable_noix_haches_spaguettini_nutella",
+      "name": "Sirop d'éable Noix Hachés Spaguettini Nutella",
+      "family": "sirop_d_eable_noix_haches_spaguettini_nutella",
+      "baseUnit": "ml",
+      "offers": []
     }
   ]
 }
