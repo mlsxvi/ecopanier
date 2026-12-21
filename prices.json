@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T13:57:49.471938+00:00",
+  "updatedAt": "2026-12-21T13:58:51.763583+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -462,13 +462,6 @@
           "title": "L'EXTRA BRIE BRIE DOUBLE CRÈME"
         }
       ]
-    },
-    {
-      "key": "camenbert",
-      "name": "Camenbert",
-      "family": "camenbert",
-      "baseUnit": "unité",
-      "offers": []
     },
     {
       "key": "noix_haches",
