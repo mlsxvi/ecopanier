@@ -68,6 +68,26 @@ def parse_size(text, base_unit, default_size, default_format):
     return default_size, default_format
 
 
+def is_active_flyer_item(it, now_utc):
+    """Retourne True uniquement si l'item provient d'une circulaire active."""
+    # Rejeter les résultats hors circulaire (ex. catalogue e-commerce régulier)
+    if not it.get("flyer_item_id") and it.get("item_type") != "flyer":
+        return False
+
+    valid_to = it.get("valid_to")
+    if valid_to:
+        try:
+            dt = datetime.fromisoformat(str(valid_to).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            if dt < now_utc:
+                return False
+        except ValueError:
+            pass
+
+    return True
+
+
 def search_flipp(query, postal_code, locale):
     params = {
         "locale": locale,
@@ -89,14 +109,12 @@ def search_flipp(query, postal_code, locale):
 
 def main():
     watchlist = load_json(WATCHLIST_PATH, {})
-    existing = load_json(PRICES_PATH, {"catalog": []})
-
     postal_code = normalize_postal_code(watchlist.get("postalCode", "J4H1A1"))
     locale = watchlist.get("locale", "fr-ca")
     banners = watchlist.get("banners", ["Maxi", "Super C", "Metro", "IGA", "Walmart", "Provigo"])
     products = watchlist.get("products", [])
+    now_utc = datetime.now(timezone.utc)
 
-    existing_by_key = {item["key"]: item for item in existing.get("catalog", [])}
     new_catalog = []
 
     print(f"Démarrage collecte : {len(products)} produits | code postal={postal_code} | locale={locale}")
@@ -119,6 +137,9 @@ def main():
             items = []
 
         for it in items:
+            if not is_active_flyer_item(it, now_utc):
+                continue
+
             merchant = it.get("merchant_name") or it.get("merchant")
             store = match_banner(merchant, banners)
             price = it.get("current_price")
@@ -144,19 +165,15 @@ def main():
                 "size": size,
                 "price": price_val,
                 "onSale": True,
+                "validTo": it.get("valid_to"),
+                "title": (it.get("name") or "").strip(),
             }
 
             prev = best_by_store.get(store)
             if not prev or (offer["price"] / max(offer["size"], 1)) < (prev["price"] / max(prev["size"], 1)):
                 best_by_store[store] = offer
 
-        print(f"  -> {len(best_by_store)} offre(s) retenue(s) pour '{key}' : {list(best_by_store.keys())}")
-
-        prev_entry = existing_by_key.get(key, {})
-        for old_offer in prev_entry.get("offers", []):
-            st = old_offer.get("store")
-            if st and st not in best_by_store:
-                best_by_store[st] = old_offer
+        print(f"  -> {len(best_by_store)} offre(s) de circulaire retenue(s) pour '{key}' : {list(best_by_store.keys())}")
 
         new_catalog.append({
             "key": key,
@@ -167,7 +184,7 @@ def main():
         })
 
     output = {
-        "updatedAt": datetime.now(timezone.utc).isoformat(),
+        "updatedAt": now_utc.isoformat(),
         "postalCode": postal_code,
         "catalog": new_catalog,
     }
