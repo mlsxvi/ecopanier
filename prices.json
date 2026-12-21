@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T04:48:54.073162+00:00",
+  "updatedAt": "2026-12-21T04:49:17.776266+00:00",
   "postalCode": "J4M2Y2",
   "catalog": [
     {
@@ -449,6 +449,99 @@
           "format": "1 unité",
           "size": 1,
           "price": 7.5,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "spaghettini",
+      "name": "Spaghettini",
+      "family": "pates",
+      "baseUnit": "g",
+      "offers": []
+    },
+    {
+      "key": "sirop_d_erable",
+      "name": "Sirop d'érable",
+      "family": "sirop_d_erable",
+      "baseUnit": "ml",
+      "offers": [
+        {
+          "store": "Provigo",
+          "format": "540 ML",
+          "size": 540.0,
+          "price": 6.0,
+          "onSale": true
+        },
+        {
+          "store": "Super C",
+          "format": "1 L",
+          "size": 1000,
+          "price": 5.97,
+          "onSale": true
+        },
+        {
+          "store": "Walmart",
+          "format": "1 L",
+          "size": 1000,
+          "price": 8.97,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "1 L",
+          "size": 1000,
+          "price": 9.99,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "1 L",
+          "size": 1000,
+          "price": 18.99,
+          "onSale": true
+        }
+      ]
+    },
+    {
+      "key": "bieres",
+      "name": "Bières",
+      "family": "bieres",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 9.99,
+          "onSale": true
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 20.99,
+          "onSale": true
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 10.0,
+          "onSale": true
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 10.99,
           "onSale": true
         }
       ]
