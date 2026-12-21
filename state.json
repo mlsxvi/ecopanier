@@ -296,6 +296,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797857522338_4edpv",
+      "name": "Fromage cottage",
+      "normalizedKey": "fromage_cottage",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -448,6 +457,12 @@
       "name": "Piment Cayenne broyé",
       "normalizedKey": "piment_cayenne_broye",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797857522337_4mhd7",
+      "name": "Fromage cottage",
+      "normalizedKey": "fromage_cottage",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -471,6 +486,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797857263079
+    "stateUpdatedAt": 1797857522338
   }
 }
