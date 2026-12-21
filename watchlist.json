@@ -270,6 +270,15 @@
       "query": "Thé vert",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "vin_rouge",
+      "name": "Vin rouge",
+      "family": "vin_rouge",
+      "baseUnit": "unité",
+      "query": "Vin rouge",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
