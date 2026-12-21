@@ -324,6 +324,15 @@
       "query": "Assouplisseur",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "dentifrice",
+      "name": "Dentifrice",
+      "family": "dentifrice",
+      "baseUnit": "unité",
+      "query": "Dentifrice",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
