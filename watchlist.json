@@ -189,6 +189,15 @@
       "query": "Camenbert",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "sirop_d_eable_noix_haches_spaguettini_nutella",
+      "name": "Sirop d'éable Noix Hachés Spaguettini Nutella",
+      "family": "sirop_d_eable_noix_haches_spaguettini_nutella",
+      "baseUnit": "ml",
+      "query": "Sirop d'éable Noix Hachés Spaguettini Nutella",
+      "defaultSize": 1000,
+      "defaultFormat": "1 L"
     }
   ]
 }
