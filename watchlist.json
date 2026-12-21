@@ -324,6 +324,15 @@
       "query": "Fromage cottage",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "camembert",
+      "name": "Camembert",
+      "family": "camembert",
+      "baseUnit": "unité",
+      "query": "Camembert",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
