@@ -386,6 +386,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797910993978_owj27",
+      "name": "Tisanes",
+      "normalizedKey": "tisanes",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -598,6 +607,12 @@
       "name": "Thé",
       "normalizedKey": "the",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797910993977_ss6gs",
+      "name": "Tisanes",
+      "normalizedKey": "tisanes",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -749,6 +764,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910986536
+    "stateUpdatedAt": 1797910993978
   }
 }
