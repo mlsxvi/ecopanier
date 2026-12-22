@@ -441,12 +441,6 @@
       "targetUnitPrice": null
     },
     {
-      "id": "res_1797828551087_rxf69",
-      "name": "Savon à vaisselle",
-      "normalizedKey": "savon_a_vaisselle",
-      "targetUnitPrice": null
-    },
-    {
       "id": "res_1797828555965_cxa4y",
       "name": "Thé vert",
       "normalizedKey": "the_vert",
@@ -645,14 +639,6 @@
       "updatedAt": "2026-12-21T15:25:50.099Z"
     },
     {
-      "id": "inv_1797866755383_55ss5",
-      "name": "Savon à vaisselle",
-      "normalizedKey": "savon_a_vaisselle",
-      "qty": 1,
-      "unit": "unité",
-      "updatedAt": "2026-12-21T15:25:55.383Z"
-    },
-    {
       "id": "inv_1797866759633_ts828",
       "name": "Savon lessive",
       "normalizedKey": "savon_lessive",
@@ -712,6 +698,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910808958
+    "stateUpdatedAt": 1797910842655
   }
 }
