@@ -1,0 +1,24 @@
+{
+  "rec_1797959632662_d9wm3": {
+    "id": "rec_1797959632662_d9wm3",
+    "title": "Ragoût de boulettes et de pattes de cochon",
+    "sourceBrand": "autre",
+    "sourceRef": null,
+    "allergens": [
+      "noix",
+      "lait",
+      "oeufs",
+      "ble_gluten",
+      "soya",
+      "poissons",
+      "crustaces",
+      "moutarde"
+    ],
+    "allergenWarning": "Détection indicative uniquement — aucune garantie d’absence d’allergènes ou de traces croisées. Vérifie toujours les emballages.",
+    "originalVersionId": "ver_t_1797959632662_3do9a",
+    "activeVersionId": "ver_a_1797959632668_k75tq",
+    "createdAt": 1797959632662,
+    "updatedAt": 1797959632662,
+    "deletedAt": null
+  }
+}
