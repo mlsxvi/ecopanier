@@ -538,6 +538,12 @@
       "name": "Chou fleur",
       "normalizedKey": "chou_fleur",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797910556872_sxjwa",
+      "name": "Assouplissant",
+      "normalizedKey": "assouplissant",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -705,6 +711,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910542716
+    "stateUpdatedAt": 1797910556872
   }
 }
