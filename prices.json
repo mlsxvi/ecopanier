@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:42:51.957471+00:00",
+  "updatedAt": "2026-12-22T03:43:18.225334+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 13,
   "notFoundProducts": [
@@ -1301,6 +1301,69 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "TARTE PACANES | PIE"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "the",
+      "name": "Thé",
+      "family": "the",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.25,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "JUS OASIS OU THÉ GLACÉ ARIZONA, 960 ML OU BOISSONS EXOTIQUES DEL MONTE, 1 L"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.25,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "JUS OU BOISSON ALLEN'S OU DEL MONTE, 1 L OU THÉ GLACÉ ARIZONA, 960 ML | ALLEN'S OR DEL MONTE JUICE OR DRINK OR OASIS JUICE OR ARIZONA ICED TEA"
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "POMMES DE TERRE GRELOTS THE LITTLE POTATO CO. | THE LITTLE POTATO CO. CREAMER POTATOES"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.49,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "COCKTAIL DE TOMATE ET DE PALOURDES MOTT'S CLAMATO COCKTAIL AUX FRUITS OCEAN SPRAY OU THÉ GLACÉ NESTEA TOMATO AND CLAM COCKTAIL, FRUIT COCKTAIL OR ICED TEA 1,89 L"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "pommes de terre grelots The Little Potato Co. | The Little Potato Co. creamer potatoes"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.47,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Oreiller The Blue Whale"
         }
       ],
       "notFound": false
