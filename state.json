@@ -775,8 +775,8 @@
     }
   ],
   "settings": {
-    "maxStores": 4,
+    "maxStores": 2,
     "minSave": 0,
-    "stateUpdatedAt": 1797911555852
+    "stateUpdatedAt": 1797911570221
   }
 }
