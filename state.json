@@ -722,12 +722,12 @@
   ],
   "settings": {
     "maxStores": 2,
-    "minSave": 0,
+    "minSave": 3,
     "rejectedOffers": {
       "beurre": []
     },
     "groupMode": "store",
     "customAisles": {},
-    "stateUpdatedAt": 1797948150867
+    "stateUpdatedAt": 1797948161150
   }
 }
