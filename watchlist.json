@@ -344,15 +344,6 @@
       "defaultFormat": "1 unité"
     },
     {
-      "key": "camenbert",
-      "name": "Camenbert",
-      "family": "camenbert",
-      "baseUnit": "unité",
-      "query": "Camenbert",
-      "defaultSize": 1,
-      "defaultFormat": "1 unité"
-    },
-    {
       "key": "broccoli",
       "name": "Broccoli",
       "family": "broccoli",
