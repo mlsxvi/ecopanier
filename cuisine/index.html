@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Cuisine Intelligente</title>
 
-  <!-- Mode plein écran sur iPhone et iPad -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Cuisine" />
@@ -27,10 +26,19 @@
       --accent-border: #fed7aa;
       --green: #15803d;
       --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
       --amber: #b45309;
       --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
       --red: #b91c1c;
       --red-soft: #fef2f2;
+      --red-border: #fecaca;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
@@ -41,7 +49,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: calc(96px + var(--safe-bottom));
+      padding-bottom: calc(104px + var(--safe-bottom));
       line-height: 1.45;
     }
 
@@ -49,133 +57,201 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-icon {
-      width: 36px; height: 36px; border-radius: 11px;
+      width: 34px; height: 34px; border-radius: 10px;
       background: var(--accent); color: #fff;
       display: flex; align-items: center; justify-content: center;
-      font-size: 19px; flex-shrink: 0;
+      font-size: 18px; flex-shrink: 0;
     }
-    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
-    .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+    .brand h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .pill-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
       border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
     }
-    .pill-btn.green { background: var(--green-soft); border-color: #bbf7d0; color: var(--green); }
+    .pill-btn.green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
     .pill-btn:active { transform: scale(0.96); }
+    .pill-btn:disabled { opacity: 0.55; cursor: wait; }
 
-    main { max-width: 680px; margin: 0 auto; padding: 16px; }
+    main { max-width: 760px; margin: 0 auto; padding: 14px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
     .card h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
     .card p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     .card p:last-child { margin-bottom: 0; }
 
-    .check-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    details.sys-details summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    details.sys-details summary::-webkit-details-marker { display: none; }
+
+    .check-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 7px; }
     .check-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 12px; background: var(--bg);
-      border: 1px solid var(--border); font-size: 13px;
+      padding: 9px 11px; border-radius: 11px; background: var(--bg);
+      border: 1px solid var(--border); font-size: 12.5px;
     }
     .check-label { font-weight: 700; }
     .check-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; word-break: break-word; }
-    .badge { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
-    .badge.ok { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
-    .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
-    .badge.err { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .badge.ok, .badge.confirmed { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .badge.warn, .badge.to_verify { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge.ai, .badge.ai_estimate { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+    .badge.blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .badge.err { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .badge.neutral { background: var(--bg); color: var(--muted); border-color: var(--border); }
+    .badge.clickable { cursor: pointer; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .btn {
-      border: none; border-radius: 12px; padding: 10px 14px;
+      border: none; border-radius: 11px; padding: 10px 14px;
       font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn.primary { background: var(--accent); color: #fff; }
+    .btn.dark { background: #1c1917; color: #fff; }
     .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn.danger { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .btn.sm { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
     .btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
 
     .status-note {
-      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
-      font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent-border);
+      margin-top: 10px; padding: 9px 11px; border-radius: 11px;
+      font-size: 12.5px; background: var(--accent-soft); border: 1px solid var(--accent-border);
       color: #9a3412; display: none;
     }
     .status-note.visible { display: block; }
+    .status-note.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .status-note.err { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
 
-    nav.bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border); padding-bottom: var(--safe-bottom);
+    .alert-box {
+      padding: 10px 12px; border-radius: 12px; font-size: 12px;
+      background: var(--amber-soft); border: 1px solid var(--amber-border); color: #92400e;
+      margin-bottom: 12px;
     }
-    .nav-grid {
-      max-width: 680px; margin: 0 auto; display: grid;
-      grid-template-columns: repeat(4, 1fr); height: 64px;
+    .alert-box.ai-warn {
+      background: var(--purple-soft); border-color: var(--purple-border); color: #5b21b6;
     }
-    .nav-btn {
-      border: none; background: transparent; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
-    }
-    .nav-btn .ico { font-size: 20px; line-height: 1; }
-    .nav-btn.active { color: var(--accent); font-weight: 800; }
 
-    .chef-fab {
-      position: fixed; right: 16px; bottom: calc(78px + var(--safe-bottom)); z-index: 36;
-      border: none; border-radius: 999px; background: #1c1917; color: #fff;
-      padding: 12px 16px; font-size: 13px; font-weight: 800;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); cursor: pointer;
-      display: flex; align-items: center; gap: 7px;
+    /* Barre de recherche & filtres */
+    .book-toolbar {
+      display: grid; gap: 8px; margin-bottom: 12px;
     }
-    .chef-fab:active { transform: scale(0.95); }
+    .search-row { display: flex; gap: 8px; }
+    .search-row input {
+      flex: 1; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface); font-size: 13.5px;
+    }
+    .chip-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: #1c1917; border-color: #1c1917; color: #fff; }
 
-    .modal-bg {
-      display: none; position: fixed; inset: 0; z-index: 50;
-      background: rgba(28, 25, 23, 0.55); align-items: flex-end; justify-content: center;
+    /* Cartes recettes */
+    .recipe-grid { display: grid; gap: 10px; }
+    .recipe-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 13px; display: grid; gap: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
-    .modal-bg.open { display: flex; }
-    .modal-sheet {
-      background: var(--surface); width: 100%; max-width: 540px; max-height: 85vh;
-      overflow-y: auto; border-radius: 22px 22px 0 0;
-      padding: 20px 18px calc(20px + var(--safe-bottom));
-      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
+    .recipe-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .recipe-card-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); }
+    .recipe-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* Capture / vignettes */
+    .seg-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border);
+      margin-bottom: 12px;
     }
-    @media (min-width: 600px) {
-      .modal-bg { align-items: center; padding: 16px; }
-      .modal-sheet { border-radius: 20px; padding: 20px; }
+    .seg-btn {
+      border: none; background: transparent; padding: 8px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
     }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
-    .close-btn {
-      border: none; background: var(--bg); color: var(--text);
-      width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer;
+    .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+    .thumb-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px;
+      margin-top: 8px;
     }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
-    .field input {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
+    .thumb-item {
+      position: relative; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border); aspect-ratio: 3/4; background: var(--bg);
+    }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-del {
+      position: absolute; top: 3px; right: 3px; width: 22px; height: 22px;
+      border-radius: 50%; border: none; background: rgba(28,25,23,0.78); color: #fff;
+      font-size: 13px; cursor: pointer; line-height: 1;
+    }
+    .thumb-idx {
+      position: absolute; left: 3px; bottom: 3px; font-size: 10px; font-weight: 800;
+      padding: 1px 5px; border-radius: 6px; background: rgba(28,25,23,0.72); color: #fff;
+    }
+
+    .progress-bar {
+      height: 8px; border-radius: 999px; background: var(--bg);
+      border: 1px solid var(--border); overflow: hidden; margin-top: 8px;
+    }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
+
+    /* Formulaires */
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 700; margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
       border: 1px solid var(--border); font-size: 13px; background: var(--bg);
+      font-family: inherit; color: var(--text);
     }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .input-with-btn { display: flex; gap: 6px; align-items: center; }
     .input-with-btn input { flex: 1; }
     .mini-btn {
@@ -184,6 +260,134 @@
       white-space: nowrap;
     }
     .field-hint { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+
+    .review-row {
+      border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px;
+      margin-bottom: 7px; background: var(--bg); display: grid; gap: 6px;
+    }
+    .review-row.to_verify { border-color: var(--amber-border); background: #fffdf5; }
+    .review-row.ai_estimate { border-color: var(--purple-border); background: #faf8ff; }
+    .review-row-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .ing-edit-grid { display: grid; grid-template-columns: 64px 92px 1fr; gap: 6px; }
+    @media (max-width: 440px) {
+      .ing-edit-grid { grid-template-columns: 1fr 1fr; }
+      .ing-edit-grid input.ing-name-in { grid-column: 1 / -1; }
+    }
+
+    /* Détail recette */
+    .ing-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+    .ing-item {
+      padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 13px; display: grid; gap: 3px;
+    }
+    .ing-item.to_verify { border-color: var(--amber-border); background: var(--amber-soft); }
+    .ing-item.ai_estimate { border-color: var(--purple-border); background: var(--purple-soft); }
+
+    .step-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+    .step-item {
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 13.5px; display: grid; gap: 5px;
+    }
+    .phase-tag {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+      padding: 2px 7px; border-radius: 6px; display: inline-flex; width: fit-content;
+    }
+    .phase-tag.mise_en_place { background: var(--blue-soft); color: var(--blue); }
+    .phase-tag.cuisson { background: var(--accent-soft); color: var(--accent); }
+    .phase-tag.finition { background: var(--green-soft); color: var(--green); }
+
+    /* Mode Je cuisine V1 */
+    .cook-stage {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; display: grid; gap: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .cook-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .cook-step-text {
+      font-size: clamp(20px, 4.8vw, 28px);
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      margin: 0;
+      min-height: 110px;
+    }
+    .cook-timer-box {
+      border-radius: 14px; padding: 12px; background: var(--accent-soft);
+      border: 1px solid var(--accent-border); display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .cook-timer-box.done { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .cook-timer-val { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .cook-controls {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .cook-big-btn {
+      border: none; border-radius: 16px; padding: 16px 12px;
+      font-size: 16px; font-weight: 800; cursor: pointer; min-height: 58px;
+    }
+    .cook-big-btn.prev { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .cook-big-btn.next { background: var(--accent); color: #fff; }
+    .cook-big-btn:disabled { opacity: 0.4; }
+    .cook-voice-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Navigation & Chef FAB */
+    nav.bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); padding-bottom: var(--safe-bottom);
+    }
+    .nav-grid {
+      max-width: 760px; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(4, 1fr); height: 62px;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); font-weight: 800; }
+
+    .chef-fab {
+      position: fixed; right: 14px; bottom: calc(74px + var(--safe-bottom)); z-index: 36;
+      border: none; border-radius: 999px; background: #1c1917; color: #fff;
+      padding: 11px 15px; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .chef-fab:active { transform: scale(0.95); }
+
+    /* Modales */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(28, 25, 23, 0.58); align-items: flex-end; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      background: var(--surface); width: 100%; max-width: 680px; max-height: 92vh;
+      overflow-y: auto; border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(22px + var(--safe-bottom));
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+    }
+    @media (min-width: 640px) {
+      .modal-bg { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; padding: 20px; }
+    }
+    .modal-head {
+      position: sticky; top: -18px; background: var(--surface); z-index: 4;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+    }
+    @media (min-width: 640px) { .modal-head { top: -20px; } }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .close-btn {
+      border: none; background: var(--bg); color: var(--text);
+      width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer; flex-shrink: 0;
+    }
+
+    .empty-state { text-align: center; padding: 24px 12px; }
+    .empty-state .big-ico { font-size: 38px; margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 12px; }
   </style>
 </head>
 <body>
@@ -198,6 +402,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button type="button" id="btn-header-sync" class="pill-btn" title="Synchroniser avec GitHub / autres appareils">↻ Synchro</button>
         <a href="../index.html" class="pill-btn green" title="Retourner à ÉcoPanier Familial">🛒 ÉcoPanier</a>
         <button type="button" id="btn-open-settings" class="pill-btn" title="Réglages et sauvegarde">⚙️</button>
       </div>
@@ -208,57 +413,84 @@
     <!-- ONGLET 1 : MON LIVRE -->
     <section id="panel-book" class="tab-panel active">
       <div class="card">
-        <h2>État système</h2>
-        <p>Vérification locale et serveur avant l’activation de la capture IA et du décodeur.</p>
-
-        <ul class="check-list">
-          <li class="check-item">
-            <div>
-              <span class="check-label">Classeur interne (IndexedDB)</span>
-              <span id="diag-db-sub" class="check-sub">Ouverture en cours…</span>
-            </div>
-            <span id="diag-db-badge" class="badge warn">En cours</span>
-          </li>
-          <li class="check-item">
-            <div>
-              <span class="check-label">Mode hors ligne (Service Worker)</span>
-              <span id="diag-sw-sub" class="check-sub">Vérification du cache…</span>
-            </div>
-            <span id="diag-sw-badge" class="badge warn">En cours</span>
-          </li>
-          <li class="check-item">
-            <div>
-              <span class="check-label">Pont ÉcoPanier Familial (lecture seule)</span>
-              <span id="diag-eco-sub" class="check-sub">Recherche des listes existantes…</span>
-            </div>
-            <span id="diag-eco-badge" class="badge warn">En cours</span>
-          </li>
-          <li class="check-item">
-            <div>
-              <span class="check-label">Worker Cloudflare (ecopanier-sync)</span>
-              <span id="diag-worker-sub" class="check-sub">Test de connexion en cours…</span>
-            </div>
-            <span id="diag-worker-badge" class="badge warn">En cours</span>
-          </li>
-          <li class="check-item">
-            <div>
-              <span class="check-label">Synchro sécurisée (CUISINE_TOKEN)</span>
-              <span id="diag-auth-sub" class="check-sub">Vérification du jeton…</span>
-            </div>
-            <span id="diag-auth-badge" class="badge warn">En cours</span>
-          </li>
-        </ul>
-
-        <div class="btn-row">
-          <button type="button" id="btn-test-db" class="btn primary">Tester le classeur</button>
-          <button type="button" id="btn-refresh-diag" class="btn secondary">Actualiser</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;">📖 Mon livre</h2>
+            <p id="book-count-sub" style="margin:2px 0 0;font-size:12px;">Chargement du classeur…</p>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <button type="button" id="btn-open-capture-photo" class="btn primary sm">📷 Photo / Lot IA</button>
+            <button type="button" id="btn-open-capture-text" class="btn secondary sm">📋 Texte hors ligne</button>
+          </div>
         </div>
-        <div id="diag-message" class="status-note"></div>
       </div>
 
-      <div class="card">
-        <h2>📖 Mon livre</h2>
-        <p>À l’<strong>Étape 1</strong> (Pas 4 et 5), tu pourras importer tes fiches HelloFresh / Goodfood / Cook it, tes pages de livres et vérifier chaque champ avant validation.</p>
+      <div class="book-toolbar">
+        <div class="search-row">
+          <input id="input-book-search" type="search" placeholder="Rechercher titre, ingrédient, livre/page, marque…" />
+        </div>
+        <div class="chip-row" id="book-filter-chips">
+          <button type="button" class="chip active" data-filter="all">Toutes</button>
+          <button type="button" class="chip" data-filter="kit">Fiches repas</button>
+          <button type="button" class="chip" data-filter="livre">Livres / Photos</button>
+          <button type="button" class="chip" data-filter="to_verify">À vérifier</button>
+          <button type="button" class="chip" data-filter="ai_estimate">Estimation IA</button>
+        </div>
+      </div>
+
+      <div id="book-toast" class="status-note" style="margin-bottom:10px;"></div>
+      <div id="book-list" class="recipe-grid"></div>
+
+      <!-- Diagnostic système repliable -->
+      <div class="card" style="margin-top:14px;">
+        <details id="sys-details" class="sys-details">
+          <summary>
+            <span>🩺 État système &amp; diagnostic</span>
+            <span id="sys-summary-badge" class="badge warn">Vérification…</span>
+          </summary>
+          <ul class="check-list">
+            <li class="check-item">
+              <div>
+                <span class="check-label">Classeur interne (IndexedDB)</span>
+                <span id="diag-db-sub" class="check-sub">Ouverture en cours…</span>
+              </div>
+              <span id="diag-db-badge" class="badge warn">En cours</span>
+            </li>
+            <li class="check-item">
+              <div>
+                <span class="check-label">Mode hors ligne (Service Worker v3)</span>
+                <span id="diag-sw-sub" class="check-sub">Vérification du cache…</span>
+              </div>
+              <span id="diag-sw-badge" class="badge warn">En cours</span>
+            </li>
+            <li class="check-item">
+              <div>
+                <span class="check-label">Pont ÉcoPanier Familial (lecture seule)</span>
+                <span id="diag-eco-sub" class="check-sub">Recherche des listes existantes…</span>
+              </div>
+              <span id="diag-eco-badge" class="badge warn">En cours</span>
+            </li>
+            <li class="check-item">
+              <div>
+                <span class="check-label">Worker Cloudflare (ecopanier-sync)</span>
+                <span id="diag-worker-sub" class="check-sub">Test de connexion…</span>
+              </div>
+              <span id="diag-worker-badge" class="badge warn">En cours</span>
+            </li>
+            <li class="check-item">
+              <div>
+                <span class="check-label">Synchro sécurisée (CUISINE_TOKEN)</span>
+                <span id="diag-auth-sub" class="check-sub">Vérification du jeton…</span>
+              </div>
+              <span id="diag-auth-badge" class="badge warn">En cours</span>
+            </li>
+          </ul>
+          <div class="btn-row">
+            <button type="button" id="btn-test-db" class="btn primary sm">Tester la protection IndexedDB</button>
+            <button type="button" id="btn-refresh-diag" class="btn secondary sm">Actualiser</button>
+          </div>
+          <div id="diag-message" class="status-note"></div>
+        </details>
       </div>
     </section>
 
@@ -266,7 +498,7 @@
     <section id="panel-meals" class="tab-panel">
       <div class="card">
         <h2>📅 Mes repas</h2>
-        <p>À l’<strong>Étape 3</strong>, cet onglet affichera ton calendrier de la semaine, la liste <em>Préparation la veille</em> et la reconstitution photo/menu marquée <strong>Estimation IA</strong>.</p>
+        <p>À l’<strong>Étape 3</strong>, cet onglet affichera ton calendrier hebdomadaire, la liste <em>Préparation la veille</em> et la reconstitution photo/menu marquée <strong>Estimation IA</strong>.</p>
       </div>
     </section>
 
@@ -274,16 +506,13 @@
     <section id="panel-grocery" class="tab-panel">
       <div class="card">
         <h2>🧺 Mon épicerie</h2>
-        <p>À l’<strong>Étape 2</strong>, cet onglet fusionnera les ingrédients via le dictionnaire central et affichera l’inventaire ÉcoPanier pour validation manuelle (<strong>zéro déduction silencieuse</strong>).</p>
+        <p>À l’<strong>Étape 2</strong>, cet onglet fusionnera les ingrédients via le dictionnaire central et affichera l’inventaire ÉcoPanier pour confirmation manuelle (<strong>zéro déduction silencieuse</strong>).</p>
       </div>
     </section>
 
-    <!-- ONGLET 4 : JE CUISINE -->
+    <!-- ONGLET 4 : JE CUISINE (Lecture simple V1) -->
     <section id="panel-cook" class="tab-panel">
-      <div class="card">
-        <h2>🔥 Je cuisine</h2>
-        <p>Aux <strong>Étapes 1 et 4</strong>, cet écran passera en mode gros caractères avec <em>Wake Lock</em>, voix <code>fr-CA</code>, rappels <em>brasser / virer</em> et commandes multi-canaux.</p>
-      </div>
+      <div id="cook-container"></div>
     </section>
   </main>
 
@@ -300,22 +529,157 @@
     </div>
   </nav>
 
-  <!-- Modal Chef Personnel -->
+  <!-- MODAL : CAPTURE & IMPORT -->
+  <div id="modal-capture" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="capture-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="capture-title">➕ Importer une recette</h3>
+        <button type="button" class="close-btn" data-close="modal-capture">&times;</button>
+      </div>
+
+      <div class="seg-tabs">
+        <button type="button" class="seg-btn active" data-cap-mode="photo">📷 Photos / Lot IA (Gemini)</button>
+        <button type="button" class="seg-btn" data-cap-mode="text">📋 Texte collé / Hors ligne</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="cap-brand">Provenance / marque</label>
+          <select id="cap-brand">
+            <option value="autre">Détection auto / Autre</option>
+            <option value="HelloFresh">HelloFresh</option>
+            <option value="Goodfood">Goodfood</option>
+            <option value="Cook it">Cook it</option>
+            <option value="livre">Livre de recettes</option>
+            <option value="photo">Photo / Capture</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cap-ref">Référence (livre, page, fiche)</label>
+          <input id="cap-ref" type="text" placeholder="Ex. Ricardo p. 42 ou Fiche #18" />
+        </div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:12px;cursor:pointer;">
+        <input id="cap-logical" type="checkbox" checked />
+        Générer aussi la version logique adaptée (7 règles)
+      </label>
+
+      <!-- Mode Photo / Lot -->
+      <div id="cap-pane-photo">
+        <div class="field">
+          <label for="cap-photos-input">
+            <span>Photos de pages ou fiches (JPG / PNG / WebP)</span>
+            <span id="cap-photo-count" class="muted">0 photo</span>
+          </label>
+          <div class="btn-row" style="margin-top:4px;">
+            <label class="btn secondary sm" style="cursor:pointer;">
+              📁 Choisir photo(s) / lot
+              <input id="cap-photos-input" type="file" accept="image/*" multiple style="display:none;" />
+            </label>
+            <label class="btn secondary sm" style="cursor:pointer;">
+              📸 Prendre une photo
+              <input id="cap-camera-input" type="file" accept="image/*" capture="environment" style="display:none;" />
+            </label>
+            <button type="button" id="btn-clear-photos" class="btn danger sm" style="display:none;">Vider</button>
+          </div>
+          <span class="field-hint">Les photos sont compressées localement (max 1600 px) et envoyées par petits lots pour préserver les pages déjà extraites.</span>
+        </div>
+
+        <div id="cap-thumbs" class="thumb-grid"></div>
+
+        <div class="field" style="margin-top:10px;">
+          <label for="cap-batch-size">Pages par appel IA</label>
+          <select id="cap-batch-size">
+            <option value="1">1 page par lot (très fiable pour livres denses)</option>
+            <option value="2" selected>2 pages par lot (recommandé)</option>
+            <option value="4">4 pages par lot (rapide)</option>
+          </select>
+        </div>
+
+        <div id="cap-photo-progress-wrap" style="display:none;">
+          <div id="cap-photo-progress-label" class="muted" style="font-weight:700;"></div>
+          <div class="progress-bar"><div id="cap-photo-progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btn-run-capture-ai" class="btn primary" style="flex:1;">✨ Analyser avec Gemini Vision</button>
+        </div>
+      </div>
+
+      <!-- Mode Texte -->
+      <div id="cap-pane-text" style="display:none;">
+        <div class="field">
+          <label for="cap-text-input">
+            <span>Colle le texte d’une fiche ou recette</span>
+            <button type="button" id="btn-fill-sample" class="mini-btn" style="padding:4px 8px;font-size:11px;">Charger un exemple</button>
+          </label>
+          <textarea id="cap-text-input" placeholder="Titre&#10;Portions : 4&#10;Ingrédients&#10;- 500 g poitrines de poulet&#10;...&#10;Étapes&#10;1. ..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btn-run-decode-offline" class="btn primary" style="flex:1;">⚡ Décoder hors ligne (instantané)</button>
+          <button type="button" id="btn-run-text-ai" class="btn secondary">✨ Via Gemini IA</button>
+        </div>
+      </div>
+
+      <div id="cap-message" class="status-note"></div>
+    </div>
+  </div>
+
+  <!-- MODAL : VÉRIFICATION CHAMP PAR CHAMP AVANT ENREGISTREMENT -->
+  <div id="modal-review" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="review-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="review-title">🔎 Vérifier avant d’enregistrer</h3>
+        <button type="button" class="close-btn" data-close="modal-review">&times;</button>
+      </div>
+      <div id="review-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL : DÉTAIL RECETTE & VERSIONS -->
+  <div id="modal-recipe" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="recipe-modal-title">Recette</h3>
+        <button type="button" class="close-btn" data-close="modal-recipe">&times;</button>
+      </div>
+      <div id="recipe-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL : NOUVELLE VERSION ADAPTÉE (édition sans jamais écraser l'original) -->
+  <div id="modal-edit-version" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="edit-ver-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="edit-ver-title">✏️ Créer une version adaptée</h3>
+        <button type="button" class="close-btn" data-close="modal-edit-version">&times;</button>
+      </div>
+      <div id="edit-ver-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL : CHEF PERSONNEL -->
   <div id="modal-chef" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="chef-title">
     <div class="modal-sheet">
       <div class="modal-head">
         <h3 id="chef-title">👨‍🍳 Chef Personnel (Orchestrateur)</h3>
         <button type="button" class="close-btn" data-close="modal-chef">&times;</button>
       </div>
-      <p style="font-size: 13px; color: var(--muted); margin-top: 0;">
-        Accessible depuis les 4 écrans pour orchestrer Capture, Culinaire, Bibliothécaire, Épicerie et Assistant de cuisine, toujours avec aperçu avant modification.
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        Orchestre Capture, Culinaire, Bibliothécaire, Épicerie et Assistant de cuisine, toujours avec aperçu avant modification.
       </p>
-      <p id="chef-context" style="font-size: 12px; font-weight: 700; color: var(--accent);"></p>
-      <button type="button" class="btn primary" data-close="modal-chef" style="width: 100%;">Fermer</button>
+      <p id="chef-context" style="font-size:12px;font-weight:700;color:var(--accent);"></p>
+      <div class="btn-row">
+        <button type="button" id="chef-quick-photo" class="btn primary sm">📷 Importer une photo</button>
+        <button type="button" id="chef-quick-text" class="btn secondary sm">📋 Coller une fiche</button>
+        <button type="button" id="chef-quick-cook" class="btn secondary sm">🔥 Ouvrir Je cuisine</button>
+      </div>
+      <button type="button" class="btn dark" data-close="modal-chef" style="width:100%;margin-top:12px;">Fermer</button>
     </div>
   </div>
 
-  <!-- Modal Réglages & Sauvegarde -->
+  <!-- MODAL : RÉGLAGES & SAUVEGARDE -->
   <div id="modal-settings" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -337,18 +701,18 @@
         <span class="field-hint">Stocké uniquement sur cet appareil (IndexedDB). Jamais envoyé sur GitHub.</span>
       </div>
 
-      <div class="btn-row" style="margin-bottom: 14px;">
+      <div class="btn-row" style="margin-bottom:14px;">
         <button type="button" id="btn-save-settings" class="btn primary">Enregistrer et tester</button>
         <button type="button" id="btn-sync-now" class="btn secondary">Synchroniser maintenant</button>
       </div>
 
-      <hr style="border: 0; border-top: 1px solid var(--border); margin: 14px 0;" />
+      <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
 
       <div class="btn-row">
         <button type="button" id="btn-export-json" class="btn secondary">Exporter sauvegarde JSON</button>
-        <label class="btn secondary" style="display: inline-flex; align-items: center;">
+        <label class="btn secondary" style="display:inline-flex;align-items:center;">
           Importer JSON
-          <input id="input-import-json" type="file" accept="application/json" style="display: none;" />
+          <input id="input-import-json" type="file" accept="application/json" style="display:none;" />
         </label>
       </div>
       <div id="settings-message" class="status-note"></div>
@@ -357,45 +721,111 @@
 
   <script src="./db.js"></script>
   <script src="./sync.js"></script>
+  <script src="./decoder.js"></script>
   <script>
     (function () {
       'use strict';
 
+      const DB_NAME = 'cuisine_intelligente_db_v1';
+      const COOK_SESSION_KEY = 'cuisine_cook_session_simple_v1';
+      const ALLERGEN_LABELS = {
+        arachides: 'Arachides',
+        noix: 'Noix',
+        lait: 'Lait',
+        oeufs: 'Œufs',
+        ble_gluten: 'Blé / Gluten',
+        soya: 'Soya',
+        sesame: 'Sésame',
+        poissons: 'Poissons',
+        crustaces: 'Crustacés',
+        sulfites: 'Sulfites',
+        moutarde: 'Moutarde',
+      };
+      const PHASE_LABELS = {
+        mise_en_place: 'Mise en place',
+        cuisson: 'Cuisson',
+        finition: 'Finition',
+      };
+      const CONF_LABELS = {
+        confirmed: '✓ Confirmé',
+        to_verify: '⚠ À vérifier',
+        ai_estimate: '✨ Estimation IA',
+      };
+      const SAMPLE_HELLOFRESH = `Tacos au poulet mexicain HelloFresh
+Portions : 4
+Préparation : 15 min
+Cuisson : 25 min
+
+Ingrédients
+- 500 g poitrines de poulet
+- 1 sachet mélange d'épices mexicain
+- 2 c. à soupe d'huile d'olive
+- 2 gousses d'ail, hachées finement
+- 1 paquet tortillas de blé
+
+Étapes
+1. Dans une poêle chaude, saisir le poulet avec l'huile 8 à 10 min en retournant à mi-cuisson.
+2. Pendant ce temps, préchauffer le four à 400 °F. Hacher l'ail et mélanger avec les épices mexicaines.
+3. Enfourner les tortillas 3 min puis servir immédiatement.`;
+
       let currentTab = 'book';
+      let activeFilter = 'all';
+      let searchTerm = '';
+      let cachedRecipes = [];
+      let cachedVersions = [];
+      let captureQueue = []; // { id, dataUrl, mimeType, pageLabel }
+      let pendingDrafts = [];
+      let currentDraftIdx = 0;
+      let reviewViewOrigin = 'transcrite';
+      let detailState = { recipeId: null, versionId: null };
+      let editVersionSource = null;
+
+      // État lecture simple Je cuisine
+      let cookState = loadCookState();
+      let cookTickTimer = null;
+      let wakeLockSentinel = null;
+      let audioCtx = null;
+
       const TAB_LABELS = {
         book: 'Mon livre',
         meals: 'Mes repas',
         grocery: 'Mon épicerie',
-        cook: 'Je cuisine'
+        cook: 'Je cuisine',
       };
 
-      function showNote(id, text) {
-        const el = document.getElementById(id);
-        el.textContent = text;
-        el.classList.add('visible');
+      // ---------- Utilitaires ----------
+      function esc(val) {
+        return String(val === undefined || val === null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      function updateNetworkLabel() {
-        const el = document.getElementById('net-status');
-        el.textContent = navigator.onLine
-          ? 'En ligne · Synchro prête'
-          : 'Hors ligne · Mode avion actif';
+      function uid(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function showNote(id, text, type = '') {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        el.className = 'status-note visible' + (type ? ' ' + type : '');
+      }
+
+      function hideNote(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = 'status-note';
+        el.textContent = '';
       }
 
       function setBadge(id, text, type) {
         const el = document.getElementById(id);
+        if (!el) return;
         el.textContent = text;
         el.className = 'badge ' + type;
-      }
-
-      function switchTab(tab) {
-        currentTab = tab;
-        document.querySelectorAll('.tab-panel').forEach((p) => {
-          p.classList.toggle('active', p.id === 'panel-' + tab);
-        });
-        document.querySelectorAll('.nav-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.tab === tab);
-        });
       }
 
       function openModal(id) {
@@ -405,19 +835,1483 @@
         document.getElementById(id).classList.remove('open');
       }
 
+      function nextConfidence(curr) {
+        if (curr === 'to_verify') return 'confirmed';
+        if (curr === 'confirmed') return 'ai_estimate';
+        return 'to_verify';
+      }
+
+      function formatAllergenName(a) {
+        const key = String(a || '').toLowerCase();
+        return ALLERGEN_LABELS[key] || a;
+      }
+
+      function defaultAllergenWarning() {
+        return (
+          (window.CuisineDecoder && window.CuisineDecoder.ALLERGEN_WARNING) ||
+          'Détection indicative uniquement — aucune garantie d’absence d’allergènes ou de traces croisées. Vérifie toujours les emballages.'
+        );
+      }
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.round(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function countConfidence(version) {
+        const counts = { confirmed: 0, to_verify: 0, ai_estimate: 0 };
+        if (!version) return counts;
+        const fc = version.fieldConfidence || {};
+        ['title', 'servings', 'prepTimeMin', 'cookTimeMin'].forEach((k) => {
+          const c = fc[k] || 'to_verify';
+          if (counts[c] !== undefined) counts[c]++;
+        });
+        (version.ingredients || []).forEach((i) => {
+          const c = i.confidence || 'to_verify';
+          if (counts[c] !== undefined) counts[c]++;
+        });
+        (version.steps || []).forEach((s) => {
+          const c = s.confidence || 'confirmed';
+          if (counts[c] !== undefined) counts[c]++;
+        });
+        return counts;
+      }
+
+      // ---------- Accès IndexedDB défensif (compatible avec tout db.js) ----------
+      let _dbPromise = null;
+      function getRawDb() {
+        if (_dbPromise) return _dbPromise;
+        _dbPromise = (async () => {
+          if (window.CuisineDB && typeof window.CuisineDB.open === 'function') {
+            const opened = await window.CuisineDB.open();
+            if (opened && opened.objectStoreNames) return opened;
+          }
+          return new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('IndexedDB inaccessible'));
+          });
+        })();
+        return _dbPromise;
+      }
+
+      async function idbGetAll(storeName) {
+        const db = await getRawDb();
+        if (!db.objectStoreNames.contains(storeName)) return [];
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbGet(storeName, id) {
+        const db = await getRawDb();
+        if (!db.objectStoreNames.contains(storeName)) return null;
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbPutRecord(storeName, record) {
+        const db = await getRawDb();
+        if (!db.objectStoreNames.contains(storeName)) {
+          throw new Error(`Magasin IndexedDB « ${storeName} » introuvable.`);
+        }
+        // Règle non négociable : impossible d'écraser une version "transcrite"
+        if (storeName === 'versions' && !record.deletedAt) {
+          const existing = await idbGet('versions', record.id);
+          if (existing && existing.originType === 'transcrite') {
+            throw new Error('La version originale "transcrite" est verrouillée et ne peut jamais être écrasée.');
+          }
+        }
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).put(record);
+          req.onsuccess = () => resolve(record);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function refreshLibraryData() {
+        const [recs, vers] = await Promise.all([idbGetAll('recipes'), idbGetAll('versions')]);
+        cachedRecipes = recs
+          .filter((r) => r && r.id && !r.deletedAt)
+          .sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+        cachedVersions = vers.filter((v) => v && v.id && !v.deletedAt);
+        renderBook();
+        if (currentTab === 'cook') renderCookView();
+      }
+
+      function getVersionsForRecipe(recipeId) {
+        return cachedVersions
+          .filter((v) => v.recipeId === recipeId)
+          .sort((a, b) => (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0));
+      }
+
+      function getPreferredVersion(recipe) {
+        const vers = getVersionsForRecipe(recipe.id);
+        if (!vers.length) return null;
+        if (recipe.activeVersionId) {
+          const found = vers.find((v) => v.id === recipe.activeVersionId);
+          if (found) return found;
+        }
+        return vers.find((v) => v.originType === 'adaptee') || vers[0];
+      }
+
+      // ---------- Navigation ----------
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('active', p.id === 'panel-' + tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        if (tab === 'cook') renderCookView();
+      }
+
+      // ---------- Rendu Mon livre ----------
+      function renderBook() {
+        const countEl = document.getElementById('book-count-sub');
+        countEl.textContent = `${cachedRecipes.length} recette(s) · ${cachedVersions.length} version(s) enregistrée(s)`;
+
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = cachedRecipes.filter((rec) => {
+          const ver = getPreferredVersion(rec);
+          const vers = getVersionsForRecipe(rec.id);
+          const brand = String(rec.sourceBrand || '').toLowerCase();
+          const counts = countConfidence(ver);
+
+          if (activeFilter === 'kit' && !['hellofresh', 'goodfood', 'cook it'].some((b) => brand.includes(b))) {
+            return false;
+          }
+          if (activeFilter === 'livre' && !['livre', 'photo'].some((b) => brand.includes(b))) {
+            return false;
+          }
+          if (activeFilter === 'to_verify' && counts.to_verify === 0) return false;
+          if (
+            activeFilter === 'ai_estimate' &&
+            counts.ai_estimate === 0 &&
+            !vers.some((v) => v.originType === 'reconstituee')
+          ) {
+            return false;
+          }
+
+          if (!q) return true;
+          const haystack = [
+            rec.title,
+            rec.sourceBrand,
+            rec.sourceRef,
+            ...(rec.allergens || []),
+            ...(ver?.ingredients || []).map((i) => i.name || i.raw || ''),
+          ]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        const listEl = document.getElementById('book-list');
+        if (!filtered.length) {
+          if (!cachedRecipes.length) {
+            listEl.innerHTML = `
+              <div class="card empty-state">
+                <div class="big-ico">📚</div>
+                <h2>Ton livre est prêt</h2>
+                <p>Importe une fiche HelloFresh/Goodfood/Cook it en texte hors ligne ou prends une ou plusieurs pages en photo avec Gemini Vision.</p>
+                <div class="btn-row" style="justify-content:center;">
+                  <button type="button" class="btn primary" id="empty-photo-btn">📷 Capturer photo / lot</button>
+                  <button type="button" class="btn secondary" id="empty-text-btn">📋 Coller une fiche</button>
+                </div>
+              </div>`;
+            listEl.querySelector('#empty-photo-btn').addEventListener('click', () => openCaptureModal('photo'));
+            listEl.querySelector('#empty-text-btn').addEventListener('click', () => openCaptureModal('text'));
+          } else {
+            listEl.innerHTML = `
+              <div class="card empty-state">
+                <div class="big-ico">🔍</div>
+                <h2>Aucun résultat</h2>
+                <p>Aucune recette ne correspond à ta recherche ou au filtre sélectionné.</p>
+              </div>`;
+          }
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((rec) => {
+            const ver = getPreferredVersion(rec);
+            const vers = getVersionsForRecipe(rec.id);
+            const counts = countConfidence(ver);
+            const hasOrig = vers.some((v) => v.originType === 'transcrite');
+            const hasAdaptee = vers.some((v) => v.originType === 'adaptee');
+            const hasRecon = vers.some((v) => v.originType === 'reconstituee');
+            const metaParts = [];
+            if (rec.sourceBrand && rec.sourceBrand !== 'autre') metaParts.push(rec.sourceBrand);
+            if (rec.sourceRef) metaParts.push(rec.sourceRef);
+            if (ver?.servings) metaParts.push(`${ver.servings} port.`);
+            const totalTime = (Number(ver?.prepTimeMin) || 0) + (Number(ver?.cookTimeMin) || 0);
+            if (totalTime > 0) metaParts.push(`${totalTime} min`);
+
+            return `
+              <article class="recipe-card">
+                <div class="recipe-card-top">
+                  <div style="min-width:0;">
+                    <h3 class="recipe-card-title">${esc(rec.title || ver?.title || 'Sans titre')}</h3>
+                    <div class="recipe-meta">${esc(metaParts.join(' · ') || 'Source non précisée')}</div>
+                  </div>
+                  <button type="button" class="btn primary sm" data-cook-id="${esc(rec.id)}">🔥 Cuisiner</button>
+                </div>
+                <div class="badge-row">
+                  ${hasOrig ? '<span class="badge neutral">🔒 Transcrite</span>' : ''}
+                  ${hasAdaptee ? '<span class="badge blue">⚙️ Adaptée</span>' : ''}
+                  ${hasRecon ? '<span class="badge ai_estimate">✨ Estimation IA</span>' : ''}
+                  ${counts.to_verify > 0 ? `<span class="badge to_verify">⚠ ${counts.to_verify} à vérifier</span>` : ''}
+                  ${counts.ai_estimate > 0 ? `<span class="badge ai_estimate">✨ ${counts.ai_estimate} estim. IA</span>` : ''}
+                  ${(rec.allergens || []).length ? `<span class="badge err">Allergènes : ${esc(rec.allergens.map(formatAllergenName).join(', '))}</span>` : ''}
+                </div>
+                <div class="btn-row" style="margin-top:2px;">
+                  <button type="button" class="btn secondary sm" data-open-id="${esc(rec.id)}">Ouvrir (${vers.length} version${vers.length > 1 ? 's' : ''})</button>
+                </div>
+              </article>`;
+          })
+          .join('');
+
+        listEl.querySelectorAll('[data-open-id]').forEach((btn) => {
+          btn.addEventListener('click', () => openRecipeDetail(btn.dataset.openId));
+        });
+        listEl.querySelectorAll('[data-cook-id]').forEach((btn) => {
+          btn.addEventListener('click', () => launchCookMode(btn.dataset.cookId));
+        });
+      }
+
+      // ---------- Capture photo / lot & texte ----------
+      function setCaptureMode(mode) {
+        document.querySelectorAll('[data-cap-mode]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.capMode === mode);
+        });
+        document.getElementById('cap-pane-photo').style.display = mode === 'photo' ? 'block' : 'none';
+        document.getElementById('cap-pane-text').style.display = mode === 'text' ? 'block' : 'none';
+      }
+
+      function openCaptureModal(mode = 'photo') {
+        hideNote('cap-message');
+        setCaptureMode(mode);
+        renderThumbs();
+        openModal('modal-capture');
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const MAX_SIDE = 1600;
+              let { width, height } = img;
+              if (width > MAX_SIDE || height > MAX_SIDE) {
+                const scale = MAX_SIDE / Math.max(width, height);
+                width = Math.round(width * scale);
+                height = Math.round(height * scale);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+              resolve({
+                id: uid('img'),
+                dataUrl,
+                mimeType: 'image/jpeg',
+                pageLabel: file.name || `Page ${captureQueue.length + 1}`,
+              });
+            } catch (e) {
+              reject(e);
+            } finally {
+              URL.revokeObjectURL(url);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error(`Format image non lisible (${file.name || 'photo'}).`));
+          };
+          img.src = url;
+        });
+      }
+
+      async function addFilesToQueue(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        showNote('cap-message', `Compression locale de ${files.length} photo(s)…`);
+        let added = 0;
+        const errors = [];
+        for (const f of files) {
+          try {
+            const compressed = await compressImageFile(f);
+            captureQueue.push(compressed);
+            added++;
+          } catch (err) {
+            errors.push(err.message);
+          }
+        }
+        renderThumbs();
+        if (errors.length) {
+          showNote('cap-message', `⚠ ${added} ajoutée(s), erreur sur ${errors.length} : ${errors[0]}`, 'err');
+        } else {
+          showNote('cap-message', `✅ ${added} photo(s) prête(s) à envoyer.`, 'ok');
+        }
+      }
+
+      function renderThumbs() {
+        const countEl = document.getElementById('cap-photo-count');
+        const clearBtn = document.getElementById('btn-clear-photos');
+        const grid = document.getElementById('cap-thumbs');
+        countEl.textContent = `${captureQueue.length} photo${captureQueue.length > 1 ? 's' : ''}`;
+        clearBtn.style.display = captureQueue.length ? 'inline-flex' : 'none';
+        grid.innerHTML = captureQueue
+          .map(
+            (img, idx) => `
+            <div class="thumb-item">
+              <img src="${esc(img.dataUrl)}" alt="Page ${idx + 1}" />
+              <span class="thumb-idx">P.${idx + 1}</span>
+              <button type="button" class="thumb-del" data-del-img="${esc(img.id)}" aria-label="Retirer">&times;</button>
+            </div>`
+          )
+          .join('');
+        grid.querySelectorAll('[data-del-img]').forEach((b) => {
+          b.addEventListener('click', () => {
+            captureQueue = captureQueue.filter((x) => x.id !== b.dataset.delImg);
+            renderThumbs();
+          });
+        });
+      }
+
+      function normalizeDraftFromCapture(entry, fallbackRef, fallbackBrand) {
+        const transcrite = entry.transcrite || entry;
+        const copy = JSON.parse(
+          JSON.stringify({
+            sourceRef: entry.sourceRef || fallbackRef || '',
+            sourceBrand: entry.sourceBrand || fallbackBrand || 'autre',
+            allergens: Array.isArray(entry.allergens) ? entry.allergens : [],
+            allergenWarning: entry.allergenWarning || defaultAllergenWarning(),
+            transcrite,
+            adaptee: entry.adaptee || null,
+            includeAdaptee: Boolean(entry.adaptee),
+            saved: false,
+          })
+        );
+        if (!copy.transcrite.fieldConfidence) {
+          copy.transcrite.fieldConfidence = {
+            title: copy.transcrite.title ? 'confirmed' : 'to_verify',
+            servings: copy.transcrite.servings != null ? 'confirmed' : 'to_verify',
+            prepTimeMin: copy.transcrite.prepTimeMin != null ? 'confirmed' : 'to_verify',
+            cookTimeMin: copy.transcrite.cookTimeMin != null ? 'confirmed' : 'to_verify',
+          };
+        }
+        return copy;
+      }
+
+      async function handleCaptureAI(mode) {
+        const btn = mode === 'photo' ? document.getElementById('btn-run-capture-ai') : document.getElementById('btn-run-text-ai');
+        const sourceBrand = document.getElementById('cap-brand').value;
+        const sourceRef = document.getElementById('cap-ref').value.trim();
+        const autoProposeLogical = document.getElementById('cap-logical').checked;
+        const batchSize = Number(document.getElementById('cap-batch-size').value) || 2;
+        const textVal = document.getElementById('cap-text-input').value.trim();
+
+        if (mode === 'photo' && !captureQueue.length) {
+          showNote('cap-message', 'Ajoute au moins une photo de fiche ou page de livre.', 'err');
+          return;
+        }
+        if (mode === 'text' && !textVal) {
+          showNote('cap-message', 'Colle d’abord le texte de la recette.', 'err');
+          return;
+        }
+
+        const progWrap = document.getElementById('cap-photo-progress-wrap');
+        const progLabel = document.getElementById('cap-photo-progress-label');
+        const progFill = document.getElementById('cap-photo-progress-fill');
+
+        btn.disabled = true;
+        hideNote('cap-message');
+        if (mode === 'photo') {
+          progWrap.style.display = 'block';
+          progLabel.textContent = 'Envoi vers Gemini Vision…';
+          progFill.style.width = '10%';
+        } else {
+          showNote('cap-message', 'Analyse Gemini en cours…');
+        }
+
+        try {
+          const res = await window.CuisineSync.capture({
+            text: mode === 'text' ? textVal : '',
+            images: mode === 'photo' ? captureQueue.map(({ dataUrl, mimeType, pageLabel }) => ({ dataUrl, mimeType, pageLabel })) : [],
+            sourceRef,
+            sourceBrand,
+            autoProposeLogical,
+            batchSize,
+            onProgress: (p) => {
+              if (mode === 'photo') {
+                const pct = Math.min(98, Math.round(((p.batchIndex - 1) / Math.max(1, p.totalBatches)) * 100) + 12);
+                progFill.style.width = `${pct}%`;
+                progLabel.textContent = `Lot ${p.batchIndex}/${p.totalBatches} (${p.doneImages}/${p.totalImages} photo(s) traitée(s))…`;
+              }
+            },
+          });
+
+          if (!res.ok) {
+            if (res.partialRecipes && res.partialRecipes.length) {
+              pendingDrafts = res.partialRecipes.map((r) => normalizeDraftFromCapture(r, sourceRef, sourceBrand));
+              currentDraftIdx = 0;
+              reviewViewOrigin = 'transcrite';
+              closeModal('modal-capture');
+              openReviewModal(`⚠ Lot interrompu (${res.error}). Les ${pendingDrafts.length} recette(s) déjà extraites sont prêtes à vérifier ci-dessous.`);
+              return;
+            }
+            showNote('cap-message', `❌ ${res.error || 'Échec capture IA.'}`, 'err');
+            return;
+          }
+
+          if (!res.recipes || !res.recipes.length) {
+            showNote('cap-message', 'Aucune recette détectée dans cet envoi.', 'err');
+            return;
+          }
+
+          if (mode === 'photo') {
+            progFill.style.width = '100%';
+            progLabel.textContent = 'Analyse terminée !';
+          }
+
+          pendingDrafts = res.recipes.map((r) => normalizeDraftFromCapture(r, sourceRef, sourceBrand));
+          currentDraftIdx = 0;
+          reviewViewOrigin = 'transcrite';
+          if (mode === 'photo') captureQueue = [];
+          closeModal('modal-capture');
+          const warnTxt = res.warnings?.length ? ` · Avis : ${res.warnings.join(' | ')}` : '';
+          openReviewModal(`✅ ${pendingDrafts.length} recette(s) extraite(s) via ${res.model || 'Gemini'}${warnTxt}.`);
+        } finally {
+          btn.disabled = false;
+          setTimeout(() => {
+            progWrap.style.display = 'none';
+            progFill.style.width = '0%';
+          }, 900);
+        }
+      }
+
+      function handleDecodeOffline() {
+        const textVal = document.getElementById('cap-text-input').value.trim();
+        if (!textVal) {
+          showNote('cap-message', 'Colle d’abord le texte d’une recette (ou clique Charger un exemple).', 'err');
+          return;
+        }
+        const sourceBrandVal = document.getElementById('cap-brand').value;
+        const sourceRef = document.getElementById('cap-ref').value.trim();
+        const autoProposeLogical = document.getElementById('cap-logical').checked;
+
+        const res = window.CuisineDecoder.parseRawRecipeText(textVal, {
+          sourceBrand: sourceBrandVal === 'autre' ? undefined : sourceBrandVal,
+          sourceRef,
+          autoProposeLogical,
+        });
+
+        pendingDrafts = [normalizeDraftFromCapture(res, sourceRef, res.sourceBrand)];
+        currentDraftIdx = 0;
+        reviewViewOrigin = 'transcrite';
+        closeModal('modal-capture');
+        openReviewModal('⚡ Décodage hors ligne terminé — vérifie les champs jaunes ou violets avant d’enregistrer.');
+      }
+
+      // ---------- Vérification champ par champ avant enregistrement ----------
+      function openReviewModal(bannerText = '') {
+        renderReviewModal(bannerText);
+        openModal('modal-review');
+      }
+
+      function renderReviewModal(bannerText = '') {
+        const body = document.getElementById('review-body');
+        if (!pendingDrafts.length) {
+          body.innerHTML = '<p class="muted">Aucun brouillon à vérifier.</p>';
+          return;
+        }
+        const draft = pendingDrafts[currentDraftIdx];
+        const tr = draft.transcrite;
+        const ad = draft.adaptee;
+        const fc = tr.fieldConfidence || {};
+        const trCounts = countConfidence(tr);
+        const adCounts = countConfidence(ad);
+        const unsavedCount = pendingDrafts.filter((d) => !d.saved).length;
+
+        const draftSelector =
+          pendingDrafts.length > 1
+            ? `<div class="chip-row" style="margin-bottom:10px;">
+                ${pendingDrafts
+                  .map(
+                    (d, idx) =>
+                      `<button type="button" class="chip ${idx === currentDraftIdx ? 'active' : ''}" data-pick-draft="${idx}">${d.saved ? '✅ ' : ''}${esc((d.transcrite.title || `Recette ${idx + 1}`).slice(0, 26))}</button>`
+                  )
+                  .join('')}
+              </div>`
+            : '';
+
+        const allergenHtml = `
+          <div class="alert-box ${(trCounts.ai_estimate + adCounts.ai_estimate) > 0 ? 'ai-warn' : ''}">
+            <strong>Allergènes repérés :</strong>
+            ${(draft.allergens || []).length ? esc(draft.allergens.map(formatAllergenName).join(', ')) : 'Aucun allergène courant repéré automatiquement.'}
+            <div style="margin-top:3px;">${esc(draft.allergenWarning || defaultAllergenWarning())}</div>
+          </div>`;
+
+        const viewTabs = `
+          <div class="seg-tabs">
+            <button type="button" class="seg-btn ${reviewViewOrigin === 'transcrite' ? 'active' : ''}" data-rev-tab="transcrite">🔒 Transcrite (à vérifier)</button>
+            <button type="button" class="seg-btn ${reviewViewOrigin === 'adaptee' ? 'active' : ''}" data-rev-tab="adaptee">⚙️ Adaptée (7 règles)</button>
+          </div>`;
+
+        let paneHtml = '';
+        if (reviewViewOrigin === 'transcrite') {
+          paneHtml = `
+            <div class="field">
+              <label>
+                <span>Titre de la recette</span>
+                <span class="badge clickable ${esc(fc.title || 'to_verify')}" data-toggle-fc="title" title="Cliquer pour changer le statut">${CONF_LABELS[fc.title || 'to_verify']}</span>
+              </label>
+              <input id="rev-title" type="text" value="${esc(tr.title || '')}" />
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Marque / Provenance</label>
+                <input id="rev-brand" type="text" value="${esc(draft.sourceBrand || '')}" />
+              </div>
+              <div class="field">
+                <label>Référence (livre/page)</label>
+                <input id="rev-ref" type="text" value="${esc(draft.sourceRef || '')}" />
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label>
+                  <span>Portions</span>
+                  <span class="badge clickable ${esc(fc.servings || 'to_verify')}" data-toggle-fc="servings">${CONF_LABELS[fc.servings || 'to_verify'].replace('Confirmé', 'OK').replace('À vérifier', 'Vérif.')}</span>
+                </label>
+                <input id="rev-servings" type="number" min="1" value="${tr.servings != null ? esc(tr.servings) : ''}" placeholder="?" />
+              </div>
+              <div class="field">
+                <label>
+                  <span>Prép (min)</span>
+                  <span class="badge clickable ${esc(fc.prepTimeMin || 'to_verify')}" data-toggle-fc="prepTimeMin">${CONF_LABELS[fc.prepTimeMin || 'to_verify'].replace('Confirmé', 'OK').replace('À vérifier', 'Vérif.')}</span>
+                </label>
+                <input id="rev-prep" type="number" min="0" value="${tr.prepTimeMin != null ? esc(tr.prepTimeMin) : ''}" placeholder="?" />
+              </div>
+              <div class="field">
+                <label>
+                  <span>Cuiss. (min)</span>
+                  <span class="badge clickable ${esc(fc.cookTimeMin || 'to_verify')}" data-toggle-fc="cookTimeMin">${CONF_LABELS[fc.cookTimeMin || 'to_verify'].replace('Confirmé', 'OK').replace('À vérifier', 'Vérif.')}</span>
+                </label>
+                <input id="rev-cook" type="number" min="0" value="${tr.cookTimeMin != null ? esc(tr.cookTimeMin) : ''}" placeholder="?" />
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px;">
+              <strong style="font-size:13px;">Ingrédients (${(tr.ingredients || []).length})</strong>
+              <button type="button" class="btn secondary sm" id="rev-add-ing">+ Ingrédient</button>
+            </div>
+            <div id="rev-ings">
+              ${(tr.ingredients || [])
+                .map(
+                  (ing, i) => `
+                  <div class="review-row ${esc(ing.confidence || 'to_verify')}">
+                    <div class="review-row-head">
+                      <span class="badge clickable ${esc(ing.confidence || 'to_verify')}" data-ing-conf="${i}">${CONF_LABELS[ing.confidence || 'to_verify']}</span>
+                      <div style="display:flex;gap:5px;align-items:center;">
+                        ${ing.isMysteryKit ? '<span class="badge ai_estimate">Sachet mystère</span>' : ''}
+                        <button type="button" class="mini-btn" style="padding:3px 7px;" data-ing-del="${i}">Retirer</button>
+                      </div>
+                    </div>
+                    <div class="ing-edit-grid">
+                      <input type="text" data-ing-qty="${i}" value="${ing.qty != null ? esc(ing.qty) : ''}" placeholder="Qté" />
+                      <input type="text" data-ing-unit="${i}" value="${esc(ing.unit || '')}" placeholder="Unité" />
+                      <input class="ing-name-in" type="text" data-ing-name="${i}" value="${esc(ing.name || ing.raw || '')}" placeholder="Nom de l'ingrédient" />
+                    </div>
+                    ${ing.suggestedSubstitute ? `<div class="muted" style="color:var(--purple);">✨ ${esc(ing.suggestedSubstitute)}</div>` : ''}
+                    ${ing.note ? `<div class="muted">${esc(ing.note)}</div>` : ''}
+                  </div>`
+                )
+                .join('')}
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px;">
+              <strong style="font-size:13px;">Étapes originales (${(tr.steps || []).length})</strong>
+              <button type="button" class="btn secondary sm" id="rev-add-step">+ Étape</button>
+            </div>
+            <div id="rev-steps">
+              ${(tr.steps || [])
+                .map(
+                  (st, i) => `
+                  <div class="review-row ${esc(st.confidence || 'confirmed')}">
+                    <div class="review-row-head">
+                      <strong style="font-size:12px;">Étape ${i + 1}</strong>
+                      <div style="display:flex;gap:5px;align-items:center;">
+                        <span class="badge clickable ${esc(st.confidence || 'confirmed')}" data-step-conf="${i}">${CONF_LABELS[st.confidence || 'confirmed']}</span>
+                        <button type="button" class="mini-btn" style="padding:3px 7px;" data-step-del="${i}">Retirer</button>
+                      </div>
+                    </div>
+                    <textarea style="min-height:60px;" data-step-text="${i}">${esc(st.text || '')}</textarea>
+                    ${st.note ? `<div class="muted">${esc(st.note)}</div>` : ''}
+                  </div>`
+                )
+                .join('')}
+            </div>`;
+        } else {
+          paneHtml = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;">
+                <input id="rev-include-adaptee" type="checkbox" ${draft.includeAdaptee ? 'checked' : ''} />
+                Enregistrer cette version adaptée liée
+              </label>
+              <button type="button" class="btn secondary sm" id="rev-redecode">↻ Recalculer (7 règles)</button>
+            </div>
+            ${
+              ad
+                ? `<p class="muted" style="margin-top:0;">${esc(ad.reason || 'Version logique réorganisée.')}</p>
+                   <ul class="step-list">
+                     ${(ad.steps || [])
+                       .map(
+                         (st, idx) => `
+                       <li class="step-item">
+                         <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;">
+                           <span class="phase-tag ${esc(st.phase || 'cuisson')}">${esc(PHASE_LABELS[st.phase] || 'Étape')} · #${idx + 1}</span>
+                           ${st.timer ? `<span class="badge warn">⏱ ${formatDuration(st.timer.durationSec)}</span>` : ''}
+                         </div>
+                         <div>${esc(st.text)}</div>
+                         ${st.checkpoints?.length ? `<div class="muted">🔔 ${esc(st.checkpoints.map((c) => c.message).join(' · '))}</div>` : ''}
+                       </li>`
+                       )
+                       .join('')}
+                   </ul>`
+                : '<p class="muted">Aucune version adaptée générée. Clique « Recalculer (7 règles) » ci-dessus pour la créer.</p>'
+            }`;
+        }
+
+        body.innerHTML = `
+          ${bannerText ? `<div class="status-note visible ok" style="margin:0 0 10px;">${esc(bannerText)}</div>` : ''}
+          ${draftSelector}
+          <div class="badge-row" style="margin-bottom:10px;">
+            <span class="badge confirmed">✓ ${trCounts.confirmed} confirmé(s)</span>
+            <span class="badge to_verify">⚠ ${trCounts.to_verify} à vérifier</span>
+            ${(trCounts.ai_estimate + adCounts.ai_estimate) > 0 ? `<span class="badge ai_estimate">✨ ${trCounts.ai_estimate + adCounts.ai_estimate} Estimation IA</span>` : ''}
+          </div>
+          ${allergenHtml}
+          ${viewTabs}
+          ${paneHtml}
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="button" class="btn primary" id="rev-save-one" style="flex:1;" ${draft.saved ? 'disabled' : ''}>
+              ${draft.saved ? '✅ Déjà enregistrée' : '💾 Enregistrer dans Mon livre'}
+            </button>
+            ${
+              pendingDrafts.length > 1 && unsavedCount > 1
+                ? `<button type="button" class="btn dark sm" id="rev-save-all">Tout enregistrer (${unsavedCount})</button>`
+                : ''
+            }
+          </div>`;
+
+        // Listeners sélecteur brouillon / onglet
+        body.querySelectorAll('[data-pick-draft]').forEach((b) => {
+          b.addEventListener('click', () => {
+            currentDraftIdx = Number(b.dataset.pickDraft);
+            renderReviewModal();
+          });
+        });
+        body.querySelectorAll('[data-rev-tab]').forEach((b) => {
+          b.addEventListener('click', () => {
+            reviewViewOrigin = b.dataset.revTab;
+            renderReviewModal();
+          });
+        });
+
+        // Listeners champs Transcrite
+        if (reviewViewOrigin === 'transcrite') {
+          const bindVal = (sel, fn) => {
+            const el = body.querySelector(sel);
+            if (el) el.addEventListener('input', () => fn(el.value));
+          };
+          bindVal('#rev-title', (v) => (tr.title = v));
+          bindVal('#rev-brand', (v) => (draft.sourceBrand = v));
+          bindVal('#rev-ref', (v) => (draft.sourceRef = v));
+          bindVal('#rev-servings', (v) => (tr.servings = v === '' ? null : Number(v)));
+          bindVal('#rev-prep', (v) => (tr.prepTimeMin = v === '' ? null : Number(v)));
+          bindVal('#rev-cook', (v) => (tr.cookTimeMin = v === '' ? null : Number(v)));
+
+          body.querySelectorAll('[data-toggle-fc]').forEach((el) => {
+            el.addEventListener('click', () => {
+              const k = el.dataset.toggleFc;
+              tr.fieldConfidence[k] = nextConfidence(tr.fieldConfidence[k] || 'to_verify');
+              renderReviewModal();
+            });
+          });
+
+          body.querySelectorAll('[data-ing-conf]').forEach((el) => {
+            el.addEventListener('click', () => {
+              const idx = Number(el.dataset.ingConf);
+              tr.ingredients[idx].confidence = nextConfidence(tr.ingredients[idx].confidence || 'to_verify');
+              renderReviewModal();
+            });
+          });
+          body.querySelectorAll('[data-ing-del]').forEach((el) => {
+            el.addEventListener('click', () => {
+              tr.ingredients.splice(Number(el.dataset.ingDel), 1);
+              renderReviewModal();
+            });
+          });
+          body.querySelectorAll('[data-ing-qty]').forEach((el) => {
+            el.addEventListener('input', () => {
+              const i = Number(el.dataset.ingQty);
+              tr.ingredients[i].qty = el.value === '' ? null : el.value;
+            });
+          });
+          body.querySelectorAll('[data-ing-unit]').forEach((el) => {
+            el.addEventListener('input', () => {
+              const i = Number(el.dataset.ingUnit);
+              tr.ingredients[i].unit = el.value || null;
+            });
+          });
+          body.querySelectorAll('[data-ing-name]').forEach((el) => {
+            el.addEventListener('input', () => {
+              const i = Number(el.dataset.ingName);
+              tr.ingredients[i].name = el.value;
+              tr.ingredients[i].raw = [tr.ingredients[i].qty, tr.ingredients[i].unit, el.value].filter(Boolean).join(' ');
+            });
+          });
+          body.querySelector('#rev-add-ing').addEventListener('click', () => {
+            tr.ingredients.push({
+              raw: '',
+              qty: null,
+              unit: null,
+              name: '',
+              confidence: 'to_verify',
+              allergens: [],
+              isMysteryKit: false,
+              isCommercialPack: false,
+            });
+            renderReviewModal();
+          });
+
+          body.querySelectorAll('[data-step-conf]').forEach((el) => {
+            el.addEventListener('click', () => {
+              const idx = Number(el.dataset.stepConf);
+              tr.steps[idx].confidence = nextConfidence(tr.steps[idx].confidence || 'confirmed');
+              renderReviewModal();
+            });
+          });
+          body.querySelectorAll('[data-step-del]').forEach((el) => {
+            el.addEventListener('click', () => {
+              tr.steps.splice(Number(el.dataset.stepDel), 1);
+              renderReviewModal();
+            });
+          });
+          body.querySelectorAll('[data-step-text]').forEach((el) => {
+            el.addEventListener('input', () => {
+              tr.steps[Number(el.dataset.stepText)].text = el.value;
+            });
+          });
+          body.querySelector('#rev-add-step').addEventListener('click', () => {
+            tr.steps.push({ index: tr.steps.length + 1, text: '', confidence: 'confirmed', note: null });
+            renderReviewModal();
+          });
+        } else {
+          const chk = body.querySelector('#rev-include-adaptee');
+          if (chk) chk.addEventListener('change', () => (draft.includeAdaptee = chk.checked));
+          body.querySelector('#rev-redecode').addEventListener('click', () => {
+            draft.adaptee = window.CuisineDecoder.decodeToLogicalVersion(tr);
+            draft.includeAdaptee = true;
+            renderReviewModal('↻ Version adaptée recalculée selon les 7 règles.');
+          });
+        }
+
+        // Sauvegarde
+        body.querySelector('#rev-save-one').addEventListener('click', async () => {
+          await saveDraftToDb(draft);
+          await refreshLibraryData();
+          if (pendingDrafts.every((d) => d.saved)) {
+            closeModal('modal-review');
+            showNote('book-toast', '✅ Recette enregistrée dans Mon livre (original "transcrite" verrouillé).', 'ok');
+          } else {
+            renderReviewModal('✅ Recette enregistrée. Passe aux autres onglets ci-dessus.');
+          }
+        });
+
+        const saveAllBtn = body.querySelector('#rev-save-all');
+        if (saveAllBtn) {
+          saveAllBtn.addEventListener('click', async () => {
+            let n = 0;
+            for (const d of pendingDrafts) {
+              if (!d.saved) {
+                await saveDraftToDb(d);
+                n++;
+              }
+            }
+            await refreshLibraryData();
+            closeModal('modal-review');
+            showNote('book-toast', `✅ ${n} recette(s) enregistrée(s) dans Mon livre.`, 'ok');
+          });
+        }
+      }
+
+      async function saveDraftToDb(draft) {
+        const now = Date.now();
+        const recipeId = uid('rec');
+        const transcriteId = uid('ver_t');
+        const tr = draft.transcrite;
+
+        const allAllergens = [
+          ...new Set([
+            ...(draft.allergens || []),
+            ...window.CuisineDecoder.detectAllergens(
+              [tr.title, ...(tr.ingredients || []).map((i) => i.name || i.raw)].join(' ')
+            ),
+          ]),
+        ];
+
+        const transcriteRecord = {
+          id: transcriteId,
+          recipeId,
+          originType: 'transcrite',
+          parentVersionId: null,
+          reason: tr.reason || 'Version originale transcrite et protégée.',
+          title: String(tr.title || 'Recette sans titre').trim(),
+          servings: tr.servings == null || tr.servings === '' ? null : Number(tr.servings),
+          prepTimeMin: tr.prepTimeMin == null || tr.prepTimeMin === '' ? null : Number(tr.prepTimeMin),
+          cookTimeMin: tr.cookTimeMin == null || tr.cookTimeMin === '' ? null : Number(tr.cookTimeMin),
+          prepAhead: Array.isArray(tr.prepAhead) ? tr.prepAhead : [],
+          ingredients: (tr.ingredients || []).map((i) => ({
+            ...i,
+            raw: i.raw || [i.qty, i.unit, i.name].filter(Boolean).join(' '),
+          })),
+          steps: (tr.steps || []).map((s, idx) => ({ ...s, index: idx + 1 })),
+          fieldConfidence: { ...(tr.fieldConfidence || {}) },
+          allergens: allAllergens,
+          allergenWarning: draft.allergenWarning || defaultAllergenWarning(),
+          createdAt: now,
+          updatedAt: now,
+          deletedAt: null,
+        };
+
+        await idbPutRecord('versions', transcriteRecord);
+
+        let activeVersionId = transcriteId;
+        if (draft.includeAdaptee && draft.adaptee) {
+          const adapteeId = uid('ver_a');
+          const ad = draft.adaptee;
+          const adapteeRecord = {
+            id: adapteeId,
+            recipeId,
+            originType: 'adaptee',
+            parentVersionId: transcriteId,
+            reason: ad.reason || 'Décodage logique (7 règles).',
+            title: String(ad.title || transcriteRecord.title).trim(),
+            servings: ad.servings == null ? transcriteRecord.servings : ad.servings,
+            prepTimeMin: ad.prepTimeMin == null ? transcriteRecord.prepTimeMin : ad.prepTimeMin,
+            cookTimeMin: ad.cookTimeMin == null ? transcriteRecord.cookTimeMin : ad.cookTimeMin,
+            prepAhead: Array.isArray(ad.prepAhead) ? ad.prepAhead : [],
+            ingredients: Array.isArray(ad.ingredients) ? ad.ingredients : transcriteRecord.ingredients,
+            steps: Array.isArray(ad.steps) ? ad.steps : transcriteRecord.steps,
+            fieldConfidence: { ...(ad.fieldConfidence || transcriteRecord.fieldConfidence) },
+            allergens: allAllergens,
+            allergenWarning: draft.allergenWarning || defaultAllergenWarning(),
+            createdAt: now + 1,
+            updatedAt: now + 1,
+            deletedAt: null,
+          };
+          await idbPutRecord('versions', adapteeRecord);
+          activeVersionId = adapteeId;
+        }
+
+        const recipeRecord = {
+          id: recipeId,
+          title: transcriteRecord.title,
+          sourceBrand: draft.sourceBrand || 'autre',
+          sourceRef: draft.sourceRef || null,
+          allergens: allAllergens,
+          allergenWarning: draft.allergenWarning || defaultAllergenWarning(),
+          originalVersionId: transcriteId,
+          activeVersionId,
+          createdAt: now,
+          updatedAt: now,
+          deletedAt: null,
+        };
+        await idbPutRecord('recipes', recipeRecord);
+        draft.saved = true;
+      }
+
+      // ---------- Détail recette & gestion des versions ----------
+      function openRecipeDetail(recipeId, forcedVersionId = null) {
+        const rec = cachedRecipes.find((r) => r.id === recipeId);
+        if (!rec) return;
+        const vers = getVersionsForRecipe(recipeId);
+        const chosen =
+          (forcedVersionId && vers.find((v) => v.id === forcedVersionId)) ||
+          getPreferredVersion(rec);
+
+        detailState = { recipeId, versionId: chosen ? chosen.id : null };
+        document.getElementById('recipe-modal-title').textContent = chosen?.title || rec.title;
+        const body = document.getElementById('recipe-modal-body');
+
+        if (!chosen) {
+          body.innerHTML = '<p class="muted">Aucune version disponible pour cette recette.</p>';
+          openModal('modal-recipe');
+          return;
+        }
+
+        const counts = countConfidence(chosen);
+        const origVersion = vers.find((v) => v.originType === 'transcrite');
+
+        body.innerHTML = `
+          <div class="chip-row" style="margin-bottom:10px;">
+            ${vers
+              .map((v, idx) => {
+                const lbl =
+                  v.originType === 'transcrite'
+                    ? '🔒 Transcrite (originale)'
+                    : v.originType === 'reconstituee'
+                    ? '✨ Reconstituée (IA)'
+                    : `⚙️ Adaptée #${vers.filter((x) => x.originType === 'adaptee').length - vers.slice(0, idx).filter((x) => x.originType === 'adaptee').length}`;
+                return `<button type="button" class="chip ${v.id === chosen.id ? 'active' : ''}" data-pick-ver="${esc(v.id)}">${lbl}</button>`;
+              })
+              .join('')}
+          </div>
+
+          <div class="badge-row" style="margin-bottom:10px;">
+            ${rec.sourceBrand && rec.sourceBrand !== 'autre' ? `<span class="badge neutral">${esc(rec.sourceBrand)}</span>` : ''}
+            ${rec.sourceRef ? `<span class="badge neutral">${esc(rec.sourceRef)}</span>` : ''}
+            ${chosen.servings ? `<span class="badge neutral">👥 ${esc(chosen.servings)} portions</span>` : ''}
+            ${chosen.prepTimeMin != null ? `<span class="badge neutral">🔪 ${esc(chosen.prepTimeMin)} min</span>` : ''}
+            ${chosen.cookTimeMin != null ? `<span class="badge neutral">🔥 ${esc(chosen.cookTimeMin)} min</span>` : ''}
+            ${counts.to_verify > 0 ? `<span class="badge to_verify">⚠ ${counts.to_verify} à vérifier</span>` : ''}
+            ${counts.ai_estimate > 0 ? `<span class="badge ai_estimate">✨ ${counts.ai_estimate} Estimation IA</span>` : ''}
+          </div>
+
+          <div class="alert-box ${chosen.originType === 'reconstituee' || counts.ai_estimate > 0 ? 'ai-warn' : ''}">
+            <strong>Allergènes :</strong> ${(chosen.allergens || rec.allergens || []).length ? esc((chosen.allergens || rec.allergens).map(formatAllergenName).join(', ')) : 'Aucun allergène courant repéré.'}
+            <div style="margin-top:3px;">${esc(chosen.allergenWarning || rec.allergenWarning || defaultAllergenWarning())}</div>
+          </div>
+
+          ${chosen.reason ? `<p class="muted" style="margin-top:0;">${esc(chosen.reason)}</p>` : ''}
+
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button type="button" class="btn primary sm" id="det-cook">🔥 Cuisiner cette version</button>
+            <button type="button" class="btn secondary sm" id="det-edit">✏️ Nouvelle version adaptée</button>
+            ${origVersion ? '<button type="button" class="btn secondary sm" id="det-redecode">↻ Regénérer (7 règles)</button>' : ''}
+          </div>
+
+          <h4 style="margin:10px 0 4px;font-size:14px;">Ingrédients (${(chosen.ingredients || []).length})</h4>
+          <ul class="ing-list">
+            ${(chosen.ingredients || [])
+              .map((ing) => {
+                const line = ing.raw || [ing.qty, ing.unit, ing.name].filter(Boolean).join(' ');
+                return `
+                  <li class="ing-item ${esc(ing.confidence || '')}">
+                    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+                      <span><strong>${esc(line)}</strong>${ing.prep ? `, ${esc(ing.prep)}` : ''}</span>
+                      ${ing.confidence && ing.confidence !== 'confirmed' ? `<span class="badge ${esc(ing.confidence)}">${CONF_LABELS[ing.confidence] || ''}</span>` : ''}
+                    </div>
+                    ${ing.suggestedSubstitute ? `<div class="muted" style="color:var(--purple);">✨ ${esc(ing.suggestedSubstitute)}</div>` : ''}
+                    ${ing.note ? `<div class="muted">${esc(ing.note)}</div>` : ''}
+                  </li>`;
+              })
+              .join('')}
+          </ul>
+
+          <h4 style="margin:14px 0 4px;font-size:14px;">Étapes (${(chosen.steps || []).length})</h4>
+          <ul class="step-list">
+            ${(chosen.steps || [])
+              .map(
+                (st, i) => `
+                <li class="step-item">
+                  <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <span class="phase-tag ${esc(st.phase || 'cuisson')}">${esc(PHASE_LABELS[st.phase] || 'Étape')} · #${i + 1}</span>
+                    ${st.timer ? `<span class="badge warn">⏱ ${formatDuration(st.timer.durationSec)}</span>` : ''}
+                  </div>
+                  <div>${esc(st.text)}</div>
+                  ${st.checkpoints?.length ? `<div class="muted">🔔 ${esc(st.checkpoints.map((c) => c.message).join(' · '))}</div>` : ''}
+                  ${st.note ? `<div class="muted">${esc(st.note)}</div>` : ''}
+                </li>`
+              )
+              .join('')}
+          </ul>
+
+          ${
+            chosen.prepAhead?.length
+              ? `<h4 style="margin:14px 0 4px;font-size:14px;">À préparer d’avance</h4>
+                 <ul class="ing-list">${chosen.prepAhead.map((p) => `<li class="ing-item">${esc(p)}</li>`).join('')}</ul>`
+              : ''
+          }
+
+          <div class="btn-row" style="margin-top:16px;justify-content:space-between;">
+            <button type="button" class="btn danger sm" id="det-delete">Supprimer la recette</button>
+            <button type="button" class="btn secondary sm" data-close="modal-recipe">Fermer</button>
+          </div>`;
+
+        body.querySelectorAll('[data-pick-ver]').forEach((b) => {
+          b.addEventListener('click', () => openRecipeDetail(recipeId, b.dataset.pickVer));
+        });
+        body.querySelector('#det-cook').addEventListener('click', () => {
+          closeModal('modal-recipe');
+          launchCookMode(recipeId, chosen.id);
+        });
+        body.querySelector('#det-edit').addEventListener('click', () => {
+          openEditVersionModal(rec, chosen);
+        });
+        const reBtn = body.querySelector('#det-redecode');
+        if (reBtn && origVersion) {
+          reBtn.addEventListener('click', async () => {
+            const now = Date.now();
+            const gen = window.CuisineDecoder.decodeToLogicalVersion(origVersion, {
+              reason: 'Régénération logique depuis la version originale transcrite.',
+            });
+            const newId = uid('ver_a');
+            await idbPutRecord('versions', {
+              ...gen,
+              id: newId,
+              recipeId: rec.id,
+              parentVersionId: origVersion.id,
+              allergens: origVersion.allergens || rec.allergens || [],
+              allergenWarning: origVersion.allergenWarning || rec.allergenWarning || defaultAllergenWarning(),
+              createdAt: now,
+              updatedAt: now,
+              deletedAt: null,
+            });
+            await idbPutRecord('recipes', { ...rec, activeVersionId: newId, updatedAt: now });
+            await refreshLibraryData();
+            openRecipeDetail(rec.id, newId);
+            showNote('book-toast', '✅ Nouvelle version adaptée générée (originale intacte).', 'ok');
+          });
+        }
+        body.querySelector('#det-delete').addEventListener('click', async () => {
+          if (!confirm(`Supprimer « ${rec.title} » de Mon livre ? (Suppression réversible dans la synchro.)`)) return;
+          const now = Date.now();
+          await idbPutRecord('recipes', { ...rec, deletedAt: now, updatedAt: now });
+          for (const v of vers) {
+            await idbPutRecord('versions', { ...v, deletedAt: now, updatedAt: now });
+          }
+          closeModal('modal-recipe');
+          await refreshLibraryData();
+          showNote('book-toast', 'Recette supprimée.', 'ok');
+        });
+
+        openModal('modal-recipe');
+      }
+
+      // ---------- Édition non destructive : crée une NOUVELLE version adaptée ----------
+      function openEditVersionModal(rec, sourceVer) {
+        editVersionSource = { rec, sourceVer };
+        const body = document.getElementById('edit-ver-body');
+        const ingsText = (sourceVer.ingredients || [])
+          .map((i) => i.raw || [i.qty, i.unit, i.name].filter(Boolean).join(' '))
+          .join('\n');
+        const stepsText = (sourceVer.steps || []).map((s) => s.text || '').join('\n');
+
+        body.innerHTML = `
+          <div class="alert-box">
+            La version source (<strong>${sourceVer.originType === 'transcrite' ? '🔒 transcrite' : esc(sourceVer.originType)}</strong>) ne sera <strong>jamais modifiée</strong>. L’enregistrement crée une nouvelle version fille <strong>adaptée</strong>.
+          </div>
+          <div class="field">
+            <label>Titre</label>
+            <input id="ev-title" type="text" value="${esc(sourceVer.title || rec.title)}" />
+          </div>
+          <div class="field">
+            <label>Note / raison de l’adaptation</label>
+            <input id="ev-reason" type="text" placeholder="Ex. Moins salé, double ail, ajusté au four à convection" />
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Portions</label><input id="ev-servings" type="number" min="1" value="${sourceVer.servings != null ? esc(sourceVer.servings) : ''}" /></div>
+            <div class="field"><label>Prép (min)</label><input id="ev-prep" type="number" min="0" value="${sourceVer.prepTimeMin != null ? esc(sourceVer.prepTimeMin) : ''}" /></div>
+            <div class="field"><label>Cuiss. (min)</label><input id="ev-cook" type="number" min="0" value="${sourceVer.cookTimeMin != null ? esc(sourceVer.cookTimeMin) : ''}" /></div>
+          </div>
+          <div class="field">
+            <label>Ingrédients (1 par ligne)</label>
+            <textarea id="ev-ings">${esc(ingsText)}</textarea>
+          </div>
+          <div class="field">
+            <label>Étapes (1 par ligne)</label>
+            <textarea id="ev-steps">${esc(stepsText)}</textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="ev-save" style="flex:1;">💾 Enregistrer nouvelle version adaptée</button>
+          </div>`;
+
+        body.querySelector('#ev-save').addEventListener('click', async () => {
+          const now = Date.now();
+          const newId = uid('ver_a');
+          const ings = body
+            .querySelector('#ev-ings')
+            .value.split('\n')
+            .map((l) => window.CuisineDecoder.parseIngredientLine(l))
+            .filter(Boolean);
+          const steps = body
+            .querySelector('#ev-steps')
+            .value.split('\n')
+            .map((l) => l.trim())
+            .filter(Boolean)
+            .map((txt, idx) => {
+              const { timer, checkpoints } = window.CuisineDecoder.extractTimerAndCheckpoints(txt);
+              return {
+                index: idx + 1,
+                phase: 'cuisson',
+                text: txt,
+                spokenText: window.CuisineDecoder.toSpokenTextFrCA(txt),
+                quantitiesMentioned: [],
+                timer,
+                checkpoints,
+                confidence: 'confirmed',
+                note: null,
+              };
+            });
+
+          const newTitle = body.querySelector('#ev-title').value.trim() || rec.title;
+          const allAllergens = window.CuisineDecoder.detectAllergens(
+            [newTitle, ...ings.map((i) => i.raw || i.name)].join(' ')
+          );
+
+          await idbPutRecord('versions', {
+            id: newId,
+            recipeId: rec.id,
+            originType: 'adaptee',
+            parentVersionId: sourceVer.id,
+            reason: body.querySelector('#ev-reason').value.trim() || 'Adaptation personnelle.',
+            title: newTitle,
+            servings: body.querySelector('#ev-servings').value === '' ? null : Number(body.querySelector('#ev-servings').value),
+            prepTimeMin: body.querySelector('#ev-prep').value === '' ? null : Number(body.querySelector('#ev-prep').value),
+            cookTimeMin: body.querySelector('#ev-cook').value === '' ? null : Number(body.querySelector('#ev-cook').value),
+            prepAhead: sourceVer.prepAhead || [],
+            ingredients: ings,
+            steps,
+            fieldConfidence: { title: 'confirmed', servings: 'confirmed', prepTimeMin: 'confirmed', cookTimeMin: 'confirmed' },
+            allergens: allAllergens,
+            allergenWarning: defaultAllergenWarning(),
+            createdAt: now,
+            updatedAt: now,
+            deletedAt: null,
+          });
+          await idbPutRecord('recipes', { ...rec, title: newTitle, activeVersionId: newId, updatedAt: now });
+          closeModal('modal-edit-version');
+          await refreshLibraryData();
+          openRecipeDetail(rec.id, newId);
+        });
+
+        openModal('modal-edit-version');
+      }
+
+      // ---------- Module Je cuisine V1 (lecture simple, TTS fr-CA, minuterie absolue) ----------
+      function loadCookState() {
+        try {
+          const raw = localStorage.getItem(COOK_SESSION_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch {}
+        return { recipeId: null, versionId: null, stepIndex: 0, speechRate: 1.0, timer: null };
+      }
+
+      function saveCookState() {
+        try {
+          localStorage.setItem(COOK_SESSION_KEY, JSON.stringify(cookState));
+        } catch {}
+      }
+
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        } catch {}
+      }
+
+      function playChime() {
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [0, 0.22].forEach((offset, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(i === 0 ? 880 : 1175, now + offset);
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + offset + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.5);
+          });
+        } catch {}
+      }
+
+      async function requestWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        } catch {}
+      }
+
+      function speakStepText(text) {
+        if (!('speechSynthesis' in window)) return;
+        unlockAudio();
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(String(text || ''));
+        const voices = window.speechSynthesis.getVoices() || [];
+        const frCa = voices.find((v) => /fr[-_]?ca/i.test(v.lang));
+        const frAny = voices.find((v) => /^fr/i.test(v.lang));
+        utt.lang = frCa ? frCa.lang : frAny ? frAny.lang : 'fr-CA';
+        if (frCa) utt.voice = frCa;
+        else if (frAny) utt.voice = frAny;
+        utt.rate = cookState.speechRate || 1.0;
+        window.speechSynthesis.speak(utt);
+      }
+
+      function launchCookMode(recipeId, versionId = null) {
+        const rec = cachedRecipes.find((r) => r.id === recipeId);
+        if (!rec) return;
+        const ver =
+          (versionId && getVersionsForRecipe(recipeId).find((v) => v.id === versionId)) ||
+          getPreferredVersion(rec);
+        if (!ver) return;
+
+        cookState.recipeId = rec.id;
+        cookState.versionId = ver.id;
+        cookState.stepIndex = 0;
+        saveCookState();
+        unlockAudio();
+        requestWakeLock();
+        switchTab('cook');
+      }
+
+      function startCookTimerTick() {
+        if (cookTickTimer) clearInterval(cookTickTimer);
+        cookTickTimer = setInterval(() => {
+          if (!cookState.timer) return;
+          const remaining = Math.max(0, Math.ceil((cookState.timer.endsAt - Date.now()) / 1000));
+          const valEl = document.getElementById('cook-timer-val');
+          const boxEl = document.getElementById('cook-timer-box');
+          if (valEl) valEl.textContent = remaining > 0 ? formatDuration(remaining) : 'Terminé !';
+          if (remaining === 0 && !cookState.timer.done) {
+            cookState.timer.done = true;
+            saveCookState();
+            if (boxEl) boxEl.classList.add('done');
+            playChime();
+            speakStepText(`Minuterie terminée : ${cookState.timer.label || 'étape prête'}.`);
+          }
+        }, 500);
+      }
+
+      function renderCookView() {
+        const container = document.getElementById('cook-container');
+        const rec = cachedRecipes.find((r) => r.id === cookState.recipeId);
+        const vers = rec ? getVersionsForRecipe(rec.id) : [];
+        const ver = vers.find((v) => v.id === cookState.versionId) || (rec ? getPreferredVersion(rec) : null);
+
+        if (!rec || !ver || !(ver.steps || []).length) {
+          container.innerHTML = `
+            <div class="card empty-state">
+              <div class="big-ico">🔥</div>
+              <h2>Je cuisine (lecture simple V1)</h2>
+              <p>Choisis une recette dans <strong>Mon livre</strong> pour démarrer la lecture gros caractères avec voix <code>fr-CA</code> et minuterie absolue.</p>
+              ${
+                cachedRecipes.length
+                  ? `<div style="display:grid;gap:8px;max-width:420px;margin:14px auto 0;">
+                      ${cachedRecipes
+                        .slice(0, 6)
+                        .map(
+                          (r) =>
+                            `<button type="button" class="btn secondary" data-start-cook="${esc(r.id)}">🔥 ${esc(r.title)}</button>`
+                        )
+                        .join('')}
+                    </div>`
+                  : `<button type="button" class="btn primary" id="cook-go-book">Ouvrir Mon livre</button>`
+              }
+            </div>`;
+          container.querySelectorAll('[data-start-cook]').forEach((b) => {
+            b.addEventListener('click', () => launchCookMode(b.dataset.startCook));
+          });
+          const goBook = container.querySelector('#cook-go-book');
+          if (goBook) goBook.addEventListener('click', () => switchTab('book'));
+          return;
+        }
+
+        const steps = ver.steps || [];
+        if (cookState.stepIndex >= steps.length) cookState.stepIndex = steps.length - 1;
+        if (cookState.stepIndex < 0) cookState.stepIndex = 0;
+        const step = steps[cookState.stepIndex];
+        const remaining = cookState.timer
+          ? Math.max(0, Math.ceil((cookState.timer.endsAt - Date.now()) / 1000))
+          : null;
+
+        container.innerHTML = `
+          <div class="cook-stage">
+            <div class="cook-head">
+              <div>
+                <h2 style="margin:0;font-size:17px;">${esc(ver.title || rec.title)}</h2>
+                <div class="muted">Étape ${cookState.stepIndex + 1} sur ${steps.length} · ${ver.originType === 'transcrite' ? '🔒 Transcrite' : '⚙️ Adaptée'}</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${vers
+                  .map(
+                    (v) =>
+                      `<button type="button" class="chip ${v.id === ver.id ? 'active' : ''}" data-cook-ver="${esc(v.id)}">${v.originType === 'transcrite' ? 'Transcrite' : 'Adaptée'}</button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="phase-tag ${esc(step.phase || 'cuisson')}">${esc(PHASE_LABELS[step.phase] || 'Étape')}</span>
+              ${step.confidence === 'ai_estimate' ? '<span class="badge ai_estimate">✨ Estimation IA</span>' : ''}
+              ${step.confidence === 'to_verify' ? '<span class="badge to_verify">⚠ À vérifier</span>' : ''}
+            </div>
+
+            <p class="cook-step-text">${esc(step.text)}</p>
+
+            ${step.checkpoints?.length ? `<div class="muted" style="font-weight:700;color:var(--amber);">🔔 Repères : ${esc(step.checkpoints.map((c) => c.message).join(' · '))}</div>` : ''}
+
+            ${
+              cookState.timer
+                ? `<div id="cook-timer-box" class="cook-timer-box ${cookState.timer.done || remaining === 0 ? 'done' : ''}">
+                    <div>
+                      <div class="muted" style="font-weight:700;">⏱ ${esc(cookState.timer.label || 'Minuterie')}</div>
+                      <div id="cook-timer-val" class="cook-timer-val">${remaining > 0 ? formatDuration(remaining) : 'Terminé !'}</div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      <button type="button" class="btn secondary sm" id="cook-timer-plus1">+1 min</button>
+                      <button type="button" class="btn danger sm" id="cook-timer-stop">Arrêter</button>
+                    </div>
+                  </div>`
+                : ''
+            }
+
+            <div class="cook-voice-row">
+              <button type="button" class="btn dark sm" id="cook-speak">🔊 Lire l’étape</button>
+              <button type="button" class="btn secondary sm" id="cook-speak-stop">⏹ Stop</button>
+              <button type="button" class="btn secondary sm" id="cook-rate">${cookState.speechRate < 1 ? '🐢 0.85×' : '⚡ 1.0×'}</button>
+              ${
+                step.timer
+                  ? `<button type="button" class="btn primary sm" id="cook-start-step-timer">⏱ Démarrer ${Math.round(step.timer.durationSec / 60)} min</button>`
+                  : `<button type="button" class="btn secondary sm" id="cook-start-5min">⏱ +5 min</button>`
+              }
+            </div>
+
+            <div class="cook-controls">
+              <button type="button" class="cook-big-btn prev" id="cook-prev" ${cookState.stepIndex === 0 ? 'disabled' : ''}>⬅ Précédent</button>
+              <button type="button" class="cook-big-btn next" id="cook-next" ${cookState.stepIndex >= steps.length - 1 ? 'disabled' : ''}>Suivant ➡</button>
+            </div>
+
+            <details class="sys-details" style="border-top:1px solid var(--border);padding-top:10px;">
+              <summary><span>🧂 Voir les ingrédients (${(ver.ingredients || []).length})</span><span class="muted">Afficher</span></summary>
+              <ul class="ing-list">
+                ${(ver.ingredients || [])
+                  .map((i) => `<li class="ing-item"><strong>${esc(i.raw || [i.qty, i.unit, i.name].filter(Boolean).join(' '))}</strong>${i.suggestedSubstitute ? `<div class="muted" style="color:var(--purple);">✨ ${esc(i.suggestedSubstitute)}</div>` : ''}</li>`)
+                  .join('')}
+              </ul>
+            </details>
+          </div>`;
+
+        container.querySelectorAll('[data-cook-ver]').forEach((b) => {
+          b.addEventListener('click', () => {
+            cookState.versionId = b.dataset.cookVer;
+            cookState.stepIndex = 0;
+            saveCookState();
+            renderCookView();
+          });
+        });
+        container.querySelector('#cook-speak').addEventListener('click', () => {
+          requestWakeLock();
+          speakStepText(step.spokenText || step.text);
+        });
+        container.querySelector('#cook-speak-stop').addEventListener('click', () => {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        });
+        container.querySelector('#cook-rate').addEventListener('click', () => {
+          cookState.speechRate = cookState.speechRate < 1 ? 1.0 : 0.85;
+          saveCookState();
+          renderCookView();
+        });
+
+        const startTimer = (sec, label) => {
+          unlockAudio();
+          requestWakeLock();
+          const now = Date.now();
+          cookState.timer = { label, startedAt: now, endsAt: now + sec * 1000, done: false };
+          saveCookState();
+          renderCookView();
+        };
+
+        const stepTimerBtn = container.querySelector('#cook-start-step-timer');
+        if (stepTimerBtn) {
+          stepTimerBtn.addEventListener('click', () => startTimer(step.timer.durationSec, step.timer.label || 'Étape'));
+        }
+        const quick5Btn = container.querySelector('#cook-start-5min');
+        if (quick5Btn) {
+          quick5Btn.addEventListener('click', () => startTimer(300, 'Minuterie rapide'));
+        }
+        const plus1 = container.querySelector('#cook-timer-plus1');
+        if (plus1) {
+          plus1.addEventListener('click', () => {
+            const base = Math.max(Date.now(), cookState.timer.endsAt);
+            cookState.timer.endsAt = base + 60000;
+            cookState.timer.done = false;
+            saveCookState();
+            renderCookView();
+          });
+        }
+        const stopT = container.querySelector('#cook-timer-stop');
+        if (stopT) {
+          stopT.addEventListener('click', () => {
+            cookState.timer = null;
+            saveCookState();
+            renderCookView();
+          });
+        }
+
+        container.querySelector('#cook-prev').addEventListener('click', () => {
+          if (cookState.stepIndex > 0) {
+            cookState.stepIndex--;
+            saveCookState();
+            renderCookView();
+          }
+        });
+        container.querySelector('#cook-next').addEventListener('click', () => {
+          if (cookState.stepIndex < steps.length - 1) {
+            cookState.stepIndex++;
+            saveCookState();
+            renderCookView();
+          }
+        });
+      }
+
+      // ---------- Diagnostics & Synchro ----------
+      function updateNetworkLabel() {
+        const el = document.getElementById('net-status');
+        el.textContent = navigator.onLine ? 'En ligne · Synchro prête' : 'Hors ligne · Mode avion actif';
+      }
+
       function checkEcoPanierBridge() {
         try {
           const week = JSON.parse(localStorage.getItem('ecopanier_week_v1') || '[]');
           const inv = JSON.parse(localStorage.getItem('ecopanier_inventory_v1') || '[]');
           const cat = JSON.parse(localStorage.getItem('ecopanier_catalog_v1') || '[]');
-
           if (week.length || inv.length || cat.length) {
             document.getElementById('diag-eco-sub').textContent =
               `${week.length} achat(s) · ${inv.length} en inventaire · ${cat.length} produit(s) catalogue`;
             setBadge('diag-eco-badge', 'Connecté', 'ok');
           } else {
-            document.getElementById('diag-eco-sub').textContent =
-              'Ouvre ÉcoPanier une fois sur cet appareil pour voir les données locales';
+            document.getElementById('diag-eco-sub').textContent = 'Prêt (ouvre ÉcoPanier une fois sur cet appareil)';
             setBadge('diag-eco-badge', 'Prêt', 'ok');
           }
         } catch {
@@ -432,11 +2326,9 @@
           setBadge('diag-worker-badge', 'Hors ligne', 'warn');
           document.getElementById('diag-auth-sub').textContent = 'En attente de réseau';
           setBadge('diag-auth-badge', 'Hors ligne', 'warn');
+          setBadge('sys-summary-badge', 'Hors ligne', 'warn');
           return { healthOk: false, authOk: false };
         }
-
-        setBadge('diag-worker-badge', 'Test…', 'warn');
-        setBadge('diag-auth-badge', 'Test…', 'warn');
 
         const health = await window.CuisineSync.checkHealth(overrideUrl);
         if (!health.ok) {
@@ -444,30 +2336,33 @@
           setBadge('diag-worker-badge', 'Erreur', 'err');
           document.getElementById('diag-auth-sub').textContent = 'Worker requis d’abord';
           setBadge('diag-auth-badge', 'En attente', 'warn');
+          setBadge('sys-summary-badge', 'À vérifier', 'err');
           return { healthOk: false, authOk: false, health };
         }
 
-        const aiNote = health.aiCaptureReady ? 'Gemini prêt' : 'IA non configurée';
         document.getElementById('diag-worker-sub').textContent =
-          `v${health.version || '?'} · GitHub ${health.githubReady ? 'OK' : 'KO'} · ${aiNote}`;
+          `v${health.version || '?'} · GitHub ${health.githubReady ? 'OK' : 'KO'} · ${health.aiCaptureReady ? 'Gemini prêt' : 'IA off'}`;
         setBadge('diag-worker-badge', health.githubReady ? 'Actif' : 'À vérifier', health.githubReady ? 'ok' : 'warn');
 
         const auth = await window.CuisineSync.testAuth(overrideUrl, overrideToken);
         if (auth.ok) {
           document.getElementById('diag-auth-sub').textContent = 'Jeton validé · routes privées & IA déverrouillées';
           setBadge('diag-auth-badge', 'Valide', 'ok');
+          setBadge('sys-summary-badge', 'Tout est OK', 'ok');
           return { healthOk: true, authOk: true, health, auth };
         }
-
         if (auth.missingToken) {
           document.getElementById('diag-auth-sub').textContent = 'Clique ⚙️ et colle ton CUISINE_TOKEN';
           setBadge('diag-auth-badge', 'À saisir', 'warn');
+          setBadge('sys-summary-badge', 'Jeton requis', 'warn');
         } else if (auth.unauthorized) {
-          document.getElementById('diag-auth-sub').textContent = 'Jeton refusé (401) — vérifie dans ⚙️';
+          document.getElementById('diag-auth-sub').textContent = 'Jeton refusé (401)';
           setBadge('diag-auth-badge', 'Refusé', 'err');
+          setBadge('sys-summary-badge', '401', 'err');
         } else {
           document.getElementById('diag-auth-sub').textContent = auth.error || 'Erreur auth';
           setBadge('diag-auth-badge', 'Erreur', 'err');
+          setBadge('sys-summary-badge', 'Erreur', 'err');
         }
         return { healthOk: true, authOk: false, health, auth };
       }
@@ -477,10 +2372,16 @@
         checkEcoPanierBridge();
 
         try {
-          await window.CuisineDB.open();
-          const stats = await window.CuisineDB.getStats();
-          document.getElementById('diag-db-sub').textContent =
-            `${stats.recipes} recette(s) · ${stats.versions} version(s) · ${stats.dictionary} ingrédient(s)`;
+          await getRawDb();
+          await refreshLibraryData();
+          if (window.CuisineDB && typeof window.CuisineDB.getStats === 'function') {
+            const stats = await window.CuisineDB.getStats();
+            document.getElementById('diag-db-sub').textContent =
+              `${stats.recipes} recette(s) · ${stats.versions} version(s) · ${stats.dictionary} ingrédient(s)`;
+          } else {
+            document.getElementById('diag-db-sub').textContent =
+              `${cachedRecipes.length} recette(s) · ${cachedVersions.length} version(s)`;
+          }
           setBadge('diag-db-badge', 'Actif', 'ok');
 
           const cfg = await window.CuisineSync.getConfig();
@@ -495,73 +2396,140 @@
           try {
             const reg = await navigator.serviceWorker.register('./sw.js');
             reg.update().catch(() => {});
-            if (reg.active || navigator.serviceWorker.controller) {
-              document.getElementById('diag-sw-sub').textContent = 'Prêt pour le mode avion (Network-First)';
-              setBadge('diag-sw-badge', 'Actif', 'ok');
-            } else {
-              document.getElementById('diag-sw-sub').textContent = 'Installé — actualise 1 fois pour activer';
-              setBadge('diag-sw-badge', 'Installé', 'warn');
-            }
+            document.getElementById('diag-sw-sub').textContent =
+              reg.active || navigator.serviceWorker.controller
+                ? 'Prêt pour le mode avion (v3 Network-First)'
+                : 'Installé — actualise 1 fois pour activer';
+            setBadge('diag-sw-badge', reg.active || navigator.serviceWorker.controller ? 'Actif' : 'Installé', reg.active || navigator.serviceWorker.controller ? 'ok' : 'warn');
           } catch {
             document.getElementById('diag-sw-sub').textContent = 'Non actif (HTTPS requis)';
             setBadge('diag-sw-badge', 'Inactif', 'warn');
           }
-        } else {
-          document.getElementById('diag-sw-sub').textContent = 'Non supporté sur ce navigateur';
-          setBadge('diag-sw-badge', 'Inactif', 'warn');
         }
 
         await checkWorkerAndAuth();
       }
 
+      async function runSyncAction(btn, noteTargetId) {
+        if (btn) btn.disabled = true;
+        try {
+          const res = await window.CuisineSync.syncAll();
+          if (res.ok) {
+            await refreshLibraryData();
+            await runDiagnostics();
+            showNote(
+              noteTargetId,
+              `✅ Synchro OK — envoyé : ${res.totalPushed}, reçu : ${res.totalPulled}` +
+                (res.totalProtected ? `, originaux protégés : ${res.totalProtected}` : ''),
+              'ok'
+            );
+          } else {
+            showNote(noteTargetId, `❌ Synchro arrêtée (${res.failedRoute || 'auth'}) : ${res.error}`, 'err');
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
       async function runStorageSelfTest() {
         try {
           const testId = 'ver_test_immuable';
-          const existing = await window.CuisineDB.get('versions', testId);
+          const existing = await idbGet('versions', testId);
           if (!existing) {
             await window.CuisineDB.saveVersion({
               id: testId,
               recipeId: 'rec_test_socle',
               originType: 'transcrite',
-              title: 'Test socle (original protégé)'
+              title: 'Test socle (original protégé)',
             });
           }
-
           let protectionOk = false;
           try {
             await window.CuisineDB.saveVersion({
               id: testId,
               recipeId: 'rec_test_socle',
               originType: 'transcrite',
-              title: 'Tentative écrasement interdite'
+              title: 'Tentative écrasement interdite',
             });
           } catch {
             protectionOk = true;
           }
-
           await window.CuisineDB.softDelete('versions', testId);
           await runDiagnostics();
-
           showNote(
             'diag-message',
             protectionOk
-              ? '✅ Test réussi : IndexedDB fonctionne et protège les versions originales "transcrite".'
-              : '⚠️ Écriture OK, mais la protection anti-écrasement est à vérifier.'
+              ? '✅ Protection confirmée : impossible d’écraser une version "transcrite".'
+              : '⚠️ Écriture OK, protection anti-écrasement à vérifier.',
+            protectionOk ? 'ok' : ''
           );
         } catch (err) {
-          showNote('diag-message', '❌ Erreur durant le test : ' + (err.message || err));
+          showNote('diag-message', '❌ Erreur test : ' + (err.message || err), 'err');
         }
       }
 
-      // Événements navigation & modales
+      // ---------- Événements globaux ----------
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
+      document.getElementById('btn-open-capture-photo').addEventListener('click', () => openCaptureModal('photo'));
+      document.getElementById('btn-open-capture-text').addEventListener('click', () => openCaptureModal('text'));
+      document.querySelectorAll('[data-cap-mode]').forEach((b) => {
+        b.addEventListener('click', () => setCaptureMode(b.dataset.capMode));
+      });
+
+      document.getElementById('cap-photos-input').addEventListener('change', async (e) => {
+        await addFilesToQueue(e.target.files);
+        e.target.value = '';
+      });
+      document.getElementById('cap-camera-input').addEventListener('change', async (e) => {
+        await addFilesToQueue(e.target.files);
+        e.target.value = '';
+      });
+      document.getElementById('btn-clear-photos').addEventListener('click', () => {
+        captureQueue = [];
+        renderThumbs();
+      });
+      document.getElementById('btn-fill-sample').addEventListener('click', () => {
+        document.getElementById('cap-text-input').value = SAMPLE_HELLOFRESH;
+      });
+      document.getElementById('btn-run-capture-ai').addEventListener('click', () => handleCaptureAI('photo'));
+      document.getElementById('btn-run-text-ai').addEventListener('click', () => handleCaptureAI('text'));
+      document.getElementById('btn-run-decode-offline').addEventListener('click', handleDecodeOffline);
+
+      document.getElementById('input-book-search').addEventListener('input', (e) => {
+        searchTerm = e.target.value || '';
+        renderBook();
+      });
+      document.querySelectorAll('#book-filter-chips .chip').forEach((c) => {
+        c.addEventListener('click', () => {
+          activeFilter = c.dataset.filter;
+          document.querySelectorAll('#book-filter-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+          renderBook();
+        });
+      });
+
       document.getElementById('btn-open-chef').addEventListener('click', () => {
         document.getElementById('chef-context').textContent = 'Écran actif : ' + TAB_LABELS[currentTab];
         openModal('modal-chef');
       });
+      document.getElementById('chef-quick-photo').addEventListener('click', () => {
+        closeModal('modal-chef');
+        openCaptureModal('photo');
+      });
+      document.getElementById('chef-quick-text').addEventListener('click', () => {
+        closeModal('modal-chef');
+        openCaptureModal('text');
+      });
+      document.getElementById('chef-quick-cook').addEventListener('click', () => {
+        closeModal('modal-chef');
+        switchTab('cook');
+      });
+
       document.getElementById('btn-open-settings').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-header-sync').addEventListener('click', (e) => runSyncAction(e.currentTarget, 'book-toast'));
+      document.getElementById('btn-sync-now').addEventListener('click', (e) => runSyncAction(e.currentTarget, 'settings-message'));
+
       document.querySelectorAll('[data-close]').forEach((btn) => {
         btn.addEventListener('click', () => closeModal(btn.dataset.close));
       });
@@ -577,49 +2545,21 @@
         inp.type = show ? 'text' : 'password';
         e.currentTarget.textContent = show ? 'Masquer' : 'Afficher';
       });
-
       document.getElementById('btn-test-db').addEventListener('click', runStorageSelfTest);
       document.getElementById('btn-refresh-diag').addEventListener('click', runDiagnostics);
 
       document.getElementById('btn-save-settings').addEventListener('click', async () => {
-        const rawUrl = document.getElementById('input-worker-url').value;
-        const rawToken = document.getElementById('input-cuisine-token').value;
         const saved = await window.CuisineSync.saveConfig({
-          workerUrl: rawUrl,
-          cuisineToken: rawToken,
+          workerUrl: document.getElementById('input-worker-url').value,
+          cuisineToken: document.getElementById('input-cuisine-token').value,
         });
         document.getElementById('input-worker-url').value = saved.workerUrl;
         document.getElementById('input-cuisine-token').value = saved.cuisineToken;
-
         const res = await checkWorkerAndAuth(saved.workerUrl, saved.cuisineToken);
         if (res.healthOk && res.authOk) {
-          showNote('settings-message', '✅ Worker connecté et CUISINE_TOKEN validé. Routes privées et Gemini prêts.');
-        } else if (res.healthOk && res.auth?.missingToken) {
-          showNote('settings-message', '⚠️ Worker joint, mais colle ton CUISINE_TOKEN pour activer la synchro et l’IA.');
-        } else if (res.healthOk && res.auth?.unauthorized) {
-          showNote('settings-message', '❌ Jeton refusé (401). Vérifie qu’il correspond exactement au Secret Cloudflare.');
+          showNote('settings-message', '✅ Worker connecté et CUISINE_TOKEN validé.', 'ok');
         } else {
-          showNote('settings-message', `❌ Connexion impossible : ${res.health?.error || res.auth?.error || 'erreur inconnue'}.`);
-        }
-      });
-
-      document.getElementById('btn-sync-now').addEventListener('click', async (e) => {
-        const btn = e.currentTarget;
-        btn.disabled = true;
-        try {
-          const res = await window.CuisineSync.syncAll();
-          if (res.ok) {
-            await runDiagnostics();
-            showNote(
-              'settings-message',
-              `✅ Synchro OK — envoyé : ${res.totalPushed}, reçu : ${res.totalPulled}` +
-                (res.totalProtected ? `, originaux protégés : ${res.totalProtected}` : '')
-            );
-          } else {
-            showNote('settings-message', `❌ Synchro arrêtée (${res.failedRoute || 'auth'}) : ${res.error}`);
-          }
-        } finally {
-          btn.disabled = false;
+          showNote('settings-message', `❌ ${res.health?.error || res.auth?.error || 'Vérifie l’URL et le jeton.'}`, 'err');
         }
       });
 
@@ -632,7 +2572,7 @@
         a.download = `cuisine_intelligente_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showNote('settings-message', '✅ Sauvegarde JSON téléchargée.');
+        showNote('settings-message', '✅ Sauvegarde JSON téléchargée.', 'ok');
       });
 
       document.getElementById('input-import-json').addEventListener('change', async (e) => {
@@ -642,11 +2582,18 @@
           const parsed = JSON.parse(await file.text());
           const res = await window.CuisineDB.importAll(parsed);
           await runDiagnostics();
-          showNote('settings-message', `✅ Importation terminée (${res.importedCount} élément(s) fusionné(s)).`);
+          showNote('settings-message', `✅ Importation terminée (${res.importedCount} élément(s)).`, 'ok');
         } catch (err) {
-          showNote('settings-message', '❌ Fichier JSON invalide : ' + (err.message || err));
+          showNote('settings-message', '❌ Fichier JSON invalide : ' + (err.message || err), 'err');
         }
         e.target.value = '';
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && currentTab === 'cook') {
+          requestWakeLock();
+          renderCookView();
+        }
       });
 
       window.addEventListener('online', () => {
@@ -658,6 +2605,7 @@
         checkWorkerAndAuth();
       });
 
+      startCookTimerTick();
       runDiagnostics();
     })();
   </script>
