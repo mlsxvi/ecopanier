@@ -2623,4 +2623,155 @@ Ingrédients
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
       document.getElementById('btn-open-capture-photo').addEventListener('click', () => openCaptureModal('photo'));
-      document.getElementById('btn-open-
+      document.getElementById('btn-open-capture-text').addEventListener('click', () => openCaptureModal('text'));
+      document.querySelectorAll('[data-cap-mode]').forEach((b) => {
+        b.addEventListener('click', () => setCaptureMode(b.dataset.capMode));
+      });
+
+      // Boutons faciles période de test (Mon livre + Réglages)
+      document.getElementById('btn-quick-update').addEventListener('click', () => forceAppUpdate('book-toast'));
+      document.getElementById('btn-quick-reset-cook').addEventListener('click', () => resetCookSession('book-toast', true));
+      document.getElementById('btn-quick-wipe-recipes').addEventListener('click', () => wipeAllTestRecipes('book-toast'));
+      document.getElementById('btn-set-update').addEventListener('click', () => forceAppUpdate('settings-message'));
+      document.getElementById('btn-set-reset-cook').addEventListener('click', () => resetCookSession('settings-message', true));
+      document.getElementById('btn-set-wipe-recipes').addEventListener('click', () => wipeAllTestRecipes('settings-message'));
+
+      document.getElementById('cap-photos-input').addEventListener('change', async (e) => {
+        await addFilesToQueue(e.target.files);
+        e.target.value = '';
+      });
+      document.getElementById('cap-camera-input').addEventListener('change', async (e) => {
+        await addFilesToQueue(e.target.files);
+        e.target.value = '';
+      });
+      document.getElementById('btn-clear-photos').addEventListener('click', () => {
+        captureQueue = [];
+        renderThumbs();
+      });
+      document.getElementById('btn-clear-text').addEventListener('click', () => {
+        document.getElementById('cap-text-input').value = '';
+        hideNote('cap-message');
+        document.getElementById('cap-text-input').focus();
+      });
+      document.getElementById('btn-fill-sample').addEventListener('click', () => {
+        document.getElementById('cap-text-input').value = SAMPLE_HELLOFRESH;
+        hideNote('cap-message');
+      });
+      document.getElementById('btn-run-capture-ai').addEventListener('click', () => handleCaptureAI('photo'));
+      document.getElementById('btn-run-text-ai').addEventListener('click', () => handleCaptureAI('text'));
+      document.getElementById('btn-run-decode-offline').addEventListener('click', handleDecodeOffline);
+
+      document.getElementById('input-book-search').addEventListener('input', (e) => {
+        searchTerm = e.target.value || '';
+        renderBook();
+      });
+      document.querySelectorAll('#book-filter-chips .chip').forEach((c) => {
+        c.addEventListener('click', () => {
+          activeFilter = c.dataset.filter;
+          document.querySelectorAll('#book-filter-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
+          renderBook();
+        });
+      });
+
+      document.getElementById('btn-open-chef').addEventListener('click', () => {
+        document.getElementById('chef-context').textContent = 'Écran actif : ' + TAB_LABELS[currentTab];
+        openModal('modal-chef');
+      });
+      document.getElementById('chef-quick-photo').addEventListener('click', () => {
+        closeModal('modal-chef');
+        openCaptureModal('photo');
+      });
+      document.getElementById('chef-quick-text').addEventListener('click', () => {
+        closeModal('modal-chef');
+        openCaptureModal('text');
+      });
+      document.getElementById('chef-quick-cook').addEventListener('click', () => {
+        closeModal('modal-chef');
+        switchTab('cook');
+      });
+
+      document.getElementById('btn-open-settings').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-header-sync').addEventListener('click', (e) => runSyncAction(e.currentTarget, 'book-toast'));
+      document.getElementById('btn-sync-now').addEventListener('click', (e) => runSyncAction(e.currentTarget, 'settings-message'));
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-bg').forEach((bg) => {
+        bg.addEventListener('click', (e) => {
+          if (e.target === bg) closeModal(bg.id);
+        });
+      });
+
+      document.getElementById('btn-toggle-token').addEventListener('click', (e) => {
+        const inp = document.getElementById('input-cuisine-token');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        e.currentTarget.textContent = show ? 'Masquer' : 'Afficher';
+      });
+      document.getElementById('btn-test-db').addEventListener('click', runStorageSelfTest);
+      document.getElementById('btn-refresh-diag').addEventListener('click', runDiagnostics);
+
+      document.getElementById('btn-save-settings').addEventListener('click', async () => {
+        const saved = await window.CuisineSync.saveConfig({
+          workerUrl: document.getElementById('input-worker-url').value,
+          cuisineToken: document.getElementById('input-cuisine-token').value,
+        });
+        document.getElementById('input-worker-url').value = saved.workerUrl;
+        document.getElementById('input-cuisine-token').value = saved.cuisineToken;
+        const res = await checkWorkerAndAuth(saved.workerUrl, saved.cuisineToken);
+        if (res.healthOk && res.authOk) {
+          showNote('settings-message', '✅ Worker connecté et CUISINE_TOKEN validé.', 'ok');
+        } else {
+          showNote('settings-message', `❌ ${res.health?.error || res.auth?.error || 'Vérifie l’URL et le jeton.'}`, 'err');
+        }
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', async () => {
+        const data = await window.CuisineDB.exportAll();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cuisine_intelligente_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showNote('settings-message', '✅ Sauvegarde JSON téléchargée.', 'ok');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const res = await window.CuisineDB.importAll(parsed);
+          await runDiagnostics();
+          showNote('settings-message', `✅ Importation terminée (${res.importedCount} élément(s)).`, 'ok');
+        } catch (err) {
+          showNote('settings-message', '❌ Fichier JSON invalide : ' + (err.message || err), 'err');
+        }
+        e.target.value = '';
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && currentTab === 'cook') {
+          requestWakeLock();
+          renderCookView();
+        }
+      });
+
+      window.addEventListener('online', () => {
+        updateNetworkLabel();
+        runDiagnostics();
+      });
+      window.addEventListener('offline', () => {
+        updateNetworkLabel();
+        checkWorkerAndAuth();
+      });
+
+      startCookTimerTick();
+      runDiagnostics();
+    })();
+  </script>
+</body>
+</html>
