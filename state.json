@@ -350,6 +350,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1797910914796_lwcpu",
+      "name": "Noix de Grenoble",
+      "normalizedKey": "noix_de_grenoble",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -538,6 +547,12 @@
       "name": "liquide à vaisselle",
       "normalizedKey": "liquide_a_vaisselle",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797910914796_m8sfk",
+      "name": "Noix de Grenoble",
+      "normalizedKey": "noix_de_grenoble",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -689,6 +704,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910901026
+    "stateUpdatedAt": 1797910914796
   }
 }
