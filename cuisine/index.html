@@ -98,6 +98,10 @@
       border-radius: 16px; padding: 14px; margin-bottom: 12px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
+    .card.test-box {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
     .card h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
     .card p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     .card p:last-child { margin-bottom: 0; }
@@ -144,7 +148,7 @@
     }
     .btn.primary { background: var(--accent); color: #fff; }
     .btn.dark { background: #1c1917; color: #fff; }
-    .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn.danger { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
     .btn.sm { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
     .btn:active { transform: scale(0.97); }
@@ -168,10 +172,7 @@
       background: var(--purple-soft); border-color: var(--purple-border); color: #5b21b6;
     }
 
-    /* Barre de recherche & filtres */
-    .book-toolbar {
-      display: grid; gap: 8px; margin-bottom: 12px;
-    }
+    .book-toolbar { display: grid; gap: 8px; margin-bottom: 12px; }
     .search-row { display: flex; gap: 8px; }
     .search-row input {
       flex: 1; padding: 10px 12px; border-radius: 11px;
@@ -189,7 +190,6 @@
     }
     .chip.active { background: #1c1917; border-color: #1c1917; color: #fff; }
 
-    /* Cartes recettes */
     .recipe-grid { display: grid; gap: 10px; }
     .recipe-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -201,7 +201,6 @@
     .recipe-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 5px; }
 
-    /* Capture / vignettes */
     .seg-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
       background: var(--bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border);
@@ -238,11 +237,10 @@
     }
     .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
 
-    /* Formulaires */
     .field { margin-bottom: 10px; }
     .field label {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 12px; font-weight: 700; margin-bottom: 4px;
+      font-size: 12px; font-weight: 700; margin-bottom: 4px; flex-wrap: wrap;
     }
     .field input, .field select, .field textarea {
       width: 100%; padding: 9px 11px; border-radius: 10px;
@@ -256,7 +254,7 @@
     .input-with-btn input { flex: 1; }
     .mini-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
       white-space: nowrap;
     }
     .field-hint { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
@@ -274,7 +272,6 @@
       .ing-edit-grid input.ing-name-in { grid-column: 1 / -1; }
     }
 
-    /* Détail recette */
     .ing-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
     .ing-item {
       padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
@@ -296,7 +293,6 @@
     .phase-tag.cuisson { background: var(--accent-soft); color: var(--accent); }
     .phase-tag.finition { background: var(--green-soft); color: var(--green); }
 
-    /* Mode Je cuisine V1 */
     .cook-stage {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 20px; padding: 18px; display: grid; gap: 14px;
@@ -318,9 +314,7 @@
     }
     .cook-timer-box.done { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
     .cook-timer-val { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .cook-controls {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    }
+    .cook-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .cook-big-btn {
       border: none; border-radius: 16px; padding: 16px 12px;
       font-size: 16px; font-weight: 800; cursor: pointer; min-height: 58px;
@@ -330,7 +324,6 @@
     .cook-big-btn:disabled { opacity: 0.4; }
     .cook-voice-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    /* Navigation & Chef FAB */
     nav.bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
@@ -357,7 +350,6 @@
     }
     .chef-fab:active { transform: scale(0.95); }
 
-    /* Modales */
     .modal-bg {
       display: none; position: fixed; inset: 0; z-index: 50;
       background: rgba(28, 25, 23, 0.58); align-items: flex-end; justify-content: center;
@@ -398,13 +390,13 @@
         <div class="brand-icon" aria-hidden="true">🍳</div>
         <div>
           <h1>Cuisine Intelligente</h1>
-          <p id="net-status">Vérification en cours…</p>
+          <p id="net-status">Chargement…</p>
         </div>
       </div>
       <div class="header-actions">
         <button type="button" id="btn-header-sync" class="pill-btn" title="Synchroniser avec GitHub / autres appareils">↻ Synchro</button>
         <a href="../index.html" class="pill-btn green" title="Retourner à ÉcoPanier Familial">🛒 ÉcoPanier</a>
-        <button type="button" id="btn-open-settings" class="pill-btn" title="Réglages et sauvegarde">⚙️</button>
+        <button type="button" id="btn-open-settings" class="pill-btn" title="Réglages et outils de test">⚙️</button>
       </div>
     </div>
   </header>
@@ -423,6 +415,24 @@
             <button type="button" id="btn-open-capture-text" class="btn secondary sm">📋 Texte hors ligne</button>
           </div>
         </div>
+      </div>
+
+      <!-- BOÎTE OUTILS DE TEST FACILES (sans F12) -->
+      <div class="card test-box">
+        <details id="test-tools-details" class="sys-details" open>
+          <summary>
+            <span>🧪 Outils faciles — période de test (sans F12)</span>
+            <span id="version-pill" class="badge ok">App v4</span>
+          </summary>
+          <p style="margin:8px 0 6px;font-size:12px;color:#92400e;">
+            Ces boutons nettoient uniquement <strong>Cuisine Intelligente</strong> et ne touchent jamais à ÉcoPanier Familial ni à ton jeton personnel.
+          </p>
+          <div class="btn-row" style="margin-top:6px;">
+            <button type="button" id="btn-quick-update" class="btn secondary sm">🔄 Mettre à jour l’app</button>
+            <button type="button" id="btn-quick-reset-cook" class="btn secondary sm">🚪 Débloquer Je cuisine</button>
+            <button type="button" id="btn-quick-wipe-recipes" class="btn danger sm">🗑️ Vider les recettes de test</button>
+          </div>
+        </details>
       </div>
 
       <div class="book-toolbar">
@@ -451,6 +461,13 @@
           <ul class="check-list">
             <li class="check-item">
               <div>
+                <span class="check-label">Décodeur logique local</span>
+                <span id="diag-dec-sub" class="check-sub">Vérification…</span>
+              </div>
+              <span id="diag-dec-badge" class="badge warn">En cours</span>
+            </li>
+            <li class="check-item">
+              <div>
                 <span class="check-label">Classeur interne (IndexedDB)</span>
                 <span id="diag-db-sub" class="check-sub">Ouverture en cours…</span>
               </div>
@@ -458,7 +475,7 @@
             </li>
             <li class="check-item">
               <div>
-                <span class="check-label">Mode hors ligne (Service Worker v3)</span>
+                <span class="check-label">Mode hors ligne (Service Worker v4)</span>
                 <span id="diag-sw-sub" class="check-sub">Vérification du cache…</span>
               </div>
               <span id="diag-sw-badge" class="badge warn">En cours</span>
@@ -550,6 +567,7 @@
             <option value="HelloFresh">HelloFresh</option>
             <option value="Goodfood">Goodfood</option>
             <option value="Cook it">Cook it</option>
+            <option value="Ricardo">Ricardo</option>
             <option value="livre">Livre de recettes</option>
             <option value="photo">Photo / Capture</option>
           </select>
@@ -611,10 +629,13 @@
       <div id="cap-pane-text" style="display:none;">
         <div class="field">
           <label for="cap-text-input">
-            <span>Colle le texte d’une fiche ou recette</span>
-            <button type="button" id="btn-fill-sample" class="mini-btn" style="padding:4px 8px;font-size:11px;">Charger un exemple</button>
+            <span>Colle le texte d’une fiche ou page web</span>
+            <span style="display:flex;gap:5px;">
+              <button type="button" id="btn-clear-text" class="mini-btn">🧹 Vider le texte</button>
+              <button type="button" id="btn-fill-sample" class="mini-btn">Charger exemple</button>
+            </span>
           </label>
-          <textarea id="cap-text-input" placeholder="Titre&#10;Portions : 4&#10;Ingrédients&#10;- 500 g poitrines de poulet&#10;...&#10;Étapes&#10;1. ..."></textarea>
+          <textarea id="cap-text-input" placeholder="Colle ici une fiche HelloFresh/Goodfood/Cook it ou une page Ricardo complète…"></textarea>
         </div>
         <div class="btn-row">
           <button type="button" id="btn-run-decode-offline" class="btn primary" style="flex:1;">⚡ Décoder hors ligne (instantané)</button>
@@ -648,7 +669,7 @@
     </div>
   </div>
 
-  <!-- MODAL : NOUVELLE VERSION ADAPTÉE (édition sans jamais écraser l'original) -->
+  <!-- MODAL : NOUVELLE VERSION ADAPTÉE -->
   <div id="modal-edit-version" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="edit-ver-title">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -679,11 +700,11 @@
     </div>
   </div>
 
-  <!-- MODAL : RÉGLAGES & SAUVEGARDE -->
+  <!-- MODAL : RÉGLAGES, SAUVEGARDE & OUTILS TEST -->
   <div id="modal-settings" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="settings-title">⚙️ Réglages &amp; Sauvegarde</h3>
+        <h3 id="settings-title">⚙️ Réglages, Sauvegarde &amp; Test</h3>
         <button type="button" class="close-btn" data-close="modal-settings">&times;</button>
       </div>
 
@@ -715,17 +736,29 @@
           <input id="input-import-json" type="file" accept="application/json" style="display:none;" />
         </label>
       </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;" />
+
+      <strong style="font-size:13px;display:block;margin-bottom:4px;">🧪 Entretien période de test (sans F12)</strong>
+      <p class="muted" style="margin:0 0 8px;">Sécuritaire pour ÉcoPanier Familial et pour ton jeton CUISINE_TOKEN.</p>
+      <div class="btn-row">
+        <button type="button" id="btn-set-update" class="btn secondary sm">🔄 Mettre à jour l’app</button>
+        <button type="button" id="btn-set-reset-cook" class="btn secondary sm">🚪 Débloquer Je cuisine</button>
+        <button type="button" id="btn-set-wipe-recipes" class="btn danger sm">🗑️ Vider les recettes de test</button>
+      </div>
+
       <div id="settings-message" class="status-note"></div>
     </div>
   </div>
 
-  <script src="./db.js"></script>
-  <script src="./sync.js"></script>
-  <script src="./decoder.js"></script>
+  <script src="./db.js?v=4"></script>
+  <script src="./sync.js?v=4"></script>
+  <script src="./decoder.js?v=4"></script>
   <script>
     (function () {
       'use strict';
 
+      const APP_VERSION = 'v4';
       const DB_NAME = 'cuisine_intelligente_db_v1';
       const COOK_SESSION_KEY = 'cuisine_cook_session_simple_v1';
       const ALLERGEN_LABELS = {
@@ -773,14 +806,11 @@ Ingrédients
       let searchTerm = '';
       let cachedRecipes = [];
       let cachedVersions = [];
-      let captureQueue = []; // { id, dataUrl, mimeType, pageLabel }
+      let captureQueue = [];
       let pendingDrafts = [];
       let currentDraftIdx = 0;
       let reviewViewOrigin = 'transcrite';
-      let detailState = { recipeId: null, versionId: null };
-      let editVersionSource = null;
 
-      // État lecture simple Je cuisine
       let cookState = loadCookState();
       let cookTickTimer = null;
       let wakeLockSentinel = null;
@@ -879,7 +909,7 @@ Ingrédients
         return counts;
       }
 
-      // ---------- Accès IndexedDB défensif (compatible avec tout db.js) ----------
+      // ---------- Accès IndexedDB ----------
       let _dbPromise = null;
       function getRawDb() {
         if (_dbPromise) return _dbPromise;
@@ -924,7 +954,7 @@ Ingrédients
         if (!db.objectStoreNames.contains(storeName)) {
           throw new Error(`Magasin IndexedDB « ${storeName} » introuvable.`);
         }
-        // Règle non négociable : impossible d'écraser une version "transcrite"
+        // Règle non négociable : impossible d'écraser une version "transcrite" active
         if (storeName === 'versions' && !record.deletedAt) {
           const existing = await idbGet('versions', record.id);
           if (existing && existing.originType === 'transcrite') {
@@ -965,6 +995,93 @@ Ingrédients
         return vers.find((v) => v.originType === 'adaptee') || vers[0];
       }
 
+      // ---------- Outils faciles période de test (ZÉRO F12, ZÉRO impact ÉcoPanier) ----------
+      async function forceAppUpdate(noteId = 'book-toast') {
+        showNote(noteId, '🔄 Mise à jour en cours (vidage du cache Cuisine uniquement)…');
+        try {
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            for (const reg of regs) {
+              if (reg.scope && reg.scope.toLowerCase().includes('/cuisine')) {
+                await reg.unregister();
+              }
+            }
+          }
+          if ('caches' in window) {
+            const names = await caches.keys();
+            for (const name of names) {
+              if (name.toLowerCase().includes('cuisine')) {
+                await caches.delete(name);
+              }
+            }
+          }
+        } catch {}
+        const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+        window.location.replace(`${cleanUrl}?maj=${Date.now()}`);
+      }
+
+      function resetCookSession(noteId = 'book-toast', showFeedback = true) {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+        cookState = { recipeId: null, versionId: null, stepIndex: 0, speechRate: 1.0, timer: null };
+        try { localStorage.removeItem(COOK_SESSION_KEY); } catch {}
+        renderCookView();
+        if (showFeedback) {
+          showNote(noteId, '✅ Écran « Je cuisine » réinitialisé. Tu peux choisir une nouvelle recette.', 'ok');
+        }
+      }
+
+      async function deleteOneRecipe(recipeId, noteId = 'book-toast') {
+        const rec = cachedRecipes.find((r) => r.id === recipeId);
+        if (!rec) return;
+        if (!confirm(`Effacer « ${rec.title} » de Mon livre ?`)) return;
+
+        const now = Date.now();
+        const vers = getVersionsForRecipe(recipeId);
+        await idbPutRecord('recipes', { ...rec, deletedAt: now, updatedAt: now });
+        for (const v of vers) {
+          await idbPutRecord('versions', { ...v, deletedAt: now, updatedAt: now });
+        }
+        if (cookState.recipeId === recipeId) {
+          resetCookSession(noteId, false);
+        }
+        await refreshLibraryData();
+        showNote(noteId, `🗑️ « ${rec.title} » effacée. (Clique ↻ Synchro si tu l’avais déjà envoyée sur GitHub.)`, 'ok');
+      }
+
+      async function wipeAllTestRecipes(noteId = 'book-toast') {
+        if (!cachedRecipes.length && !cachedVersions.length) {
+          resetCookSession(noteId, false);
+          showNote(noteId, 'Mon livre est déjà vide et Je cuisine est réinitialisé.', 'ok');
+          return;
+        }
+        if (
+          !confirm(
+            `Effacer les ${cachedRecipes.length} recette(s) de test dans Mon livre ?\n\nTon jeton CUISINE_TOKEN et ÉcoPanier Familial restent 100 % intacts.`
+          )
+        ) {
+          return;
+        }
+
+        const now = Date.now();
+        let count = 0;
+        for (const r of cachedRecipes) {
+          await idbPutRecord('recipes', { ...r, deletedAt: now, updatedAt: now });
+          count++;
+        }
+        for (const v of cachedVersions) {
+          await idbPutRecord('versions', { ...v, deletedAt: now, updatedAt: now });
+        }
+        resetCookSession(noteId, false);
+        await refreshLibraryData();
+        showNote(
+          noteId,
+          `✅ ${count} recette(s) de test effacée(s). Si tu avais synchronisé avant, clique ↻ Synchro pour nettoyer GitHub aussi.`,
+          'ok'
+        );
+      }
+
       // ---------- Navigation ----------
       function switchTab(tab) {
         currentTab = tab;
@@ -992,7 +1109,7 @@ Ingrédients
           if (activeFilter === 'kit' && !['hellofresh', 'goodfood', 'cook it'].some((b) => brand.includes(b))) {
             return false;
           }
-          if (activeFilter === 'livre' && !['livre', 'photo'].some((b) => brand.includes(b))) {
+          if (activeFilter === 'livre' && !['livre', 'photo', 'ricardo'].some((b) => brand.includes(b))) {
             return false;
           }
           if (activeFilter === 'to_verify' && counts.to_verify === 0) return false;
@@ -1024,10 +1141,10 @@ Ingrédients
               <div class="card empty-state">
                 <div class="big-ico">📚</div>
                 <h2>Ton livre est prêt</h2>
-                <p>Importe une fiche HelloFresh/Goodfood/Cook it en texte hors ligne ou prends une ou plusieurs pages en photo avec Gemini Vision.</p>
+                <p>Importe une fiche HelloFresh/Goodfood/Cook it, une page web Ricardo en texte hors ligne, ou prends des pages en photo avec Gemini Vision.</p>
                 <div class="btn-row" style="justify-content:center;">
                   <button type="button" class="btn primary" id="empty-photo-btn">📷 Capturer photo / lot</button>
-                  <button type="button" class="btn secondary" id="empty-text-btn">📋 Coller une fiche</button>
+                  <button type="button" class="btn secondary" id="empty-text-btn">📋 Coller une recette</button>
                 </div>
               </div>`;
             listEl.querySelector('#empty-photo-btn').addEventListener('click', () => openCaptureModal('photo'));
@@ -1057,6 +1174,7 @@ Ingrédients
             if (ver?.servings) metaParts.push(`${ver.servings} port.`);
             const totalTime = (Number(ver?.prepTimeMin) || 0) + (Number(ver?.cookTimeMin) || 0);
             if (totalTime > 0) metaParts.push(`${totalTime} min`);
+            if (ver?.ingredients?.length) metaParts.push(`${ver.ingredients.length} ingr.`);
 
             return `
               <article class="recipe-card">
@@ -1075,8 +1193,9 @@ Ingrédients
                   ${counts.ai_estimate > 0 ? `<span class="badge ai_estimate">✨ ${counts.ai_estimate} estim. IA</span>` : ''}
                   ${(rec.allergens || []).length ? `<span class="badge err">Allergènes : ${esc(rec.allergens.map(formatAllergenName).join(', '))}</span>` : ''}
                 </div>
-                <div class="btn-row" style="margin-top:2px;">
+                <div class="btn-row" style="margin-top:2px;justify-content:space-between;">
                   <button type="button" class="btn secondary sm" data-open-id="${esc(rec.id)}">Ouvrir (${vers.length} version${vers.length > 1 ? 's' : ''})</button>
+                  <button type="button" class="btn danger sm" data-delete-id="${esc(rec.id)}">🗑️ Effacer</button>
                 </div>
               </article>`;
           })
@@ -1087,6 +1206,9 @@ Ingrédients
         });
         listEl.querySelectorAll('[data-cook-id]').forEach((btn) => {
           btn.addEventListener('click', () => launchCookMode(btn.dataset.cookId));
+        });
+        listEl.querySelectorAll('[data-delete-id]').forEach((btn) => {
+          btn.addEventListener('click', () => deleteOneRecipe(btn.dataset.deleteId));
         });
       }
 
@@ -1271,7 +1393,7 @@ Ingrédients
               currentDraftIdx = 0;
               reviewViewOrigin = 'transcrite';
               closeModal('modal-capture');
-              openReviewModal(`⚠ Lot interrompu (${res.error}). Les ${pendingDrafts.length} recette(s) déjà extraites sont prêtes à vérifier ci-dessous.`);
+              openReviewModal(`⚠ Lot interrompu (${res.error}). Les ${pendingDrafts.length} recette(s) déjà extraites sont prêtes à vérifier.`);
               return;
             }
             showNote('cap-message', `❌ ${res.error || 'Échec capture IA.'}`, 'err');
@@ -1295,6 +1417,8 @@ Ingrédients
           closeModal('modal-capture');
           const warnTxt = res.warnings?.length ? ` · Avis : ${res.warnings.join(' | ')}` : '';
           openReviewModal(`✅ ${pendingDrafts.length} recette(s) extraite(s) via ${res.model || 'Gemini'}${warnTxt}.`);
+        } catch (err) {
+          showNote('cap-message', `❌ Erreur capture IA : ${err.message || err}`, 'err');
         } finally {
           btn.disabled = false;
           setTimeout(() => {
@@ -1305,26 +1429,37 @@ Ingrédients
       }
 
       function handleDecodeOffline() {
-        const textVal = document.getElementById('cap-text-input').value.trim();
-        if (!textVal) {
-          showNote('cap-message', 'Colle d’abord le texte d’une recette (ou clique Charger un exemple).', 'err');
-          return;
+        try {
+          if (!window.CuisineDecoder || typeof window.CuisineDecoder.parseRawRecipeText !== 'function') {
+            showNote('cap-message', '❌ Décodeur non chargé. Clique « 🔄 Mettre à jour l’app » dans Mon livre.', 'err');
+            return;
+          }
+          const textVal = document.getElementById('cap-text-input').value.trim();
+          if (!textVal) {
+            showNote('cap-message', 'Colle d’abord le texte d’une recette (ou clique Charger exemple).', 'err');
+            return;
+          }
+          const sourceBrandVal = document.getElementById('cap-brand').value;
+          const sourceRef = document.getElementById('cap-ref').value.trim();
+          const autoProposeLogical = document.getElementById('cap-logical').checked;
+
+          const res = window.CuisineDecoder.parseRawRecipeText(textVal, {
+            sourceBrand: sourceBrandVal === 'autre' ? undefined : sourceBrandVal,
+            sourceRef,
+            autoProposeLogical,
+          });
+
+          pendingDrafts = [normalizeDraftFromCapture(res, sourceRef, res.sourceBrand)];
+          currentDraftIdx = 0;
+          reviewViewOrigin = 'transcrite';
+          closeModal('modal-capture');
+          const verTag = window.CuisineDecoder.VERSION ? `v${window.CuisineDecoder.VERSION}` : 'v1';
+          openReviewModal(
+            `⚡ Décodage hors ligne (${verTag}) : ${res.transcrite.ingredients.length} ingrédient(s), ${res.transcrite.steps.length} étape(s) originale(s).`
+          );
+        } catch (err) {
+          showNote('cap-message', `❌ Erreur de décodage : ${err.message || err}`, 'err');
         }
-        const sourceBrandVal = document.getElementById('cap-brand').value;
-        const sourceRef = document.getElementById('cap-ref').value.trim();
-        const autoProposeLogical = document.getElementById('cap-logical').checked;
-
-        const res = window.CuisineDecoder.parseRawRecipeText(textVal, {
-          sourceBrand: sourceBrandVal === 'autre' ? undefined : sourceBrandVal,
-          sourceRef,
-          autoProposeLogical,
-        });
-
-        pendingDrafts = [normalizeDraftFromCapture(res, sourceRef, res.sourceBrand)];
-        currentDraftIdx = 0;
-        reviewViewOrigin = 'transcrite';
-        closeModal('modal-capture');
-        openReviewModal('⚡ Décodage hors ligne terminé — vérifie les champs jaunes ou violets avant d’enregistrer.');
       }
 
       // ---------- Vérification champ par champ avant enregistrement ----------
@@ -1368,8 +1503,8 @@ Ingrédients
 
         const viewTabs = `
           <div class="seg-tabs">
-            <button type="button" class="seg-btn ${reviewViewOrigin === 'transcrite' ? 'active' : ''}" data-rev-tab="transcrite">🔒 Transcrite (à vérifier)</button>
-            <button type="button" class="seg-btn ${reviewViewOrigin === 'adaptee' ? 'active' : ''}" data-rev-tab="adaptee">⚙️ Adaptée (7 règles)</button>
+            <button type="button" class="seg-btn ${reviewViewOrigin === 'transcrite' ? 'active' : ''}" data-rev-tab="transcrite">🔒 Transcrite (${(tr.ingredients || []).length} ingr.)</button>
+            <button type="button" class="seg-btn ${reviewViewOrigin === 'adaptee' ? 'active' : ''}" data-rev-tab="adaptee">⚙️ Adaptée (${(ad?.steps || []).length} étapes)</button>
           </div>`;
 
         let paneHtml = '';
@@ -1428,7 +1563,10 @@ Ingrédients
                   (ing, i) => `
                   <div class="review-row ${esc(ing.confidence || 'to_verify')}">
                     <div class="review-row-head">
-                      <span class="badge clickable ${esc(ing.confidence || 'to_verify')}" data-ing-conf="${i}">${CONF_LABELS[ing.confidence || 'to_verify']}</span>
+                      <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                        <span class="badge clickable ${esc(ing.confidence || 'to_verify')}" data-ing-conf="${i}">${CONF_LABELS[ing.confidence || 'to_verify']}</span>
+                        ${ing.group ? `<span class="badge neutral">${esc(ing.group)}</span>` : ''}
+                      </span>
                       <div style="display:flex;gap:5px;align-items:center;">
                         ${ing.isMysteryKit ? '<span class="badge ai_estimate">Sachet mystère</span>' : ''}
                         <button type="button" class="mini-btn" style="padding:3px 7px;" data-ing-del="${i}">Retirer</button>
@@ -1456,7 +1594,7 @@ Ingrédients
                   (st, i) => `
                   <div class="review-row ${esc(st.confidence || 'confirmed')}">
                     <div class="review-row-head">
-                      <strong style="font-size:12px;">Étape ${i + 1}</strong>
+                      <strong style="font-size:12px;">Étape ${i + 1}${st.group ? ` · ${esc(st.group)}` : ''}</strong>
                       <div style="display:flex;gap:5px;align-items:center;">
                         <span class="badge clickable ${esc(st.confidence || 'confirmed')}" data-step-conf="${i}">${CONF_LABELS[st.confidence || 'confirmed']}</span>
                         <button type="button" class="mini-btn" style="padding:3px 7px;" data-step-del="${i}">Retirer</button>
@@ -1514,6 +1652,7 @@ Ingrédients
             <button type="button" class="btn primary" id="rev-save-one" style="flex:1;" ${draft.saved ? 'disabled' : ''}>
               ${draft.saved ? '✅ Déjà enregistrée' : '💾 Enregistrer dans Mon livre'}
             </button>
+            <button type="button" class="btn secondary sm" data-close="modal-review">Annuler</button>
             ${
               pendingDrafts.length > 1 && unsavedCount > 1
                 ? `<button type="button" class="btn dark sm" id="rev-save-all">Tout enregistrer (${unsavedCount})</button>`
@@ -1521,7 +1660,9 @@ Ingrédients
             }
           </div>`;
 
-        // Listeners sélecteur brouillon / onglet
+        body.querySelectorAll('[data-close]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
         body.querySelectorAll('[data-pick-draft]').forEach((b) => {
           b.addEventListener('click', () => {
             currentDraftIdx = Number(b.dataset.pickDraft);
@@ -1535,7 +1676,6 @@ Ingrédients
           });
         });
 
-        // Listeners champs Transcrite
         if (reviewViewOrigin === 'transcrite') {
           const bindVal = (sel, fn) => {
             const el = body.querySelector(sel);
@@ -1555,7 +1695,6 @@ Ingrédients
               renderReviewModal();
             });
           });
-
           body.querySelectorAll('[data-ing-conf]').forEach((el) => {
             el.addEventListener('click', () => {
               const idx = Number(el.dataset.ingConf);
@@ -1634,7 +1773,6 @@ Ingrédients
           });
         }
 
-        // Sauvegarde
         body.querySelector('#rev-save-one').addEventListener('click', async () => {
           await saveDraftToDb(draft);
           await refreshLibraryData();
@@ -1758,7 +1896,6 @@ Ingrédients
           (forcedVersionId && vers.find((v) => v.id === forcedVersionId)) ||
           getPreferredVersion(rec);
 
-        detailState = { recipeId, versionId: chosen ? chosen.id : null };
         document.getElementById('recipe-modal-title').textContent = chosen?.title || rec.title;
         const body = document.getElementById('recipe-modal-body');
 
@@ -1786,6 +1923,13 @@ Ingrédients
               .join('')}
           </div>
 
+          <div class="btn-row" style="margin:0 0 12px;">
+            <button type="button" class="btn primary sm" id="det-cook">🔥 Cuisiner cette version</button>
+            <button type="button" class="btn secondary sm" id="det-edit">✏️ Nouvelle version adaptée</button>
+            ${origVersion ? '<button type="button" class="btn secondary sm" id="det-redecode">↻ Regénérer (7 règles)</button>' : ''}
+            <button type="button" class="btn danger sm" id="det-delete-top">🗑️ Effacer</button>
+          </div>
+
           <div class="badge-row" style="margin-bottom:10px;">
             ${rec.sourceBrand && rec.sourceBrand !== 'autre' ? `<span class="badge neutral">${esc(rec.sourceBrand)}</span>` : ''}
             ${rec.sourceRef ? `<span class="badge neutral">${esc(rec.sourceRef)}</span>` : ''}
@@ -1803,12 +1947,6 @@ Ingrédients
 
           ${chosen.reason ? `<p class="muted" style="margin-top:0;">${esc(chosen.reason)}</p>` : ''}
 
-          <div class="btn-row" style="margin-bottom:12px;">
-            <button type="button" class="btn primary sm" id="det-cook">🔥 Cuisiner cette version</button>
-            <button type="button" class="btn secondary sm" id="det-edit">✏️ Nouvelle version adaptée</button>
-            ${origVersion ? '<button type="button" class="btn secondary sm" id="det-redecode">↻ Regénérer (7 règles)</button>' : ''}
-          </div>
-
           <h4 style="margin:10px 0 4px;font-size:14px;">Ingrédients (${(chosen.ingredients || []).length})</h4>
           <ul class="ing-list">
             ${(chosen.ingredients || [])
@@ -1817,7 +1955,7 @@ Ingrédients
                 return `
                   <li class="ing-item ${esc(ing.confidence || '')}">
                     <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-                      <span><strong>${esc(line)}</strong>${ing.prep ? `, ${esc(ing.prep)}` : ''}</span>
+                      <span>${ing.group ? `<span class="badge neutral" style="margin-right:4px;">${esc(ing.group)}</span>` : ''}<strong>${esc(line)}</strong>${ing.prep ? `, ${esc(ing.prep)}` : ''}</span>
                       ${ing.confidence && ing.confidence !== 'confirmed' ? `<span class="badge ${esc(ing.confidence)}">${CONF_LABELS[ing.confidence] || ''}</span>` : ''}
                     </div>
                     ${ing.suggestedSubstitute ? `<div class="muted" style="color:var(--purple);">✨ ${esc(ing.suggestedSubstitute)}</div>` : ''}
@@ -1834,7 +1972,7 @@ Ingrédients
                 (st, i) => `
                 <li class="step-item">
                   <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center;">
-                    <span class="phase-tag ${esc(st.phase || 'cuisson')}">${esc(PHASE_LABELS[st.phase] || 'Étape')} · #${i + 1}</span>
+                    <span class="phase-tag ${esc(st.phase || 'cuisson')}">${esc(PHASE_LABELS[st.phase] || 'Étape')} · #${i + 1}${st.group ? ` · ${esc(st.group)}` : ''}</span>
                     ${st.timer ? `<span class="badge warn">⏱ ${formatDuration(st.timer.durationSec)}</span>` : ''}
                   </div>
                   <div>${esc(st.text)}</div>
@@ -1852,11 +1990,13 @@ Ingrédients
               : ''
           }
 
-          <div class="btn-row" style="margin-top:16px;justify-content:space-between;">
-            <button type="button" class="btn danger sm" id="det-delete">Supprimer la recette</button>
+          <div class="btn-row" style="margin-top:16px;justify-content:flex-end;">
             <button type="button" class="btn secondary sm" data-close="modal-recipe">Fermer</button>
           </div>`;
 
+        body.querySelectorAll('[data-close]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
         body.querySelectorAll('[data-pick-ver]').forEach((b) => {
           b.addEventListener('click', () => openRecipeDetail(recipeId, b.dataset.pickVer));
         });
@@ -1892,16 +2032,9 @@ Ingrédients
             showNote('book-toast', '✅ Nouvelle version adaptée générée (originale intacte).', 'ok');
           });
         }
-        body.querySelector('#det-delete').addEventListener('click', async () => {
-          if (!confirm(`Supprimer « ${rec.title} » de Mon livre ? (Suppression réversible dans la synchro.)`)) return;
-          const now = Date.now();
-          await idbPutRecord('recipes', { ...rec, deletedAt: now, updatedAt: now });
-          for (const v of vers) {
-            await idbPutRecord('versions', { ...v, deletedAt: now, updatedAt: now });
-          }
+        body.querySelector('#det-delete-top').addEventListener('click', async () => {
           closeModal('modal-recipe');
-          await refreshLibraryData();
-          showNote('book-toast', 'Recette supprimée.', 'ok');
+          await deleteOneRecipe(rec.id);
         });
 
         openModal('modal-recipe');
@@ -1909,7 +2042,6 @@ Ingrédients
 
       // ---------- Édition non destructive : crée une NOUVELLE version adaptée ----------
       function openEditVersionModal(rec, sourceVer) {
-        editVersionSource = { rec, sourceVer };
         const body = document.getElementById('edit-ver-body');
         const ingsText = (sourceVer.ingredients || [])
           .map((i) => i.raw || [i.qty, i.unit, i.name].filter(Boolean).join(' '))
@@ -2007,7 +2139,7 @@ Ingrédients
         openModal('modal-edit-version');
       }
 
-      // ---------- Module Je cuisine V1 (lecture simple, TTS fr-CA, minuterie absolue) ----------
+      // ---------- Module Je cuisine V1 (avec sortie facile + TTS fr-CA + minuterie absolue) ----------
       function loadCookState() {
         try {
           const raw = localStorage.getItem(COOK_SESSION_KEY);
@@ -2128,7 +2260,7 @@ Ingrédients
                 cachedRecipes.length
                   ? `<div style="display:grid;gap:8px;max-width:420px;margin:14px auto 0;">
                       ${cachedRecipes
-                        .slice(0, 6)
+                        .slice(0, 8)
                         .map(
                           (r) =>
                             `<button type="button" class="btn secondary" data-start-cook="${esc(r.id)}">🔥 ${esc(r.title)}</button>`
@@ -2161,17 +2293,16 @@ Ingrédients
                 <h2 style="margin:0;font-size:17px;">${esc(ver.title || rec.title)}</h2>
                 <div class="muted">Étape ${cookState.stepIndex + 1} sur ${steps.length} · ${ver.originType === 'transcrite' ? '🔒 Transcrite' : '⚙️ Adaptée'}</div>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${vers
-                  .map(
-                    (v) =>
-                      `<button type="button" class="chip ${v.id === ver.id ? 'active' : ''}" data-cook-ver="${esc(v.id)}">${v.originType === 'transcrite' ? 'Transcrite' : 'Adaptée'}</button>`
-                  )
-                  .join('')}
-              </div>
+              <button type="button" class="btn danger sm" id="cook-exit">✕ Quitter la recette</button>
             </div>
 
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              ${vers
+                .map(
+                  (v) =>
+                    `<button type="button" class="chip ${v.id === ver.id ? 'active' : ''}" data-cook-ver="${esc(v.id)}">${v.originType === 'transcrite' ? '🔒 Transcrite' : '⚙️ Adaptée'}</button>`
+                )
+                .join('')}
               <span class="phase-tag ${esc(step.phase || 'cuisson')}">${esc(PHASE_LABELS[step.phase] || 'Étape')}</span>
               ${step.confidence === 'ai_estimate' ? '<span class="badge ai_estimate">✨ Estimation IA</span>' : ''}
               ${step.confidence === 'to_verify' ? '<span class="badge to_verify">⚠ À vérifier</span>' : ''}
@@ -2222,6 +2353,9 @@ Ingrédients
             </details>
           </div>`;
 
+        container.querySelector('#cook-exit').addEventListener('click', () => {
+          resetCookSession('book-toast', false);
+        });
         container.querySelectorAll('[data-cook-ver]').forEach((b) => {
           b.addEventListener('click', () => {
             cookState.versionId = b.dataset.cookVer;
@@ -2298,7 +2432,22 @@ Ingrédients
       // ---------- Diagnostics & Synchro ----------
       function updateNetworkLabel() {
         const el = document.getElementById('net-status');
-        el.textContent = navigator.onLine ? 'En ligne · Synchro prête' : 'Hors ligne · Mode avion actif';
+        const decVer = window.CuisineDecoder && window.CuisineDecoder.VERSION ? `v${window.CuisineDecoder.VERSION}` : 'ancien';
+        el.textContent =
+          (navigator.onLine ? 'En ligne' : 'Hors ligne') + ` · App ${APP_VERSION} · Décodeur ${decVer}`;
+      }
+
+      function checkDecoderStatus() {
+        const ver = window.CuisineDecoder && window.CuisineDecoder.VERSION;
+        if (ver === '2.0') {
+          document.getElementById('diag-dec-sub').textContent = 'Version 2.0 active (pages web / Ricardo + 7 règles)';
+          setBadge('diag-dec-badge', 'v2.0 OK', 'ok');
+          setBadge('version-pill', `App ${APP_VERSION} · Décodeur v2.0`, 'ok');
+        } else {
+          document.getElementById('diag-dec-sub').textContent = 'Ancien fichier en cache — clique 🔄 Mettre à jour l’app';
+          setBadge('diag-dec-badge', 'À mettre à jour', 'warn');
+          setBadge('version-pill', 'Mise à jour requise', 'warn');
+        }
       }
 
       function checkEcoPanierBridge() {
@@ -2369,6 +2518,7 @@ Ingrédients
 
       async function runDiagnostics() {
         updateNetworkLabel();
+        checkDecoderStatus();
         checkEcoPanierBridge();
 
         try {
@@ -2398,8 +2548,8 @@ Ingrédients
             reg.update().catch(() => {});
             document.getElementById('diag-sw-sub').textContent =
               reg.active || navigator.serviceWorker.controller
-                ? 'Prêt pour le mode avion (v3 Network-First)'
-                : 'Installé — actualise 1 fois pour activer';
+                ? 'Prêt pour le mode avion (v4 Network-First)'
+                : 'Installé — actif au prochain rechargement';
             setBadge('diag-sw-badge', reg.active || navigator.serviceWorker.controller ? 'Actif' : 'Installé', reg.active || navigator.serviceWorker.controller ? 'ok' : 'warn');
           } catch {
             document.getElementById('diag-sw-sub').textContent = 'Non actif (HTTPS requis)';
@@ -2473,141 +2623,4 @@ Ingrédients
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
       document.getElementById('btn-open-capture-photo').addEventListener('click', () => openCaptureModal('photo'));
-      document.getElementById('btn-open-capture-text').addEventListener('click', () => openCaptureModal('text'));
-      document.querySelectorAll('[data-cap-mode]').forEach((b) => {
-        b.addEventListener('click', () => setCaptureMode(b.dataset.capMode));
-      });
-
-      document.getElementById('cap-photos-input').addEventListener('change', async (e) => {
-        await addFilesToQueue(e.target.files);
-        e.target.value = '';
-      });
-      document.getElementById('cap-camera-input').addEventListener('change', async (e) => {
-        await addFilesToQueue(e.target.files);
-        e.target.value = '';
-      });
-      document.getElementById('btn-clear-photos').addEventListener('click', () => {
-        captureQueue = [];
-        renderThumbs();
-      });
-      document.getElementById('btn-fill-sample').addEventListener('click', () => {
-        document.getElementById('cap-text-input').value = SAMPLE_HELLOFRESH;
-      });
-      document.getElementById('btn-run-capture-ai').addEventListener('click', () => handleCaptureAI('photo'));
-      document.getElementById('btn-run-text-ai').addEventListener('click', () => handleCaptureAI('text'));
-      document.getElementById('btn-run-decode-offline').addEventListener('click', handleDecodeOffline);
-
-      document.getElementById('input-book-search').addEventListener('input', (e) => {
-        searchTerm = e.target.value || '';
-        renderBook();
-      });
-      document.querySelectorAll('#book-filter-chips .chip').forEach((c) => {
-        c.addEventListener('click', () => {
-          activeFilter = c.dataset.filter;
-          document.querySelectorAll('#book-filter-chips .chip').forEach((x) => x.classList.toggle('active', x === c));
-          renderBook();
-        });
-      });
-
-      document.getElementById('btn-open-chef').addEventListener('click', () => {
-        document.getElementById('chef-context').textContent = 'Écran actif : ' + TAB_LABELS[currentTab];
-        openModal('modal-chef');
-      });
-      document.getElementById('chef-quick-photo').addEventListener('click', () => {
-        closeModal('modal-chef');
-        openCaptureModal('photo');
-      });
-      document.getElementById('chef-quick-text').addEventListener('click', () => {
-        closeModal('modal-chef');
-        openCaptureModal('text');
-      });
-      document.getElementById('chef-quick-cook').addEventListener('click', () => {
-        closeModal('modal-chef');
-        switchTab('cook');
-      });
-
-      document.getElementById('btn-open-settings').addEventListener('click', () => openModal('modal-settings'));
-      document.getElementById('btn-header-sync').addEventListener('click', (e) => runSyncAction(e.currentTarget, 'book-toast'));
-      document.getElementById('btn-sync-now').addEventListener('click', (e) => runSyncAction(e.currentTarget, 'settings-message'));
-
-      document.querySelectorAll('[data-close]').forEach((btn) => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.close));
-      });
-      document.querySelectorAll('.modal-bg').forEach((bg) => {
-        bg.addEventListener('click', (e) => {
-          if (e.target === bg) closeModal(bg.id);
-        });
-      });
-
-      document.getElementById('btn-toggle-token').addEventListener('click', (e) => {
-        const inp = document.getElementById('input-cuisine-token');
-        const show = inp.type === 'password';
-        inp.type = show ? 'text' : 'password';
-        e.currentTarget.textContent = show ? 'Masquer' : 'Afficher';
-      });
-      document.getElementById('btn-test-db').addEventListener('click', runStorageSelfTest);
-      document.getElementById('btn-refresh-diag').addEventListener('click', runDiagnostics);
-
-      document.getElementById('btn-save-settings').addEventListener('click', async () => {
-        const saved = await window.CuisineSync.saveConfig({
-          workerUrl: document.getElementById('input-worker-url').value,
-          cuisineToken: document.getElementById('input-cuisine-token').value,
-        });
-        document.getElementById('input-worker-url').value = saved.workerUrl;
-        document.getElementById('input-cuisine-token').value = saved.cuisineToken;
-        const res = await checkWorkerAndAuth(saved.workerUrl, saved.cuisineToken);
-        if (res.healthOk && res.authOk) {
-          showNote('settings-message', '✅ Worker connecté et CUISINE_TOKEN validé.', 'ok');
-        } else {
-          showNote('settings-message', `❌ ${res.health?.error || res.auth?.error || 'Vérifie l’URL et le jeton.'}`, 'err');
-        }
-      });
-
-      document.getElementById('btn-export-json').addEventListener('click', async () => {
-        const data = await window.CuisineDB.exportAll();
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `cuisine_intelligente_${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showNote('settings-message', '✅ Sauvegarde JSON téléchargée.', 'ok');
-      });
-
-      document.getElementById('input-import-json').addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        try {
-          const parsed = JSON.parse(await file.text());
-          const res = await window.CuisineDB.importAll(parsed);
-          await runDiagnostics();
-          showNote('settings-message', `✅ Importation terminée (${res.importedCount} élément(s)).`, 'ok');
-        } catch (err) {
-          showNote('settings-message', '❌ Fichier JSON invalide : ' + (err.message || err), 'err');
-        }
-        e.target.value = '';
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && currentTab === 'cook') {
-          requestWakeLock();
-          renderCookView();
-        }
-      });
-
-      window.addEventListener('online', () => {
-        updateNetworkLabel();
-        runDiagnostics();
-      });
-      window.addEventListener('offline', () => {
-        updateNetworkLabel();
-        checkWorkerAndAuth();
-      });
-
-      startCookTimerTick();
-      runDiagnostics();
-    })();
-  </script>
-</body>
-</html>
+      document.getElementById('btn-open-
