@@ -840,6 +840,23 @@
       return best;
     }
 
+    // Étape 3 : Récupérer le prix régulier de référence (sans nom de bannière) pour Liste produits
+    function getRegularPriceOffer(entry) {
+      if (!entry || !entry.offers || !entry.offers.length) return null;
+      const regularPool = entry.offers.filter(o => !o.onSale);
+      const pool = regularPool.length ? regularPool : entry.offers;
+      let best = null;
+      let bestUP = Infinity;
+      for (const o of pool) {
+        const up = unitPrice(o, entry.baseUnit);
+        if (up < bestUP) {
+          bestUP = up;
+          best = { ...o, unitPrice: up, baseUnit: entry.baseUnit, isFallbackSale: regularPool.length === 0 };
+        }
+      }
+      return best;
+    }
+
     function getAlternativeBrandSale(entry) {
       if (!entry) return null;
       const fam = entry.family || inferFamily(entry.name);
@@ -1002,7 +1019,6 @@
       btn.disabled = true;
       btn.classList.add('opacity-70', 'cursor-wait');
 
-      // Articles sans prix (ou marqués introuvables)
       const missingItems = activeItems.filter(it => {
         const entry = getCatalogEntry(it.normalizedKey);
         return !getBestOffer(entry);
@@ -1132,6 +1148,7 @@
       }
     }
 
+    // Étape 3 : Liste produits affiche le prix régulier SANS nom de bannière
     function renderReserve() {
       const list = document.getElementById('reserve-list');
       list.innerHTML = '';
@@ -1142,9 +1159,9 @@
 
       for (const r of state.reserve) {
         const entry = getCatalogEntry(r.normalizedKey);
-        const best = getBestOffer(entry);
+        const regOffer = getRegularPriceOffer(entry);
         const alt = getAlternativeBrandSale(entry);
-        const underTarget = best && r.targetUnitPrice && best.unitPrice <= r.targetUnitPrice;
+        const underTarget = regOffer && r.targetUnitPrice && regOffer.unitPrice <= r.targetUnitPrice;
 
         const card = document.createElement('div');
         card.className = 'bg-white rounded-2xl p-3 shadow-sm border border-gray-200 space-y-2';
@@ -1155,16 +1172,16 @@
                 <span class="font-bold text-sm text-gray-900">${r.name}</span>
                 ${underTarget ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-green-100 text-green-800">Bon prix pour réserve</span>` : ''}
               </div>
-              ${best ? `
+              ${regOffer ? `
                 <p class="text-xs text-gray-600 mt-0.5">
-                  Meilleur : <strong>${best.store}</strong> · ${best.format} à <strong>${formatCAD(best.price)}</strong>
-                  (${formatCAD(best.unitPrice)} / ${formatUnitLabel(best.baseUnit)})
-                  <span class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${best.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}">${best.onSale ? 'En vente' : 'Prix régulier'}</span>
+                  Prix rég. : ${regOffer.format} à <strong>${formatCAD(regOffer.price)}</strong>
+                  (${formatCAD(regOffer.unitPrice)} / ${formatUnitLabel(regOffer.baseUnit)})
+                  <span class="ml-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-600">${regOffer.isFallbackSale ? 'Réf. circulaire' : 'Prix régulier'}</span>
                 </p>
               ` : entry && entry.notFound
                 ? `<p class="text-xs text-red-600 font-semibold mt-0.5">⚠️ ${entry.statusMessage || "Produit introuvable (vérifiez l'orthographe)"} · touchez pour relancer</p>`
                 : `<p class="text-xs text-amber-700 font-medium mt-0.5">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
-              ${alt ? `<p class="text-[11px] text-amber-800 mt-1">💡 Autre marque en vente : <strong>${alt.product.name}</strong> (${alt.offer.store})</p>` : ''}
+              ${alt ? `<p class="text-[11px] text-amber-800 mt-1">💡 Autre marque en vente : <strong>${alt.product.name}</strong></p>` : ''}
             </div>
             <button type="button" data-action="del-reserve" data-id="${r.id}" class="p-1 text-gray-300 hover:text-red-500 text-lg leading-none" title="Effacer">&times;</button>
           </div>
@@ -1414,7 +1431,6 @@
         state.settings.minSave = Number(e.target.value); saveAll(); renderWeek();
       });
 
-      // Bouton "Rechercher tous les prix" (Étape 2)
       document.getElementById('btn-search-all-prices').addEventListener('click', searchAllWeekPrices);
 
       document.querySelectorAll('[data-tab]').forEach(btn => {
