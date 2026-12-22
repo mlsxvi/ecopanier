@@ -379,15 +379,6 @@
       "purchased": false
     },
     {
-      "id": "wk_1797910986536_pzidd",
-      "name": "Thé",
-      "normalizedKey": "the",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1797910993978_owj27",
       "name": "Tisanes",
       "normalizedKey": "tisanes",
@@ -780,6 +771,6 @@
     "rejectedOffers": {},
     "groupMode": "store",
     "customAisles": {},
-    "stateUpdatedAt": 1797912891066
+    "stateUpdatedAt": 1797912930760
   }
 }
