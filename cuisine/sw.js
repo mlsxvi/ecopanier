@@ -1,5 +1,5 @@
-/* Cuisine Intelligente — Service Worker v2 (Network-First dans /cuisine/) */
-const CACHE_NAME = 'cuisine-intelligente-v2';
+/* Cuisine Intelligente — Service Worker v3 (Network-First dans /cuisine/) */
+const CACHE_NAME = 'cuisine-intelligente-v3';
 
 const CORE_ASSETS = [
   './',
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   './manifest.json',
   './db.js',
   './sync.js',
+  './decoder.js',
 ];
 
 self.addEventListener('install', (event) => {
