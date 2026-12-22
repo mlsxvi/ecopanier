@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:43:18.225334+00:00",
+  "updatedAt": "2026-12-22T03:49:47.364177+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 13,
   "notFoundProducts": [
@@ -14,8 +14,8 @@
     "Noix Hachés",
     "Spaghettini",
     "Thé vert",
-    "Savon lessive",
-    "Piment Cayenne broyé"
+    "Piment Cayenne broyé",
+    "Tisanes"
   ],
   "catalog": [
     {
@@ -847,15 +847,6 @@
       "notFound": false
     },
     {
-      "key": "savon_lessive",
-      "name": "Savon lessive",
-      "family": "savon_lessive",
-      "baseUnit": "unité",
-      "offers": [],
-      "notFound": true,
-      "statusMessage": "Produit introuvable (Savon lessive) — vérifiez l'orthographe ou utilisez un nom plus général"
-    },
-    {
       "key": "dentifrice",
       "name": "Dentifrice",
       "family": "dentifrice",
@@ -1367,6 +1358,15 @@
         }
       ],
       "notFound": false
+    },
+    {
+      "key": "tisanes",
+      "name": "Tisanes",
+      "family": "tisanes",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Tisanes) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
