@@ -1186,6 +1186,7 @@
       const subsets = combos(stores, Math.min(maxStores, stores.length));
       for (const sub of subsets) {
         let total = 0;
+        let missing = 0;
         const byStore = {};
         const assignments = {};
         for (const it of items) {
@@ -1196,7 +1197,6 @@
             const o = getBestOffer(entry, st);
             if (o && o.unitPrice < chosenUP) { chosenUP = o.unitPrice; chosen = o; }
           }
-          if (!chosen) chosen = getBestOffer(entry);
           if (chosen) {
             const cost = chosen.price * (it.qty || 1);
             total += cost;
@@ -1204,10 +1204,16 @@
             if (!byStore[chosen.store]) byStore[chosen.store] = { items: 0, total: 0 };
             byStore[chosen.store].items += (it.qty || 1);
             byStore[chosen.store].total += cost;
+          } else {
+            missing++;
           }
         }
-        if (!bestCombo || total < bestCombo.total) {
-          bestCombo = { stores: sub, total, byStore, assignments };
+        if (
+          !bestCombo ||
+          missing < bestCombo.missing ||
+          (missing === bestCombo.missing && total < bestCombo.total)
+        ) {
+          bestCombo = { stores: sub, total, missing, byStore, assignments };
         }
       }
 
@@ -1458,7 +1464,7 @@
       if (mode === 'store') {
         const groups = {};
         for (const it of activeItems) {
-          const assigned = comp.itemAssignments[it.id] || getBestOffer(getCatalogEntry(it.normalizedKey));
+          const assigned = comp.itemAssignments[it.id] || null;
           const storeKey = assigned ? assigned.store : 'Prix à confirmer / Autres';
           if (!groups[storeKey]) groups[storeKey] = { items: [], subtotal: 0, isUnknown: !assigned };
           groups[storeKey].items.push({ it, offer: assigned });
@@ -2191,12 +2197,7 @@
             if (scanInput) scanInput.click();
           }, 150);
         } else if (action === 'detail') {
-          const entry = getCatalogEntry(btn.dataset.key);
-          if (!getBestOffer(entry)) {
-            openDetailModal(btn.dataset.key);
-          } else {
-            openDetailModal(btn.dataset.key);
-          }
+          openDetailModal(btn.dataset.key);
         }
       });
 
