@@ -171,7 +171,7 @@
     }
   }
 
-  // Lecture légère sans aucune écriture GitHub : valide CUISINE_TOKEN
+  // Lecture légère sans écriture GitHub : valide CUISINE_TOKEN
   async function testAuth(overrideUrl, overrideToken) {
     const cfg = await getConfig();
     const base = normalizeWorkerUrl(overrideUrl || cfg.workerUrl);
