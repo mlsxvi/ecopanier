@@ -396,6 +396,15 @@
       "query": "Amandes",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "pacanes",
+      "name": "Pacanes",
+      "family": "pacanes",
+      "baseUnit": "unité",
+      "query": "Pacanes",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
