@@ -1,13 +1,16 @@
-/* Cuisine Intelligente — Décodeur logique hors ligne v2.0
+/* Cuisine Intelligente — Décodeur logique hors ligne v2.1
  * Gère HelloFresh / Goodfood / Cook it, textes bruts ET copier-coller complets de pages web (ex. Ricardo).
- * Respecte les 7 règles, la protection de "transcrite", fieldConfidence et allergènes sans garantie.
+ * Préserve intactes les versions "adaptee" déjà structurées par l'IA (2 passes),
+ * évite le sur-découpage en 27 micro-lignes et corrige l'ordre de cuisson hors ligne.
  */
 (function () {
   'use strict';
 
-  const VERSION = '2.0';
+  const VERSION = '2.1';
   const ALLERGEN_WARNING =
     'Détection indicative uniquement — aucune garantie d’absence d’allergènes ou de traces croisées. Vérifie toujours les emballages.';
+
+  const VALID_PHASES = new Set(['mise_en_place', 'cuisson', 'finition']);
 
   function norm(text) {
     return String(text || '')
@@ -663,8 +666,71 @@
     return { timer, checkpoints };
   }
 
-  // ---------- 6. Découpage en micro-étapes atomiques (Règle 3, sans lookbehind) ----------
-  function splitIntoAtomicSteps(text) {
+  // ---------- 6. Classification & découpage intelligent (anti-27 miettes) ----------
+  function stripTransitionLead(stepText) {
+    return String(stepText || '')
+      .replace(/^(?:pendant ce temps|entre[- ]temps|en attendant|parall[eè]lement|dans l['’]intervalle|pendant que [^.]{3,35})\s*,?\s+/i, '')
+      .trim();
+  }
+
+  function classifyStep(stepText) {
+    const cleaned = stripTransitionLead(stepText);
+    const n = norm(cleaned).trim();
+    const { timer } = extractTimerAndCheckpoints(cleaned);
+    const duration = timer ? timer.durationSec : 0;
+
+    if (
+      hasWord(
+        n,
+        'prechauffer|prechauffez|prechauffe|allumer le four|allumez le four|porter.{0,22}ebullition|mettre.{0,14}eau.{0,14}bouillir'
+      )
+    ) {
+      return { phase: 'mise_en_place', priority: 10, duration };
+    }
+
+    if (
+      /^(?:servir|servez|sers|repartir|repartissez|repartis|garnir|garnissez|garnis|parsemer|parsemez|parseme|deguster|degustez|deguste|napper|nappez|nappe|rectifier|rectifiez|rectifie|presenter|presentez|dresser|dressez|dresse|laisser reposer|laissez reposer|laisse reposer|retirer du feu|retirez du feu|retire du feu)\b/i.test(
+        n
+      )
+    ) {
+      return { phase: 'finition', priority: 90, duration };
+    }
+
+    const startsHot = /^(?:cuire|cuisez|cuis|saisir|saisissez|saisis|sauter|sautez|saute|dorer|dorez|dore|griller|grillez|grille|rotir|rotissez|rotis|mijoter|mijotez|mijote|frire|bouillir|deglacer|deglacez|deglace|chauffer|chauffez|chauffe|faire chauffer|faites chauffer|faire cuire|faites cuire|faire revenir|faites revenir|faire fondre|faites fondre|faire sauter|faites sauter|enfourner|enfournez|enfourne|verser dans la poele|ajouter dans la poele)\b/i.test(
+      n
+    );
+
+    const isPrepStart = /^(?:laver|lavez|lave|rincer|rincez|rince|egoutter|egouttez|egoutte|eponger|epongez|eponge|assecher|assechez|asseche|secher|sechez|seche|peler|pelez|pele|eplucher|epluchez|epluche|couper|coupez|coupe|trancher|tranchez|tranche|hacher|hachez|hache|emincer|emincez|emince|raper|rapez|rape|zester|zestez|zeste|presser|pressez|presse|mesurer|mesurez|mesure|ecraser|ecrasez|ecrase|broyer|broyez|tapisser|tapissez|tapisse|graisser|graissez|graisse|huiler la plaque|preparer|preparez|prepare|combiner|combinez|combine|fouetter|fouettez|fouette|melanger dans un (?:petit |grand )?bol|dans un (?:petit |grand )?bol|sur la planche|ouvrir|ouvrez|ouvre|defaire|defaites|defais|retirer les feuilles|effeuiller|enlever les graines|epépiner|epepin)\b/i.test(
+      n
+    );
+
+    const hasInlineActiveCook = hasWord(
+      n,
+      'a la poele|dans la poele chaude|sur le feu|au four pendant|pendant \d+ min|laisser mijoter|faire dorer'
+    );
+
+    if (isPrepStart && !startsHot && !hasInlineActiveCook) {
+      let priority = 30;
+      if (hasWord(n, 'tapisser|graisser|huiler la plaque|ouvrir|laver|rincer|egoutter|eponger|assecher')) {
+        priority = 20;
+      } else if (hasWord(n, 'bol|fouetter|mesurer|combiner|melanger')) {
+        priority = 40;
+      }
+      return { phase: 'mise_en_place', priority, duration };
+    }
+
+    // Seules les cuissons passives longues (four/rôtir/riz/eau) passent en tête de cuisson.
+    // Toutes les autres étapes de cuisson gardent priority 65 (ordre origIdx préservé)
+    // pour éviter d'inverser "chauffer l'huile" et "cuire le poulet 6 min".
+    const isLongPassive =
+      duration >= 900 &&
+      hasWord(n, 'four|rotir|enfourner|bouillir|riz|pommes? de terre|patates|mijoter|pates|ebullition|plaque');
+    if (isLongPassive) return { phase: 'cuisson', priority: 50, duration };
+
+    return { phase: 'cuisson', priority: 65, duration };
+  }
+
+  function splitIntoAtomicSteps(text, mode = 'smart') {
     const raw = String(text || '').trim();
     if (!raw) return [];
 
@@ -680,86 +746,84 @@
       .replace(/\bmin\./gi, `min${SENTINEL}`)
       .replace(/\bsec\./gi, `sec${SENTINEL}`);
 
-    const rawChunks = [];
-    safe.split(/\n+|\.\s+(?=[A-ZÀ-ÖØ-Ý])/).forEach((block) => {
-      const semiParts = block.split(/;\s+/);
-      const semiExpanded =
-        semiParts.length > 1 && semiParts.every((p) => p.trim().length >= 12)
-          ? semiParts
-          : [block];
+    const restore = (s) =>
+      s
+        .replace(new RegExp(SENTINEL, 'g'), '.')
+        .replace(/^[\s•\-*–\d.)]+(?=[A-Za-zÀ-ÖØ-Ý])/, '')
+        .trim();
 
-      semiExpanded.forEach((part) => {
-        const conjParts = part.split(/\s+(?:puis|ensuite),?\s+/i);
-        if (conjParts.length > 1 && conjParts.every((p) => p.trim().length >= 16)) {
-          rawChunks.push(...conjParts);
-        } else {
-          rawChunks.push(part);
-        }
+    const finalize = (arr) =>
+      arr
+        .map(restore)
+        .filter(Boolean)
+        .map((s) => {
+          const cap = s.charAt(0).toUpperCase() + s.slice(1);
+          return /[.!?…]$/.test(cap) ? cap : `${cap}.`;
+        });
+
+    if (mode === 'strict') {
+      const rawChunks = [];
+      safe.split(/\n+|\.\s+(?=[A-ZÀ-ÖØ-Ý])/).forEach((block) => {
+        const semiParts = block.split(/;\s+/);
+        const semiExpanded =
+          semiParts.length > 1 && semiParts.every((p) => p.trim().length >= 12)
+            ? semiParts
+            : [block];
+
+        semiExpanded.forEach((part) => {
+          const conjParts = part.split(/\s+(?:puis|ensuite),?\s+/i);
+          if (conjParts.length > 1 && conjParts.every((p) => p.trim().length >= 16)) {
+            rawChunks.push(...conjParts);
+          } else {
+            rawChunks.push(part);
+          }
+        });
       });
+      return finalize(rawChunks);
+    }
+
+    // Mode "smart" : garde les blocs cohérents regroupés (ne coupe ni sur ";" ni sur "puis/ensuite"),
+    // et ne sépare que si le paragraphe change réellement de phase ou devient trop long.
+    const out = [];
+    safe.split(/\n+/).forEach((block) => {
+      const sentences = block.split(/\.\s+(?=[A-ZÀ-ÖØ-Ý])/).map((s) => s.trim()).filter(Boolean);
+      if (sentences.length <= 1) {
+        out.push(block);
+        return;
+      }
+
+      let current = sentences[0];
+      let currentPhase = classifyStep(restore(current)).phase;
+
+      for (let i = 1; i < sentences.length; i++) {
+        const next = sentences[i];
+        const nextClean = restore(next);
+        const nextPhase = classifyStep(nextClean).phase;
+        const isTransitionStart = /^(?:pendant ce temps|entre[- ]temps|en attendant|parall[eè]lement)\b/i.test(
+          norm(nextClean)
+        );
+        const isPassiveStart = hasWord(norm(nextClean), 'prechauffer|prechauffez|porter.{0,20}ebullition');
+        const shouldBreak =
+          nextPhase !== currentPhase ||
+          isTransitionStart ||
+          isPassiveStart ||
+          current.length + next.length > 220;
+
+        if (shouldBreak) {
+          out.push(current);
+          current = next;
+          currentPhase = nextPhase;
+        } else {
+          current = `${current}. ${next}`;
+        }
+      }
+      out.push(current);
     });
 
-    return rawChunks
-      .map((s) =>
-        s
-          .replace(new RegExp(SENTINEL, 'g'), '.')
-          .replace(/^[\s•\-*–\d.)]+(?=[A-Za-zÀ-ÖØ-Ý])/, '')
-          .trim()
-      )
-      .filter(Boolean)
-      .map((s) => {
-        const cap = s.charAt(0).toUpperCase() + s.slice(1);
-        return /[.!?…]$/.test(cap) ? cap : `${cap}.`;
-      });
+    return finalize(out);
   }
 
-  // ---------- 7. Classification mise en place / chronologie (Règles 1 & 2) ----------
-  function classifyStep(stepText) {
-    const n = norm(stepText).trim();
-    const { timer } = extractTimerAndCheckpoints(stepText);
-    const duration = timer ? timer.durationSec : 0;
-
-    if (
-      hasWord(
-        n,
-        'prechauffer|prechauffez|allumer le four|porter.{0,20}ebullition|mettre.{0,12}eau.{0,12}bouillir'
-      )
-    ) {
-      return { phase: 'mise_en_place', priority: 10, duration };
-    }
-
-    if (
-      /^(?:servir|servez|repartir|repartissez|garnir|garnissez|parsemer|parsemez|deguster|degustez|napper|nappez|rectifier|rectifiez|presenter|presentez|laisser reposer|laissez reposer|retirer du feu|retirez du feu)\b/i.test(
-        n
-      )
-    ) {
-      return { phase: 'finition', priority: 90, duration };
-    }
-
-    const isPrepStart = /^(?:laver|lavez|rincer|rincez|egoutter|egouttez|eponger|epongez|assecher|assechez|secher|sechez|peler|pelez|eplucher|epluchez|couper|coupez|trancher|tranchez|hacher|hachez|emincer|emincez|raper|rapez|zester|zestez|presser|pressez|mesurer|mesurez|ecraser|ecrasez|broyer|tapisser|tapissez|graisser|graissez|huiler la plaque|preparer|preparez|combiner|combine|fouetter|fouettez|melanger dans un (?:petit |grand )?bol|dans un (?:petit |grand )?bol|ouvrir|ouvrez|defaire|defaites)\b/i.test(
-      n
-    );
-    const isHotAction = hasWord(
-      n,
-      'cuire|cuisez|saisir|saisissez|sauter|sautez|dorer|dorez|griller|grillez|rotir|rotissez|mijoter|mijotez|frire|bouillir|deglacer|deglacez|chauffer|chauffez|faire fondre|faites fondre|enfourner|enfournez|a la poele|dans la poele|dans une casserole|sur la plaque chaude'
-    );
-
-    if (isPrepStart && !isHotAction) {
-      let priority = 30;
-      if (hasWord(n, 'tapisser|graisser|huiler la plaque|ouvrir|laver|rincer|egoutter|eponger|assecher')) {
-        priority = 20;
-      } else if (hasWord(n, 'bol|fouetter|mesurer|combiner|melanger')) {
-        priority = 40;
-      }
-      return { phase: 'mise_en_place', priority, duration };
-    }
-
-    if (duration >= 900) return { phase: 'cuisson', priority: 50, duration };
-    if (duration >= 600) return { phase: 'cuisson', priority: 55, duration };
-    if (duration >= 180) return { phase: 'cuisson', priority: 65, duration };
-    return { phase: 'cuisson', priority: 70, duration };
-  }
-
-  // ---------- 8. Répétition des quantités dans chaque phrase (Règle 4) ----------
+  // ---------- 7. Répétition des quantités dans chaque phrase (Règle 4) ----------
   const INGREDIENT_STOP_WORDS = new Set([
     'sel', 'poivre', 'eau', 'huile', 'olive', 'vegetale', 'sucre', 'beurre',
     'pour', 'avec', 'sans', 'frais', 'fraiche', 'moulu', 'moulue', 'rape',
@@ -790,7 +854,7 @@
     return -1;
   }
 
-  function injectQuantitiesIntoStep(stepText, ingredients, stepGroup = null) {
+  function injectQuantitiesIntoStep(stepText, ingredients, stepGroup = null, mutateText = true) {
     let text = stepText;
     const mentioned = [];
 
@@ -830,20 +894,23 @@
         continue;
       }
 
-      if (!text.includes(`(${badge})`)) {
+      if (mutateText && !text.includes(`(${badge})`)) {
         const endIdx = findOriginalEndIndex(text, m[1], Math.max(0, matchPos - 2));
         if (endIdx !== -1) {
           text = `${text.slice(0, endIdx)} (${badge})${text.slice(endIdx)}`;
           mentioned.push(`${badge} ${ing.name}`);
           usedWords.add(coreWord);
         }
+      } else {
+        mentioned.push(`${badge} ${ing.name}`);
+        usedWords.add(coreWord);
       }
     }
 
     return { text, quantitiesMentioned: [...new Set(mentioned)] };
   }
 
-  // ---------- 9. Extraction intelligente de pages web / copier-coller complets ----------
+  // ---------- 8. Extraction intelligente de pages web / copier-coller complets ----------
   const COMMON_SINGLE_INGS = new Set([
     'sel', 'poivre', 'eau', 'huile', 'sucre', 'beurre', 'farine', 'oeuf', 'oeufs',
     'lait', 'creme', 'oignon', 'oignons', 'ail', 'citron', 'lime', 'vinaigre',
@@ -1239,13 +1306,9 @@
     };
   }
 
-  // ---------- 10. Décodeur logique : "transcrite" -> version fille "adaptee" ----------
-  function decodeToLogicalVersion(transcriteVersion, options = {}) {
-    if (!transcriteVersion || typeof transcriteVersion !== 'object') {
-      throw new Error('Version transcrite invalide.');
-    }
-
-    const ingredients = (transcriteVersion.ingredients || []).map((ing) => {
+  // ---------- 9. Enrichissement sans re-hachage (protège la passe 2 IA) ----------
+  function normalizeIngredientsList(rawIngredients) {
+    return (rawIngredients || []).map((ing) => {
       const parsed = ing.raw ? parseIngredientLine(ing.raw, ing.group || null) : null;
       const mystery = ing.isMysteryKit
         ? {
@@ -1290,19 +1353,99 @@
       if (ing.group) out.group = ing.group;
       return out;
     });
+  }
 
+  function enrichLogicalVersion(adapteeVersion, options = {}) {
+    const ingredients = normalizeIngredientsList(adapteeVersion.ingredients);
+    const steps = (adapteeVersion.steps || []).map((st, idx) => {
+      const text = String(st.text || '').trim();
+      const phase = VALID_PHASES.has(st.phase) ? st.phase : classifyStep(text).phase;
+      const computedQty = injectQuantitiesIntoStep(text, ingredients, st.group || null, false);
+      const fallbackTiming = extractTimerAndCheckpoints(text);
+      const out = {
+        index: idx + 1,
+        phase,
+        text,
+        spokenText: st.spokenText ? String(st.spokenText).trim() : toSpokenTextFrCA(text),
+        quantitiesMentioned:
+          Array.isArray(st.quantitiesMentioned) && st.quantitiesMentioned.length > 0
+            ? st.quantitiesMentioned
+            : computedQty.quantitiesMentioned,
+        timer: st.timer !== undefined ? st.timer : fallbackTiming.timer,
+        checkpoints:
+          Array.isArray(st.checkpoints) && st.checkpoints.length > 0
+            ? st.checkpoints
+            : fallbackTiming.checkpoints,
+        confidence: st.confidence || 'confirmed',
+        note: st.note || null,
+      };
+      if (st.group) out.group = st.group;
+      return out;
+    });
+
+    const fc = adapteeVersion.fieldConfidence || {};
+    return {
+      ...adapteeVersion,
+      originType: 'adaptee',
+      parentVersionId: adapteeVersion.parentVersionId || null,
+      aiStructured: true,
+      reason: options.reason || adapteeVersion.reason || 'Version adaptée structurée (préservée sans re-découpage).',
+      title: String(adapteeVersion.title || 'Recette sans titre').trim(),
+      servings: adapteeVersion.servings === undefined ? null : adapteeVersion.servings,
+      prepTimeMin: adapteeVersion.prepTimeMin === undefined ? null : adapteeVersion.prepTimeMin,
+      cookTimeMin: adapteeVersion.cookTimeMin === undefined ? null : adapteeVersion.cookTimeMin,
+      prepAhead: Array.isArray(adapteeVersion.prepAhead) ? adapteeVersion.prepAhead : [],
+      ingredients,
+      steps,
+      fieldConfidence: {
+        title: fc.title || 'to_verify',
+        servings: fc.servings || 'to_verify',
+        prepTimeMin: fc.prepTimeMin || 'to_verify',
+        cookTimeMin: fc.cookTimeMin || 'to_verify',
+      },
+    };
+  }
+
+  // ---------- 10. Décodeur logique : "transcrite" -> version fille "adaptee" ----------
+  function decodeToLogicalVersion(transcriteVersion, options = {}) {
+    if (!transcriteVersion || typeof transcriteVersion !== 'object') {
+      throw new Error('Version transcrite invalide.');
+    }
+
+    const alreadyStructured =
+      transcriteVersion.aiStructured === true ||
+      (transcriteVersion.originType === 'adaptee' &&
+        Array.isArray(transcriteVersion.steps) &&
+        transcriteVersion.steps.length > 0 &&
+        transcriteVersion.steps.every((s) => VALID_PHASES.has(s.phase)));
+
+    if (alreadyStructured && options.forceResplit !== true) {
+      return enrichLogicalVersion(transcriteVersion, options);
+    }
+
+    const ingredients = normalizeIngredientsList(transcriteVersion.ingredients);
     const expanded = [];
+    const splitMode = options.splitMode || 'smart';
+
     (transcriteVersion.steps || []).forEach((st, origIdx) => {
-      const atoms = splitIntoAtomicSteps(st.text || '');
-      atoms.forEach((atomText) => {
+      const atoms = splitIntoAtomicSteps(st.text || '', splitMode);
+      atoms.forEach((atomText, subIdx) => {
         const cls = classifyStep(atomText);
+        let finalText = atomText;
+        if (cls.phase === 'mise_en_place') {
+          const stripped = stripTransitionLead(atomText);
+          if (stripped) {
+            finalText = stripped.charAt(0).toUpperCase() + stripped.slice(1);
+          }
+        }
         expanded.push({
           origIdx,
+          subIdx,
           group: st.group || null,
           phase: cls.phase,
           priority: cls.priority,
           duration: cls.duration,
-          rawText: atomText,
+          rawText: finalText,
           confidence:
             st.confidence === 'to_verify'
               ? 'to_verify'
@@ -1316,14 +1459,13 @@
 
     expanded.sort((a, b) => {
       if (a.priority !== b.priority) return a.priority - b.priority;
-      if (a.phase === 'cuisson' && b.phase === 'cuisson' && b.duration !== a.duration) {
-        return b.duration - a.duration;
-      }
-      return a.origIdx - b.origIdx;
+      if (a.priority === 50 && b.duration !== a.duration) return b.duration - a.duration;
+      if (a.origIdx !== b.origIdx) return a.origIdx - b.origIdx;
+      return a.subIdx - b.subIdx;
     });
 
     const steps = expanded.map((item, idx) => {
-      const withQty = injectQuantitiesIntoStep(item.rawText, ingredients, item.group);
+      const withQty = injectQuantitiesIntoStep(item.rawText, ingredients, item.group, true);
       const { timer, checkpoints } = extractTimerAndCheckpoints(withQty.text);
       const spokenText = toSpokenTextFrCA(withQty.text);
 
@@ -1367,7 +1509,7 @@
       parentVersionId: transcriteVersion.id || null,
       reason:
         options.reason ||
-        'Décodage logique hors ligne (7 règles : mise en place, chronologie, micro-étapes, quantités répétées, kits mystères estimés, minuteries/jalons, voix fr-CA).',
+        'Décodage logique hors ligne v2.1 (étapes regroupées, mise en place en tête, ordre cuisson sécurisé, quantités répétées, kits estimés, minuteries/jalons, voix fr-CA).',
       title: String(transcriteVersion.title || 'Recette sans titre').trim(),
       servings: transcriteVersion.servings === undefined ? null : transcriteVersion.servings,
       prepTimeMin: transcriteVersion.prepTimeMin === undefined ? null : transcriteVersion.prepTimeMin,
@@ -1392,6 +1534,7 @@
     detectSourceBrand,
     parseIngredientLine,
     parseRawRecipeText,
+    enrichLogicalVersion,
     decodeToLogicalVersion,
     toSpokenTextFrCA,
     extractTimerAndCheckpoints,
