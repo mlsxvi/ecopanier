@@ -9647,7 +9647,8 @@
     "recipeId": "rec_1797966337731_bpyus",
     "parentVersionId": "ver_1797966337734_wie8b",
     "createdAt": 1797966337731,
-    "updatedAt": 1797966337731
+    "updatedAt": 1797978603061,
+    "deletedAt": 1797978603061
   },
   "ver_1797966337734_wie8b": {
     "originType": "transcrite",
@@ -9894,6 +9895,664 @@
     "recipeId": "rec_1797966337731_bpyus",
     "parentVersionId": null,
     "createdAt": 1797966337731,
-    "updatedAt": 1797966337731
+    "updatedAt": 1797978603061,
+    "deletedAt": 1797978603061
+  },
+  "ver_1797966770468_6qh8f": {
+    "originType": "adaptee",
+    "parentVersionId": "ver_1797966337734_wie8b",
+    "reason": "Décodage logique hors ligne (7 règles : mise en place, chronologie, micro-étapes, quantités répétées, kits mystères estimés, minuteries/jalons, voix fr-CA).",
+    "title": "Poulet et sauce crémeuse aux tomates séchées",
+    "servings": null,
+    "prepTimeMin": null,
+    "cookTimeMin": null,
+    "prepAhead": [
+      "Préparer à l’avance : épinards (hachés grossièrement).",
+      "Préparer à l’avance : ail (émincé ou pressé)."
+    ],
+    "ingredients": [
+      {
+        "raw": "poivron",
+        "qty": null,
+        "unit": null,
+        "name": "poivron",
+        "prep": null,
+        "normalizedHint": "poivron",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "courgette",
+        "qty": null,
+        "unit": null,
+        "name": "courgette",
+        "prep": null,
+        "normalizedHint": "courgette",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "huile",
+        "qty": null,
+        "unit": null,
+        "name": "huile",
+        "prep": null,
+        "normalizedHint": "huile",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "sel d'ail",
+        "qty": "¼",
+        "unit": "c. à thé",
+        "name": "sel d'ail",
+        "prep": null,
+        "normalizedHint": "sel ail",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": "quantité doublée à 1/2 c. à thé pour 4 portions selon le tableau"
+      },
+      {
+        "raw": "sel et poivre",
+        "qty": null,
+        "unit": null,
+        "name": "sel et poivre",
+        "prep": null,
+        "normalizedHint": "sel et poivre",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "hauts de cuisse ou poitrines de poulet",
+        "qty": null,
+        "unit": null,
+        "name": "poulet",
+        "prep": null,
+        "normalizedHint": "poulet",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "épinards",
+        "qty": null,
+        "unit": null,
+        "name": "épinards",
+        "prep": "hachés grossièrement",
+        "normalizedHint": "epinards",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "ail",
+        "qty": null,
+        "unit": null,
+        "name": "ail",
+        "prep": "émincé ou pressé",
+        "normalizedHint": "ail",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "pesto de tomates séchées",
+        "qty": null,
+        "unit": null,
+        "name": "pesto de tomates séchées",
+        "prep": null,
+        "normalizedHint": "pesto tomates sechees",
+        "isCommercialPack": true,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "crème",
+        "qty": null,
+        "unit": null,
+        "name": "crème",
+        "prep": null,
+        "normalizedHint": "creme",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "lait"
+        ],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "raw": "eau",
+        "qty": "¼",
+        "unit": "tasse",
+        "name": "eau",
+        "prep": null,
+        "normalizedHint": "eau",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": "1/2 tasse pour 4 portions"
+      },
+      {
+        "raw": "flocons de piment",
+        "qty": null,
+        "unit": null,
+        "name": "flocons de piment",
+        "prep": "si désiré",
+        "normalizedHint": "flocons piment",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null
+      }
+    ],
+    "steps": [
+      {
+        "index": 1,
+        "phase": "mise_en_place",
+        "text": "Avant de commencer, préchauffer le four à 230 °C (450 °F).",
+        "spokenText": "Avant de commencer, préchauffer le four à 230 degrés Celsius, 450 degrés Fahrenheit.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 2,
+        "phase": "mise_en_place",
+        "text": "Laver et sécher tous les fruits et légumes.",
+        "spokenText": "Laver et sécher tous les fruits et légumes.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 3,
+        "phase": "mise_en_place",
+        "text": "Couper la courgette en deux sur la longueur,.",
+        "spokenText": "Couper la courgette en deux sur la longueur.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 4,
+        "phase": "mise_en_place",
+        "text": "Sécher le poulet avec un essuie-tout.",
+        "spokenText": "Sécher le poulet avec un essuie-tout.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 5,
+        "phase": "mise_en_place",
+        "text": "Peler, puis émincer ou presser l'ail (¼ c. à thé).",
+        "spokenText": "Peler, puis émincer ou presser l'ail, un quart c. à thé.",
+        "quantitiesMentioned": [
+          "¼ c. à thé sel d'ail"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 6,
+        "phase": "mise_en_place",
+        "text": "Trancher finement le poulet.",
+        "spokenText": "Trancher finement le poulet.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 7,
+        "phase": "cuisson",
+        "text": "Cuire au centre du four de 10 à 12 min, jusqu'à ce que le poulet soit entièrement cuit et les légumes tendres.",
+        "spokenText": "Cuire au centre du four de 10 à 12 minutes, jusqu'à ce que le poulet soit entièrement cuit et les légumes tendres.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 600,
+          "maxDurationSec": 720,
+          "label": "Four"
+        },
+        "checkpoints": [
+          {
+            "type": "stir",
+            "offsetSec": 300,
+            "message": "Brasse ou remue pour une cuisson uniforme.",
+            "spokenMessage": "Pense à brasser pour une cuisson uniforme.",
+            "critical": false
+          },
+          {
+            "type": "check",
+            "offsetSec": 540,
+            "message": "Vérifie la cuisson interne et la coloration (1 min restante).",
+            "spokenMessage": "Il reste une minute. Vérifie la cuisson interne et la coloration.",
+            "critical": true
+          },
+          {
+            "type": "remove",
+            "offsetSec": 600,
+            "message": "Temps minimum atteint — vérifie avant de prolonger jusqu’à 12 min.",
+            "spokenMessage": "Le temps minimum est atteint. Vérifie la cuisson avant de prolonger jusqu’à 12 minutes.",
+            "critical": true
+          }
+        ],
+        "confidence": "confirmed",
+        "note": "Temps mort utile : enchaîne avec l’étape suivante pendant la cuisson."
+      },
+      {
+        "index": 8,
+        "phase": "cuisson",
+        "text": "Laisser mijoter de 2 à 3 min, en remuant à l'occasion, jusqu'à ce que la sauce épaississe légèrement.",
+        "spokenText": "Laisser mijoter de 2 à 3 minutes, en remuant à l'occasion, jusqu'à ce que la sauce épaississe légèrement.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 120,
+          "maxDurationSec": 180,
+          "label": "Mijoter"
+        },
+        "checkpoints": [
+          {
+            "type": "stir",
+            "offsetSec": 60,
+            "message": "Brasse ou remue pour une cuisson uniforme.",
+            "spokenMessage": "Pense à brasser pour une cuisson uniforme.",
+            "critical": false
+          },
+          {
+            "type": "remove",
+            "offsetSec": 120,
+            "message": "Temps minimum atteint — vérifie avant de prolonger jusqu’à 3 min.",
+            "spokenMessage": "Le temps minimum est atteint. Vérifie la cuisson avant de prolonger jusqu’à 3 minutes.",
+            "critical": true
+          }
+        ],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 9,
+        "phase": "cuisson",
+        "text": "Cuire de 1 à 2 min par côté, jusqu'à ce qu'il soit doré.",
+        "spokenText": "Cuire de 1 à 2 minutes par côté, jusqu'à ce qu'il soit doré.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 60,
+          "maxDurationSec": 120,
+          "label": "Minuterie"
+        },
+        "checkpoints": [
+          {
+            "type": "remove",
+            "offsetSec": 60,
+            "message": "Temps minimum atteint — vérifie avant de prolonger jusqu’à 2 min.",
+            "spokenMessage": "Le temps minimum est atteint. Vérifie la cuisson avant de prolonger jusqu’à 2 minutes.",
+            "critical": true
+          }
+        ],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 10,
+        "phase": "cuisson",
+        "text": "Poursuivre la cuisson de 1 à 2 min, en remuant, jusqu'à ce que les épinards commencent à tomber.",
+        "spokenText": "Poursuivre la cuisson de 1 à 2 minutes, en remuant, jusqu'à ce que les épinards commencent à tomber.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 60,
+          "maxDurationSec": 120,
+          "label": "Minuterie"
+        },
+        "checkpoints": [
+          {
+            "type": "stir",
+            "offsetSec": 30,
+            "message": "Brasse ou remue pour une cuisson uniforme.",
+            "spokenMessage": "Pense à brasser pour une cuisson uniforme.",
+            "critical": false
+          },
+          {
+            "type": "remove",
+            "offsetSec": 60,
+            "message": "Temps minimum atteint — vérifie avant de prolonger jusqu’à 2 min.",
+            "spokenMessage": "Le temps minimum est atteint. Vérifie la cuisson avant de prolonger jusqu’à 2 minutes.",
+            "critical": true
+          }
+        ],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 11,
+        "phase": "cuisson",
+        "text": "Évider, puis couper le poivron en lanières de 1,25 cm (½ po).",
+        "spokenText": "Évider, puis couper le poivron en lanières de 1,25 cm, une demie po.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 12,
+        "phase": "cuisson",
+        "text": "En demi-lunes de 1,25 cm (½ po).",
+        "spokenText": "En demi-lunes de 1,25 cm, une demie po.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 13,
+        "phase": "cuisson",
+        "text": "Sur une plaque à cuisson recouverte de papier parchemin, arroser les courgettes et les poivrons de 1 c. à soupe (2 c. à soupe) d'huile.",
+        "spokenText": "Sur une plaque à cuisson recouverte de papier parchemin, arroser les courgettes et les poivrons de une cuillère à soupe, 2 c. à soupe, d'huile.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 14,
+        "phase": "cuisson",
+        "text": "Assaisonner de ¼ c. à thé (½ c. à thé) de sel d'ail et poivrer, puis bien mélanger.",
+        "spokenText": "Assaisonner de un quart de cuillère à thé, une demie c. à thé, de sel d'ail et poivrer, puis bien mélanger.",
+        "quantitiesMentioned": [
+          "¼ c. à thé sel d'ail"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 15,
+        "phase": "cuisson",
+        "text": "Réserver.",
+        "spokenText": "Réserver.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 16,
+        "phase": "cuisson",
+        "text": "Chauffer une grande poêle antiadhésive à feu moyen-élevé.",
+        "spokenText": "Chauffer une grande poêle antiadhésive à feu moyen-élevé.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 17,
+        "phase": "cuisson",
+        "text": "Assaisonner de ¼ c. à thé (½ c. à thé) d'ail et poivrer.",
+        "spokenText": "Assaisonner de un quart de cuillère à thé, une demie c. à thé, d'ail et poivrer.",
+        "quantitiesMentioned": [
+          "¼ c. à thé sel d'ail"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 18,
+        "phase": "cuisson",
+        "text": "Ajouter 1 c. à soupe (2 c. à soupe) d'huile, puis le poulet.",
+        "spokenText": "Ajouter une cuillère à soupe, 2 c. à soupe, d'huile, puis le poulet.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 19,
+        "phase": "cuisson",
+        "text": "Transférer le poulet sur la plaque avec les légumes.",
+        "spokenText": "Transférer le poulet sur la plaque avec les légumes.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 20,
+        "phase": "cuisson",
+        "text": "Entre-temps, hacher grossièrement les épinards.",
+        "spokenText": "Entre-temps, hacher grossièrement les épinards.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 21,
+        "phase": "cuisson",
+        "text": "Chauffer la même poêle (celle de l'étape 2) à feu moyen.",
+        "spokenText": "Chauffer la même poêle, celle de l'étape 2, à feu moyen.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 22,
+        "phase": "cuisson",
+        "text": "Ajouter le pesto de tomates séchées, la crème, ¼ tasse (½ tasse) d'eau et l'ail.",
+        "spokenText": "Ajouter le pesto de tomates séchées, la crème, un quart tasse, une demie tasse, d'eau et l'ail.",
+        "quantitiesMentioned": [
+          "¼ c. à thé sel d'ail"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 23,
+        "phase": "cuisson",
+        "text": "Ajouter les épinards.",
+        "spokenText": "Ajouter les épinards.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 24,
+        "phase": "cuisson",
+        "text": "Saler et poivrer.",
+        "spokenText": "Saler et poivrer.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 25,
+        "phase": "cuisson",
+        "text": "Saupoudrer de flocons de piment, si désiré.",
+        "spokenText": "Saupoudrer de flocons de piment, si désiré.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 26,
+        "phase": "finition",
+        "text": "Répartir les légumes et le poulet dans les assiettes.",
+        "spokenText": "Répartir les légumes et le poulet dans les assiettes.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 27,
+        "phase": "finition",
+        "text": "Napper le poulet de sauce crémeuse aux tomates séchées.",
+        "spokenText": "Napper le poulet de sauce crémeuse aux tomates séchées.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      }
+    ],
+    "fieldConfidence": {
+      "title": "confirmed",
+      "servings": "to_verify",
+      "prepTimeMin": "to_verify",
+      "cookTimeMin": "to_verify"
+    },
+    "id": "ver_1797966770468_6qh8f",
+    "recipeId": "rec_1797966337731_bpyus",
+    "createdAt": 1797966770468,
+    "updatedAt": 1797978603061,
+    "deletedAt": 1797978603061
+  },
+  "ver_1797978765105_x4pyf": {
+    "originType": "transcrite",
+    "reason": null,
+    "title": "Poulet et légumes",
+    "servings": 2,
+    "prepTimeMin": null,
+    "cookTimeMin": null,
+    "prepAhead": [],
+    "ingredients": [],
+    "steps": [
+      {
+        "index": 1,
+        "phase": null,
+        "text": "Avant de commencer, préchauffer le four à 230 °C (450 °F).\nLaver et sécher tous les fruits et légumes.\nÉvider, puis couper le poivron en lanières de 1,25 cm (½ po).\nCouper la courgette en deux sur la longueur, puis en demi-lunes de 1,25 cm (½ po).\nSur une plaque à cuisson recouverte de papier parchemin, arroser les courgettes et les poivrons de 1 c. à soupe (2 c. à soupe) d'huile. Assaisonner de ¼ c. à thé (½ c. à thé) de sel d'ail et poivrer, puis bien mélanger. Réserver.",
+        "spokenText": null,
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 2,
+        "phase": null,
+        "text": "Chauffer une grande poêle antiadhésive à feu moyen-élevé.\nSécher le poulet avec un essuie-tout. Assaisonner de ¼ c. à thé (½ c. à thé) de sel d'ail et poivrer.\nAjouter 1 c. à soupe (2 c. à soupe) d'huile, puis le poulet. Cuire de 1 à 2 min par côté, jusqu'à ce qu'il soit doré.",
+        "spokenText": null,
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 3,
+        "phase": null,
+        "text": "Transférer le poulet sur la plaque avec les légumes.\nCuire au centre du four de 10 à 12 min, jusqu'à ce que le poulet soit entièrement cuit et les légumes tendres.",
+        "spokenText": null,
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 4,
+        "phase": null,
+        "text": "Entre-temps, hacher grossièrement les épinards.\nPeler, puis émincer ou presser l'ail.\nChauffer la même poêle (celle de l'étape 2) à feu moyen.\nAjouter le pesto de tomates séchées, la crème, ¼ tasse (½ tasse) d'eau et l'ail. Laisser mijoter de 2 à 3 min, en remuant à l'occasion, jusqu'à ce que la sauce épaississe légèrement.\nAjouter les épinards. Poursuivre la cuisson de 1 à 2 min, en remuant, jusqu'à ce que les épinards commencent à tomber. Saler et poivrer.",
+        "spokenText": null,
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      },
+      {
+        "index": 5,
+        "phase": null,
+        "text": "Trancher finement le poulet.\nRépartir les légumes et le poulet dans les assiettes.\nNapper le poulet de sauce crémeuse aux tomates séchées.\nSaupoudrer de flocons de piment, si désiré.",
+        "spokenText": null,
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null
+      }
+    ],
+    "fieldConfidence": {
+      "title": "to_verify",
+      "servings": "to_verify",
+      "prepTimeMin": "to_verify",
+      "cookTimeMin": "to_verify"
+    },
+    "id": "ver_1797978765105_x4pyf",
+    "recipeId": "rec_1797978765104_gjy4w",
+    "parentVersionId": null,
+    "createdAt": 1797978765104,
+    "updatedAt": 1797978765104
   }
 }
