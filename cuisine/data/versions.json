@@ -7919,5 +7919,1408 @@
     "originType": "transcrite",
     "title": "Test socle (original protégé)",
     "updatedAt": 1797961875982
+  },
+  "ver_a_1797962085638_iteq4": {
+    "id": "ver_a_1797962085638_iteq4",
+    "recipeId": "rec_1797962085626_qgzy2",
+    "originType": "adaptee",
+    "parentVersionId": "ver_t_1797962085626_ibzq6",
+    "reason": "Décodage logique hors ligne (7 règles : mise en place, chronologie, micro-étapes, quantités répétées, kits mystères estimés, minuteries/jalons, voix fr-CA).",
+    "title": "Ragoût de boulettes et de pattes de cochon",
+    "servings": 10,
+    "prepTimeMin": null,
+    "cookTimeMin": 240,
+    "prepAhead": [
+      "Préparer à l’avance : oignons (pelés et coupés en deux).",
+      "Préparer à l’avance : jarrets de porc avec la couenne (coupés en deux (environ 4 pattes)).",
+      "Préparer à l’avance : échalote française (pelée et coupée en quatre).",
+      "Préparer à l’avance : carotte (émincée).",
+      "Préparer à l’avance : céleri (émincée).",
+      "Préparer à l’avance : ail (hachées)."
+    ],
+    "ingredients": [
+      {
+        "raw": "4 oignons, pelés et coupés en deux",
+        "qty": 4,
+        "unit": null,
+        "name": "oignons",
+        "prep": "pelés et coupés en deux",
+        "normalizedHint": "oignons",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "15 ml (1 c. à soupe) d’huile d’olive",
+        "qty": 15,
+        "unit": "ml",
+        "name": "huile d’olive",
+        "prep": null,
+        "normalizedHint": "huile olive",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "1 c. à soupe",
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "1 tête d’ail, pelée",
+        "qty": 1,
+        "unit": "tête",
+        "name": "ail",
+        "prep": "pelée",
+        "normalizedHint": "ail",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "3,5 kg (7 ½ lb) de jarrets de porc avec la couenne, coupés en deux (environ 4 pattes)",
+        "qty": 3.5,
+        "unit": "kg",
+        "name": "jarrets de porc avec la couenne",
+        "prep": "coupés en deux (environ 4 pattes)",
+        "normalizedHint": "jarrets porc avec couenne",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "7 ½ lb",
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "5 ml (1 c. à thé) de baies de genièvre",
+        "qty": 5,
+        "unit": "ml",
+        "name": "baies de genièvre",
+        "prep": null,
+        "normalizedHint": "baies genievre",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "1 c. à thé",
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "4 clous de girofle",
+        "qty": 4,
+        "unit": null,
+        "name": "clous de girofle",
+        "prep": null,
+        "normalizedHint": "clous girofle",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "4 feuilles de laurier",
+        "qty": 4,
+        "unit": "feuille",
+        "name": "laurier",
+        "prep": null,
+        "normalizedHint": "laurier",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "2 bâtons de cannelle",
+        "qty": 2,
+        "unit": "bâton",
+        "name": "cannelle",
+        "prep": null,
+        "normalizedHint": "cannelle",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "1 échalote française, pelée et coupée en quatre",
+        "qty": 1,
+        "unit": null,
+        "name": "échalote française",
+        "prep": "pelée et coupée en quatre",
+        "normalizedHint": "echalote francaise",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "raw": "1 gousse d’ail, pelée",
+        "qty": 1,
+        "unit": "gousse",
+        "name": "ail",
+        "prep": "pelée",
+        "normalizedHint": "ail",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "raw": "1 oeuf",
+        "qty": 1,
+        "unit": null,
+        "name": "oeuf",
+        "prep": null,
+        "normalizedHint": "oeuf",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "oeufs"
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "raw": "1 kg (2,2 lb) de porc haché",
+        "qty": 1,
+        "unit": "kg",
+        "name": "porc haché",
+        "prep": null,
+        "normalizedHint": "porc hache",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "2,2 lb",
+        "group": "Boulettes"
+      },
+      {
+        "raw": "30 g (¼ tasse) de chapelure",
+        "qty": 30,
+        "unit": "g",
+        "name": "chapelure",
+        "prep": null,
+        "normalizedHint": "chapelure",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "ble_gluten"
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "¼ tasse",
+        "group": "Boulettes"
+      },
+      {
+        "raw": "15 ml (1 c. à soupe) de moutarde à l’ancienne",
+        "qty": 15,
+        "unit": "ml",
+        "name": "moutarde à l’ancienne",
+        "prep": null,
+        "normalizedHint": "moutarde a ancienne",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "moutarde"
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "1 c. à soupe",
+        "group": "Boulettes"
+      },
+      {
+        "raw": "1 carotte, émincée",
+        "qty": 1,
+        "unit": null,
+        "name": "carotte",
+        "prep": "émincée",
+        "normalizedHint": "carotte",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "raw": "1 branche de céleri, émincée",
+        "qty": 1,
+        "unit": "branche",
+        "name": "céleri",
+        "prep": "émincée",
+        "normalizedHint": "celeri",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "raw": "2 gousses d’ail, hachées",
+        "qty": 2,
+        "unit": "gousse",
+        "name": "ail",
+        "prep": "hachées",
+        "normalizedHint": "ail",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "raw": "30 ml (2 c. à soupe) de gras de porc ou d’huile d’olive",
+        "qty": 30,
+        "unit": "ml",
+        "name": "gras de porc ou d’huile d’olive",
+        "prep": null,
+        "normalizedHint": "gras porc ou huile olive",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "2 c. à soupe",
+        "group": "Sauce"
+      },
+      {
+        "raw": "1 litre (4 tasses) de bouillon de cuisson des jarrets de porc",
+        "qty": 1,
+        "unit": "L",
+        "name": "bouillon de cuisson des jarrets de porc",
+        "prep": null,
+        "normalizedHint": "bouillon cuisson jarrets porc",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "4 tasses",
+        "group": "Sauce"
+      },
+      {
+        "raw": "1 litre (4 tasses) de bouillon de bœuf",
+        "qty": 1,
+        "unit": "L",
+        "name": "bouillon de bœuf",
+        "prep": null,
+        "normalizedHint": "bouillon boeuf",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "4 tasses",
+        "group": "Sauce"
+      },
+      {
+        "raw": "105 g (¾ tasse) de farine grillée pâle (voir note)",
+        "qty": 105,
+        "unit": "g",
+        "name": "farine grillée pâle (voir note)",
+        "prep": null,
+        "normalizedHint": "farine grillee pale voir note",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "ble_gluten"
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "¾ tasse",
+        "group": "Sauce"
+      }
+    ],
+    "steps": [
+      {
+        "index": 1,
+        "phase": "mise_en_place",
+        "text": "Porter à ébullition.",
+        "spokenText": "Porter à ébullition.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 2,
+        "phase": "mise_en_place",
+        "text": "Préchauffer le four à 200 °C (400 °F).",
+        "spokenText": "Préchauffer le four à 200 degrés Celsius, 400 degrés Fahrenheit.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 3,
+        "phase": "mise_en_place",
+        "text": "Porter à ébullition et laisser mijoter 5 minutes.",
+        "spokenText": "Porter à ébullition et laisser mijoter 5 minutes.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 300,
+          "maxDurationSec": null,
+          "label": "Mijoter"
+        },
+        "checkpoints": [
+          {
+            "type": "check",
+            "offsetSec": 240,
+            "message": "Vérifie la texture / coloration (1 min restante).",
+            "spokenMessage": "Il reste une minute. Vérifie la texture et la coloration.",
+            "critical": false
+          }
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 4,
+        "phase": "mise_en_place",
+        "text": "Tapisser deux plaques de cuisson de tapis de silicone ou de papier parchemin.",
+        "spokenText": "Tapisser deux plaques de cuisson de tapis de silicone ou de papier parchemin.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 5,
+        "phase": "cuisson",
+        "text": "Écumer et laisser mijoter à feu moyen 3 heures ou jusqu’à ce que la viande se défasse à la fourchette.",
+        "spokenText": "Écumer et laisser mijoter à feu moyen 3 heures ou jusqu'à ce que la viande se défasse à la fourchette.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 10800,
+          "maxDurationSec": null,
+          "label": "Mijoter"
+        },
+        "checkpoints": [
+          {
+            "type": "stir",
+            "offsetSec": 5400,
+            "message": "Brasse ou remue pour une cuisson uniforme.",
+            "spokenMessage": "Pense à brasser pour une cuisson uniforme.",
+            "critical": false
+          },
+          {
+            "type": "check",
+            "offsetSec": 10740,
+            "message": "Vérifie la texture / coloration (1 min restante).",
+            "spokenMessage": "Il reste une minute. Vérifie la texture et la coloration.",
+            "critical": false
+          }
+        ],
+        "confidence": "confirmed",
+        "note": "Temps mort utile : enchaîne avec l’étape suivante pendant la cuisson.",
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 6,
+        "phase": "cuisson",
+        "text": "Cuire au four, une plaque à la fois, 15 minutes ou jusqu’à ce que les boulettes soient cuites, en les remuant à la mi-cuisson.",
+        "spokenText": "Cuire au four, une plaque à la fois, 15 minutes ou jusqu'à ce que les boulettes soient cuites, en les remuant à la mi-cuisson.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 900,
+          "maxDurationSec": null,
+          "label": "Four"
+        },
+        "checkpoints": [
+          {
+            "type": "flip",
+            "offsetSec": 450,
+            "message": "Retourne / vire les aliments (mi-cuisson).",
+            "spokenMessage": "C’est le moment de retourner ou virer les aliments à mi-cuisson.",
+            "critical": true
+          },
+          {
+            "type": "check",
+            "offsetSec": 840,
+            "message": "Vérifie la cuisson interne et la coloration (1 min restante).",
+            "spokenMessage": "Il reste une minute. Vérifie la cuisson interne et la coloration.",
+            "critical": true
+          }
+        ],
+        "confidence": "confirmed",
+        "note": "Temps mort utile : enchaîne avec l’étape suivante pendant la cuisson.",
+        "group": "Boulettes"
+      },
+      {
+        "index": 7,
+        "phase": "cuisson",
+        "text": "Poursuivre la cuisson 10 minutes.",
+        "spokenText": "Poursuivre la cuisson 10 minutes.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 600,
+          "maxDurationSec": null,
+          "label": "Minuterie"
+        },
+        "checkpoints": [
+          {
+            "type": "check",
+            "offsetSec": 540,
+            "message": "Vérifie la texture / coloration (1 min restante).",
+            "spokenMessage": "Il reste une minute. Vérifie la texture et la coloration.",
+            "critical": false
+          }
+        ],
+        "confidence": "confirmed",
+        "note": "Temps mort utile : enchaîne avec l’étape suivante pendant la cuisson.",
+        "group": "Sauce"
+      },
+      {
+        "index": 8,
+        "phase": "cuisson",
+        "text": "Dans une grande casserole à feu moyen, dorer la face coupée des oignons (4) dans l’huile 5 minutes.",
+        "spokenText": "Dans une grande casserole à feu moyen, dorer la face coupée des oignons, 4, dans l'huile 5 minutes.",
+        "quantitiesMentioned": [
+          "4 oignons"
+        ],
+        "timer": {
+          "durationSec": 300,
+          "maxDurationSec": null,
+          "label": "Poêle"
+        },
+        "checkpoints": [
+          {
+            "type": "check",
+            "offsetSec": 240,
+            "message": "Vérifie la texture / coloration (1 min restante).",
+            "spokenMessage": "Il reste une minute. Vérifie la texture et la coloration.",
+            "critical": false
+          },
+          {
+            "type": "remove",
+            "offsetSec": 300,
+            "message": "Temps écoulé — retire du feu ou du four.",
+            "spokenMessage": "Le temps est écoulé, retire du feu ou du four.",
+            "critical": true
+          }
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 9,
+        "phase": "cuisson",
+        "text": "Laisser mijoter 5 minutes.",
+        "spokenText": "Laisser mijoter 5 minutes.",
+        "quantitiesMentioned": [],
+        "timer": {
+          "durationSec": 300,
+          "maxDurationSec": null,
+          "label": "Mijoter"
+        },
+        "checkpoints": [
+          {
+            "type": "check",
+            "offsetSec": 240,
+            "message": "Vérifie la texture / coloration (1 min restante).",
+            "spokenMessage": "Il reste une minute. Vérifie la texture et la coloration.",
+            "critical": false
+          }
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 10,
+        "phase": "cuisson",
+        "text": "Ajouter l’ail (1 tête), les jarrets de porc et les épices.",
+        "spokenText": "Ajouter l'ail, 1 tête, les jarrets de porc et les épices.",
+        "quantitiesMentioned": [
+          "1 tête ail",
+          "3,5 kg jarrets de porc avec la couenne",
+          "1 kg porc haché"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 11,
+        "phase": "cuisson",
+        "text": "Saler et poivrer.",
+        "spokenText": "Saler et poivrer.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 12,
+        "phase": "cuisson",
+        "text": "Couvrir d’eau.",
+        "spokenText": "Couvrir d'eau.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 13,
+        "phase": "cuisson",
+        "text": "En cours de cuisson, ajouter de l’eau pour que les jarrets (3,5 kg) soient couverts en tout temps.",
+        "spokenText": "En cours de cuisson, ajouter de l'eau pour que les jarrets, 3,5 kg, soient couverts en tout temps.",
+        "quantitiesMentioned": [
+          "3,5 kg jarrets de porc avec la couenne"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 14,
+        "phase": "cuisson",
+        "text": "À l’aide d’une écumoire, retirer les jarrets (3,5 kg) du bouillon.",
+        "spokenText": "À l'aide d'une écumoire, retirer les jarrets, 3,5 kg, du bouillon.",
+        "quantitiesMentioned": [
+          "3,5 kg jarrets de porc avec la couenne",
+          "1 L bouillon de cuisson des jarrets de porc"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 15,
+        "phase": "cuisson",
+        "text": "Déposer dans un grand plat et laisser tiédir.",
+        "spokenText": "Déposer dans un grand plat et laisser tiédir.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 16,
+        "phase": "cuisson",
+        "text": "Dégraisser le bouillon (1 L) et conserver 30 ml (2 c. à soupe) de gras.",
+        "spokenText": "Dégraisser le bouillon, 1 L, et conserver 30 millilitres, deux cuillères à soupe, de gras.",
+        "quantitiesMentioned": [
+          "30 ml gras de porc ou d’huile d’olive",
+          "1 L bouillon de cuisson des jarrets de porc"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 17,
+        "phase": "cuisson",
+        "text": "Jeter le reste du gras (30 ml).",
+        "spokenText": "Jeter le reste du gras, 30 ml.",
+        "quantitiesMentioned": [
+          "30 ml gras de porc ou d’huile d’olive"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 18,
+        "phase": "cuisson",
+        "text": "Passer le bouillon (1 L) au tamis.",
+        "spokenText": "Passer le bouillon, 1 L, au tamis.",
+        "quantitiesMentioned": [
+          "1 L bouillon de cuisson des jarrets de porc"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 19,
+        "phase": "cuisson",
+        "text": "Réserver au moins 1 litre (4 tasses) pour la sauce (voir note).",
+        "spokenText": "Réserver au moins 1 litre, 4 tasses, pour la sauce, voir note.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 20,
+        "phase": "cuisson",
+        "text": "Désosser et dégraisser la viande en gardant les morceaux entiers le plus possible.",
+        "spokenText": "Désosser et dégraisser la viande en gardant les morceaux entiers le plus possible.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 21,
+        "phase": "cuisson",
+        "text": "Réserver.",
+        "spokenText": "Réserver.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 22,
+        "phase": "cuisson",
+        "text": "Entre-temps, placer la grille au centre du four.",
+        "spokenText": "Entre-temps, placer la grille au centre du four.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 23,
+        "phase": "cuisson",
+        "text": "Au petit robot culinaire, hacher finement l’échalote (1) et l’ail.",
+        "spokenText": "Au petit robot culinaire, hacher finement l'échalote, 1, et l'ail.",
+        "quantitiesMentioned": [
+          "1 échalote française",
+          "1 gousse ail"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 24,
+        "phase": "cuisson",
+        "text": "Ajouter l’oeuf (1) et mélanger à quelques reprises.",
+        "spokenText": "Ajouter l'oeuf, 1, et mélanger à quelques reprises.",
+        "quantitiesMentioned": [
+          "1 oeuf"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 25,
+        "phase": "cuisson",
+        "text": "Placer dans un grand bol.",
+        "spokenText": "Placer dans un grand bol.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 26,
+        "phase": "cuisson",
+        "text": "Ajouter le porc (1 kg), la chapelure et la moutarde.",
+        "spokenText": "Ajouter le porc, 1 kg, la chapelure et la moutarde.",
+        "quantitiesMentioned": [
+          "1 kg porc haché",
+          "30 g chapelure",
+          "15 ml moutarde à l’ancienne"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 27,
+        "phase": "cuisson",
+        "text": "Saler et poivrer.",
+        "spokenText": "Saler et poivrer.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 28,
+        "phase": "cuisson",
+        "text": "Bien mélanger avec les mains.",
+        "spokenText": "Bien mélanger avec les mains.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 29,
+        "phase": "cuisson",
+        "text": "À l’aide d’une petite cuillère à crème glacée d’environ 15 ml (1 c. à soupe), former des boulettes avec le mélange de viande et terminer de les façonner avec les mains légèrement huilées.",
+        "spokenText": "À l'aide d'une petite cuillère à crème glacée d'environ 15 millilitres, une cuillère à soupe, former des boulettes avec le mélange de viande et terminer de les façonner avec les mains légèrement huilées.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 30,
+        "phase": "cuisson",
+        "text": "Réserver.",
+        "spokenText": "Réserver.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 31,
+        "phase": "cuisson",
+        "text": "Dans une casserole à feu moyen, attendrir la carotte (1), le céleri et l’ail dans le gras (30 ml) de porc réservé (30 ml/2 c. à soupe).",
+        "spokenText": "Dans une casserole à feu moyen, attendrir la carotte, 1, le céleri et l'ail dans le gras, 30 ml, de porc réservé, 30 millilitres/deux cuillères à soupe.",
+        "quantitiesMentioned": [
+          "1 carotte",
+          "1 branche céleri",
+          "2 gousse ail",
+          "30 ml gras de porc ou d’huile d’olive",
+          "1 kg porc haché"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 32,
+        "phase": "cuisson",
+        "text": "Ajouter le bouillon (1 L) de cuisson réservé et le bouillon de boeuf.",
+        "spokenText": "Ajouter le bouillon, 1 L, de cuisson réservé et le bouillon de boeuf.",
+        "quantitiesMentioned": [
+          "1 L bouillon de cuisson des jarrets de porc"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 33,
+        "phase": "cuisson",
+        "text": "Y verser la farine (105 g) en fine pluie en fouettant constamment.",
+        "spokenText": "Y verser la farine, 105 g, en fine pluie en fouettant constamment.",
+        "quantitiesMentioned": [
+          "105 g farine grillée pâle (voir note)"
+        ],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 34,
+        "phase": "cuisson",
+        "text": "Passer la sauce au tamis.",
+        "spokenText": "Passer la sauce au tamis.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 35,
+        "phase": "cuisson",
+        "text": "Remettre dans la casserole.",
+        "spokenText": "Remettre dans la casserole.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 36,
+        "phase": "cuisson",
+        "text": "Ajouter les boulettes et la viande réservée.",
+        "spokenText": "Ajouter les boulettes et la viande réservée.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 37,
+        "phase": "finition",
+        "text": "Répartir sur les plaques (vous obtiendrez environ 85 boulettes).",
+        "spokenText": "Répartir sur les plaques, vous obtiendrez environ 85 boulettes.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 38,
+        "phase": "finition",
+        "text": "Rectifier l’assaisonnement.",
+        "spokenText": "Rectifier l'assaisonnement.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 39,
+        "phase": "finition",
+        "text": "Servir avec des pommes de terre vapeur.",
+        "spokenText": "Servir avec des pommes de terre vapeur.",
+        "quantitiesMentioned": [],
+        "timer": null,
+        "checkpoints": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      }
+    ],
+    "fieldConfidence": {
+      "title": "confirmed",
+      "servings": "confirmed",
+      "prepTimeMin": "to_verify",
+      "cookTimeMin": "confirmed"
+    },
+    "allergens": [
+      "oeufs",
+      "ble_gluten",
+      "moutarde"
+    ],
+    "allergenWarning": "Détection indicative uniquement — aucune garantie d’absence d’allergènes ou de traces croisées. Vérifie toujours les emballages.",
+    "createdAt": 1797962085627,
+    "updatedAt": 1797962085627,
+    "deletedAt": null
+  },
+  "ver_t_1797962085626_ibzq6": {
+    "id": "ver_t_1797962085626_ibzq6",
+    "recipeId": "rec_1797962085626_qgzy2",
+    "originType": "transcrite",
+    "parentVersionId": null,
+    "reason": "Transcription fidèle du texte source (version originale protégée).",
+    "title": "Ragoût de boulettes et de pattes de cochon",
+    "servings": 10,
+    "prepTimeMin": null,
+    "cookTimeMin": 240,
+    "prepAhead": [],
+    "ingredients": [
+      {
+        "raw": "4 oignons, pelés et coupés en deux",
+        "qty": 4,
+        "unit": null,
+        "name": "oignons",
+        "prep": "pelés et coupés en deux",
+        "normalizedHint": "oignons",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "15 ml (1 c. à soupe) d’huile d’olive",
+        "qty": 15,
+        "unit": "ml",
+        "name": "huile d’olive",
+        "prep": null,
+        "normalizedHint": "huile olive",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "1 c. à soupe",
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "1 tête d’ail, pelée",
+        "qty": 1,
+        "unit": "tête",
+        "name": "ail",
+        "prep": "pelée",
+        "normalizedHint": "ail",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "3,5 kg (7 ½ lb) de jarrets de porc avec la couenne, coupés en deux (environ 4 pattes)",
+        "qty": 3.5,
+        "unit": "kg",
+        "name": "jarrets de porc avec la couenne",
+        "prep": "coupés en deux (environ 4 pattes)",
+        "normalizedHint": "jarrets porc avec couenne",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "7 ½ lb",
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "5 ml (1 c. à thé) de baies de genièvre",
+        "qty": 5,
+        "unit": "ml",
+        "name": "baies de genièvre",
+        "prep": null,
+        "normalizedHint": "baies genievre",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "1 c. à thé",
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "4 clous de girofle",
+        "qty": 4,
+        "unit": null,
+        "name": "clous de girofle",
+        "prep": null,
+        "normalizedHint": "clous girofle",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "4 feuilles de laurier",
+        "qty": 4,
+        "unit": "feuille",
+        "name": "laurier",
+        "prep": null,
+        "normalizedHint": "laurier",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "2 bâtons de cannelle",
+        "qty": 2,
+        "unit": "bâton",
+        "name": "cannelle",
+        "prep": null,
+        "normalizedHint": "cannelle",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "raw": "1 échalote française, pelée et coupée en quatre",
+        "qty": 1,
+        "unit": null,
+        "name": "échalote française",
+        "prep": "pelée et coupée en quatre",
+        "normalizedHint": "echalote francaise",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "raw": "1 gousse d’ail, pelée",
+        "qty": 1,
+        "unit": "gousse",
+        "name": "ail",
+        "prep": "pelée",
+        "normalizedHint": "ail",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "raw": "1 oeuf",
+        "qty": 1,
+        "unit": null,
+        "name": "oeuf",
+        "prep": null,
+        "normalizedHint": "oeuf",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "oeufs"
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "raw": "1 kg (2,2 lb) de porc haché",
+        "qty": 1,
+        "unit": "kg",
+        "name": "porc haché",
+        "prep": null,
+        "normalizedHint": "porc hache",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "2,2 lb",
+        "group": "Boulettes"
+      },
+      {
+        "raw": "30 g (¼ tasse) de chapelure",
+        "qty": 30,
+        "unit": "g",
+        "name": "chapelure",
+        "prep": null,
+        "normalizedHint": "chapelure",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "ble_gluten"
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "¼ tasse",
+        "group": "Boulettes"
+      },
+      {
+        "raw": "15 ml (1 c. à soupe) de moutarde à l’ancienne",
+        "qty": 15,
+        "unit": "ml",
+        "name": "moutarde à l’ancienne",
+        "prep": null,
+        "normalizedHint": "moutarde a ancienne",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "moutarde"
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "1 c. à soupe",
+        "group": "Boulettes"
+      },
+      {
+        "raw": "1 carotte, émincée",
+        "qty": 1,
+        "unit": null,
+        "name": "carotte",
+        "prep": "émincée",
+        "normalizedHint": "carotte",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "raw": "1 branche de céleri, émincée",
+        "qty": 1,
+        "unit": "branche",
+        "name": "céleri",
+        "prep": "émincée",
+        "normalizedHint": "celeri",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "raw": "2 gousses d’ail, hachées",
+        "qty": 2,
+        "unit": "gousse",
+        "name": "ail",
+        "prep": "hachées",
+        "normalizedHint": "ail",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "raw": "30 ml (2 c. à soupe) de gras de porc ou d’huile d’olive",
+        "qty": 30,
+        "unit": "ml",
+        "name": "gras de porc ou d’huile d’olive",
+        "prep": null,
+        "normalizedHint": "gras porc ou huile olive",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "2 c. à soupe",
+        "group": "Sauce"
+      },
+      {
+        "raw": "1 litre (4 tasses) de bouillon de cuisson des jarrets de porc",
+        "qty": 1,
+        "unit": "L",
+        "name": "bouillon de cuisson des jarrets de porc",
+        "prep": null,
+        "normalizedHint": "bouillon cuisson jarrets porc",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "4 tasses",
+        "group": "Sauce"
+      },
+      {
+        "raw": "1 litre (4 tasses) de bouillon de bœuf",
+        "qty": 1,
+        "unit": "L",
+        "name": "bouillon de bœuf",
+        "prep": null,
+        "normalizedHint": "bouillon boeuf",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "4 tasses",
+        "group": "Sauce"
+      },
+      {
+        "raw": "105 g (¾ tasse) de farine grillée pâle (voir note)",
+        "qty": 105,
+        "unit": "g",
+        "name": "farine grillée pâle (voir note)",
+        "prep": null,
+        "normalizedHint": "farine grillee pale voir note",
+        "isCommercialPack": false,
+        "isMysteryKit": false,
+        "suggestedSubstitute": null,
+        "allergens": [
+          "ble_gluten"
+        ],
+        "confidence": "confirmed",
+        "note": null,
+        "altMeasure": "¾ tasse",
+        "group": "Sauce"
+      }
+    ],
+    "steps": [
+      {
+        "index": 1,
+        "text": "Dans une grande casserole à feu moyen, dorer la face coupée des oignons dans l’huile 5 minutes. Ajouter l’ail, les jarrets de porc et les épices. Saler et poivrer. Couvrir d’eau.",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 2,
+        "text": "Porter à ébullition. Écumer et laisser mijoter à feu moyen 3 heures ou jusqu’à ce que la viande se défasse à la fourchette. En cours de cuisson, ajouter de l’eau pour que les jarrets soient couverts en tout temps.",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 3,
+        "text": "À l’aide d’une écumoire, retirer les jarrets du bouillon. Déposer dans un grand plat et laisser tiédir. Dégraisser le bouillon et conserver 30 ml (2 c. à soupe) de gras. Jeter le reste du gras. Passer le bouillon au tamis. Réserver au moins 1 litre (4 tasses) pour la sauce (voir note).",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 4,
+        "text": "Désosser et dégraisser la viande en gardant les morceaux entiers le plus possible. Réserver.",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Jarrets de porc"
+      },
+      {
+        "index": 5,
+        "text": "Entre-temps, placer la grille au centre du four. Préchauffer le four à 200 °C (400 °F). Tapisser deux plaques de cuisson de tapis de silicone ou de papier parchemin.",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 6,
+        "text": "Au petit robot culinaire, hacher finement l’échalote et l’ail. Ajouter l’oeuf et mélanger à quelques reprises. Placer dans un grand bol. Ajouter le porc, la chapelure et la moutarde. Saler et poivrer. Bien mélanger avec les mains.",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 7,
+        "text": "À l’aide d’une petite cuillère à crème glacée d’environ 15 ml (1 c. à soupe), former des boulettes avec le mélange de viande et terminer de les façonner avec les mains légèrement huilées. Répartir sur les plaques (vous obtiendrez environ 85 boulettes).",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 8,
+        "text": "Cuire au four, une plaque à la fois, 15 minutes ou jusqu’à ce que les boulettes soient cuites, en les remuant à la mi-cuisson. Réserver.",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Boulettes"
+      },
+      {
+        "index": 9,
+        "text": "Dans une casserole à feu moyen, attendrir la carotte, le céleri et l’ail dans le gras de porc réservé (30 ml/2 c. à soupe). Ajouter le bouillon de cuisson réservé et le bouillon de boeuf. Porter à ébullition et laisser mijoter 5 minutes. Y verser la farine en fine pluie en fouettant constamment. Laisser mijoter 5 minutes.",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      },
+      {
+        "index": 10,
+        "text": "Passer la sauce au tamis. Remettre dans la casserole. Ajouter les boulettes et la viande réservée. Poursuivre la cuisson 10 minutes. Rectifier l’assaisonnement. Servir avec des pommes de terre vapeur.",
+        "confidence": "confirmed",
+        "note": null,
+        "group": "Sauce"
+      }
+    ],
+    "fieldConfidence": {
+      "title": "confirmed",
+      "servings": "confirmed",
+      "prepTimeMin": "to_verify",
+      "cookTimeMin": "confirmed"
+    },
+    "allergens": [
+      "oeufs",
+      "ble_gluten",
+      "moutarde"
+    ],
+    "allergenWarning": "Détection indicative uniquement — aucune garantie d’absence d’allergènes ou de traces croisées. Vérifie toujours les emballages.",
+    "createdAt": 1797962085626,
+    "updatedAt": 1797962085626,
+    "deletedAt": null
   }
 }
