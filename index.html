@@ -354,6 +354,10 @@
         <button type="button" data-close="modal-detail" class="p-1 text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
       </div>
       <div id="detail-alt-brand-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-amber-800"></div>
+      <div id="detail-offers-header" class="flex items-center justify-between gap-2">
+        <span class="text-xs font-bold text-gray-700">Offres disponibles</span>
+        <button id="btn-reset-rejected" type="button" class="hidden text-[11px] font-semibold text-green-700 hover:underline">Réafficher les offres passées</button>
+      </div>
       <div id="detail-offers-list" class="space-y-2"></div>
       <div class="border-t border-gray-100 pt-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
@@ -431,7 +435,7 @@
       inventory: [],
       catalog: [],
       alerts: [],
-      settings: { maxStores: 2, minSave: 5, lastSync: null }
+      settings: { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {} }
     };
 
     let activeDetailKey = null;
@@ -453,6 +457,31 @@
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]+/g, '_')
         .replace(/^_+|_+$/g, '');
+    }
+
+    function offerSignature(o) {
+      return `${o.store}|${o.format}|${Number(o.price).toFixed(2)}`;
+    }
+
+    function isOfferRejected(productKey, offer) {
+      const list = state.settings?.rejectedOffers?.[productKey];
+      return Array.isArray(list) && list.includes(offerSignature(offer));
+    }
+
+    function toggleRejectOffer(productKey, offer) {
+      if (!state.settings.rejectedOffers) state.settings.rejectedOffers = {};
+      if (!Array.isArray(state.settings.rejectedOffers[productKey])) state.settings.rejectedOffers[productKey] = [];
+      const sig = offerSignature(offer);
+      const arr = state.settings.rejectedOffers[productKey];
+      const idx = arr.indexOf(sig);
+      if (idx >= 0) {
+        arr.splice(idx, 1);
+      } else {
+        arr.push(sig);
+      }
+      saveAll();
+      renderAll();
+      openDetailModal(productKey);
     }
 
     function inferFamily(name) {
@@ -564,6 +593,7 @@
             settings: {
               maxStores: state.settings.maxStores || 2,
               minSave: state.settings.minSave ?? 5,
+              rejectedOffers: state.settings.rejectedOffers || {},
               stateUpdatedAt: state.settings.stateUpdatedAt || Date.now()
             }
           }
@@ -607,6 +637,7 @@
             if (remote.settings) {
               state.settings.maxStores = remote.settings.maxStores ?? state.settings.maxStores;
               state.settings.minSave = remote.settings.minSave ?? state.settings.minSave;
+              if (remote.settings.rejectedOffers) state.settings.rejectedOffers = remote.settings.rejectedOffers;
               state.settings.stateUpdatedAt = remoteTs;
             }
             saveAll(true);
@@ -709,7 +740,7 @@
         { id: uid('alt'), type: 'brand', title: 'Autre marque de café moulu', message: 'Café moulu Lavazza en vente chez Maxi (7,49 $ / 340 g) vs Starbucks (10,97 $).', date: new Date().toLocaleDateString('fr-CA') }
       ];
 
-      state.settings = { maxStores: 2, minSave: 5, lastSync: null, stateUpdatedAt: 0 };
+      state.settings = { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, stateUpdatedAt: 0 };
       saveAll(true);
     }
 
@@ -730,7 +761,8 @@
         state.inventory = i ? JSON.parse(i) : [];
         state.catalog = c ? JSON.parse(c) : [];
         state.alerts = a ? JSON.parse(a) : [];
-        state.settings = s ? Object.assign({ maxStores: 2, minSave: 5, lastSync: null }, JSON.parse(s)) : { maxStores: 2, minSave: 5, lastSync: null };
+        state.settings = s ? Object.assign({ maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {} }, JSON.parse(s)) : { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {} };
+        if (!state.settings.rejectedOffers) state.settings.rejectedOffers = {};
       } catch (err) {
         seedInitialData();
       }
@@ -827,9 +859,12 @@
       return entry;
     }
 
+    // Étape 4 : Exclut automatiquement les offres passées/refusées
     function getBestOffer(entry, storeFilter = null) {
       if (!entry || !entry.offers || !entry.offers.length) return null;
-      const pool = storeFilter ? entry.offers.filter(o => o.store === storeFilter) : entry.offers;
+      const nonRejected = entry.offers.filter(o => !isOfferRejected(entry.key, o));
+      const basePool = nonRejected.length ? nonRejected : entry.offers;
+      const pool = storeFilter ? basePool.filter(o => o.store === storeFilter) : basePool;
       if (!pool.length) return null;
       let best = null;
       let bestUP = Infinity;
@@ -843,8 +878,10 @@
     // Étape 3 : Récupérer le prix régulier de référence (sans nom de bannière) pour Liste produits
     function getRegularPriceOffer(entry) {
       if (!entry || !entry.offers || !entry.offers.length) return null;
-      const regularPool = entry.offers.filter(o => !o.onSale);
-      const pool = regularPool.length ? regularPool : entry.offers;
+      const nonRejected = entry.offers.filter(o => !isOfferRejected(entry.key, o));
+      const basePool = nonRejected.length ? nonRejected : entry.offers;
+      const regularPool = basePool.filter(o => !o.onSale);
+      const pool = regularPool.length ? regularPool : basePool;
       let best = null;
       let bestUP = Infinity;
       for (const o of pool) {
@@ -1148,7 +1185,6 @@
       }
     }
 
-    // Étape 3 : Liste produits affiche le prix régulier SANS nom de bannière
     function renderReserve() {
       const list = document.getElementById('reserve-list');
       list.innerHTML = '';
@@ -1363,25 +1399,43 @@
         altBox.classList.add('hidden');
       }
 
+      const rejectedList = state.settings?.rejectedOffers?.[entry.key] || [];
+      const resetBtn = document.getElementById('btn-reset-rejected');
+      if (rejectedList.length > 0) resetBtn.classList.remove('hidden');
+      else resetBtn.classList.add('hidden');
+
       const list = document.getElementById('detail-offers-list');
       list.innerHTML = '';
       const sorted = (entry.offers || []).slice().sort((a, b) => unitPrice(a, entry.baseUnit) - unitPrice(b, entry.baseUnit));
       if (!sorted.length) {
         list.innerHTML = `<p class="text-xs text-gray-400">Aucun prix enregistré pour ce produit.</p>`;
       } else {
-        sorted.forEach((o, idx) => {
+        let bestActiveMarked = false;
+        sorted.forEach((o) => {
           const up = unitPrice(o, entry.baseUnit);
+          const rejected = isOfferRejected(entry.key, o);
+          const isBestActive = !rejected && !bestActiveMarked;
+          if (isBestActive) bestActiveMarked = true;
+
           const row = document.createElement('div');
-          row.className = `flex items-center justify-between p-2.5 rounded-xl border text-xs ${idx === 0 ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-gray-200'}`;
+          row.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border text-xs ${
+            rejected ? 'bg-gray-50 border-dashed border-gray-200 opacity-60' : (isBestActive ? 'bg-green-50 border-green-200' : 'bg-gray-50 border-gray-200')
+          }`;
           row.innerHTML = `
-            <div class="min-w-0 pr-2">
-              <p class="font-bold text-gray-900">${o.store} · ${o.format}</p>
-              ${o.title ? `<p class="text-[11px] font-medium text-green-700 truncate">🏷️ ${o.title}</p>` : ''}
+            <div class="min-w-0 flex-1 pr-1">
+              <p class="font-bold text-gray-900 ${rejected ? 'line-through' : ''}">${o.store} · ${o.format}</p>
+              ${o.title ? `<p class="text-[11px] font-medium text-green-700 truncate ${rejected ? 'line-through' : ''}">🏷️ ${o.title}</p>` : ''}
               <p class="text-gray-600">${formatCAD(up)} / ${formatUnitLabel(entry.baseUnit)}</p>
             </div>
-            <div class="text-right shrink-0">
-              <p class="font-extrabold text-sm text-gray-900">${formatCAD(o.price)}</p>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${o.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'}">${o.onSale ? 'En vente' : 'Prix régulier'}</span>
+            <div class="text-right shrink-0 flex flex-col items-end gap-1">
+              <p class="font-extrabold text-sm text-gray-900 ${rejected ? 'line-through' : ''}">${formatCAD(o.price)}</p>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${o.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'}">${o.onSale ? 'En vente' : 'Prix rég.'}</span>
+                <button type="button" data-action="toggle-reject-offer" data-store="${encodeURIComponent(o.store)}" data-format="${encodeURIComponent(o.format)}" data-price="${o.price}"
+                  class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border ${rejected ? 'bg-white border-green-300 text-green-700' : 'bg-white border-gray-300 text-gray-600 hover:bg-red-50 hover:text-red-600 hover:border-red-200'}">
+                  ${rejected ? 'Réafficher' : 'Passer'}
+                </button>
+              </div>
             </div>
           `;
           list.appendChild(row);
@@ -1432,6 +1486,26 @@
       });
 
       document.getElementById('btn-search-all-prices').addEventListener('click', searchAllWeekPrices);
+
+      document.getElementById('detail-offers-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action="toggle-reject-offer"]');
+        if (!btn || !activeDetailKey) return;
+        const offer = {
+          store: decodeURIComponent(btn.dataset.store),
+          format: decodeURIComponent(btn.dataset.format),
+          price: parseFloat(btn.dataset.price)
+        };
+        toggleRejectOffer(activeDetailKey, offer);
+      });
+
+      document.getElementById('btn-reset-rejected').addEventListener('click', () => {
+        if (!activeDetailKey || !state.settings.rejectedOffers) return;
+        delete state.settings.rejectedOffers[activeDetailKey];
+        saveAll();
+        renderAll();
+        openDetailModal(activeDetailKey);
+        showToast('Offres passées réaffichées');
+      });
 
       document.querySelectorAll('[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
