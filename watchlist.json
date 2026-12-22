@@ -423,6 +423,15 @@
       "query": "Détergent",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "steak_b_uf",
+      "name": "Steak bœuf",
+      "family": "steak_b_uf",
+      "baseUnit": "unité",
+      "query": "Steak bœuf",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
