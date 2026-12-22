@@ -368,6 +368,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797910937655_1et9g",
+      "name": "Pacanes",
+      "normalizedKey": "pacanes",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -568,6 +577,12 @@
       "name": "Amandes",
       "normalizedKey": "amandes",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797910937654_s03cm",
+      "name": "Pacanes",
+      "normalizedKey": "pacanes",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -719,6 +734,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910924533
+    "stateUpdatedAt": 1797910937655
   }
 }
