@@ -522,12 +522,6 @@
       "targetUnitPrice": null
     },
     {
-      "id": "res_1797864823622_65g06",
-      "name": "Camenbert",
-      "normalizedKey": "camenbert",
-      "targetUnitPrice": null
-    },
-    {
       "id": "res_1797872905336_v3nwa",
       "name": "Broccoli",
       "normalizedKey": "broccoli",
@@ -578,14 +572,6 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-21T14:51:16.137Z"
-    },
-    {
-      "id": "inv_1797864823623_zvczt",
-      "name": "Camenbert",
-      "normalizedKey": "camenbert",
-      "qty": 1,
-      "unit": "unité",
-      "updatedAt": "2026-12-21T14:53:43.623Z"
     },
     {
       "id": "inv_1797866211923_m0q2k",
@@ -711,6 +697,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910556872
+    "stateUpdatedAt": 1797910616876
   }
 }
