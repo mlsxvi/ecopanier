@@ -15,6 +15,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2316a34a'/%3E%3Cpath d='M20 28h9l10 34h34l9-24H32' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='43' cy='75' r='5.5' fill='white'/%3E%3Ccircle cx='69' cy='75' r='5.5' fill='white'/%3E%3C/svg%3E">
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- OCR local pour scanner les étiquettes de tablette -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
     body {
@@ -157,7 +159,7 @@
           </button>
         </div>
 
-        <!-- Étape 5 : Sélecteur de regroupement (Par rayon / Par magasin) -->
+        <!-- Sélecteur de regroupement (Par rayon / Par magasin) -->
         <div class="flex items-center justify-between gap-2 px-1">
           <span class="text-[11px] font-semibold text-gray-500">Regrouper :</span>
           <div class="inline-flex rounded-xl bg-gray-200/80 p-0.5 text-xs font-bold">
@@ -199,7 +201,7 @@
         <p class="text-[11px] text-gray-500 mt-2 px-1">Aucune quantité n'est sauvegardée ici : vous choisissez le nombre seulement lors de l'envoi vers <strong>Achats</strong>.</p>
       </div>
 
-      <!-- Étape 6 : Barre de recherche + filtre par rayon (Liste produits) -->
+      <!-- Barre de recherche + filtre par rayon (Liste produits) -->
       <div class="flex items-center gap-2">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -253,7 +255,7 @@
         <p class="text-[11px] text-gray-500 mt-2 px-1">Contenu actuel de la maison (partagé avec la future app <strong>Recettes</strong> via <code class="bg-gray-100 px-1 rounded">ecopanier_inventory_v1</code>).</p>
       </div>
 
-      <!-- Étape 6 : Barre de recherche + filtre par rayon (Inventaire) -->
+      <!-- Barre de recherche + filtre par rayon (Inventaire) -->
       <div class="flex items-center gap-2">
         <div class="relative flex-1">
           <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -296,7 +298,7 @@
           </button>
         </div>
         <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-800 leading-relaxed">
-          L'application charge automatiquement les vrais prix de circulaires depuis <code>prices.json</code> (mis à jour chaque matin par <strong>GitHub Actions</strong>) tout en conservant vos prix réguliers enregistrés.
+          L'application charge automatiquement les vrais prix de circulaires depuis <code>prices.json</code> (mis à jour chaque matin par <strong>GitHub Actions</strong>) tout en conservant vos prix réguliers enregistrés (incluant Costco).
         </div>
       </div>
 
@@ -420,7 +422,7 @@
         <button type="button" data-close="modal-detail" class="p-1 text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
       </div>
 
-      <!-- Étape 7 : Encadré Prix plancher (Record) -->
+      <!-- Encadré Prix plancher (Record) -->
       <div id="detail-record-box" class="hidden flex items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-900">
         <div class="min-w-0">
           <p id="detail-record-text" class="font-bold truncate">🏆 Record : —</p>
@@ -431,7 +433,7 @@
         </button>
       </div>
 
-      <!-- Étape 5 : Choix manuel du rayon d'épicerie -->
+      <!-- Choix manuel du rayon d'épicerie -->
       <div class="flex items-center justify-between gap-2 rounded-xl bg-gray-50 border border-gray-200 px-3 py-2 text-xs">
         <label for="detail-aisle" class="font-semibold text-gray-700 shrink-0">Rayon d'épicerie :</label>
         <select id="detail-aisle" class="rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs font-semibold text-gray-800 max-w-[65%]">
@@ -466,9 +468,23 @@
             </select>
           </label>
         </div>
+
+        <!-- Scan d'étiquette (OCR) -->
+        <div class="rounded-xl bg-blue-50 border border-blue-200 p-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-blue-900">📷 Scanner une étiquette de tablette</span>
+            <label class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold cursor-pointer hover:bg-blue-700 active:scale-95 transition">
+              Prendre / Choisir photo
+              <input id="input-scan-label" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+          </div>
+          <p id="scan-status" class="hidden text-[11px] text-blue-800 font-medium"></p>
+          <p id="scan-preview-text" class="hidden text-[10px] text-blue-700 bg-white/80 rounded-lg p-1.5 border border-blue-100 max-h-16 overflow-y-auto whitespace-pre-wrap"></p>
+        </div>
+
         <div class="grid grid-cols-2 gap-2 text-xs">
           <select id="offer-store" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50">
-            <option>Maxi</option><option>Super C</option><option>Walmart</option><option>Metro</option><option>IGA</option><option>Provigo</option>
+            <option>Maxi</option><option>Super C</option><option>Walmart</option><option>Metro</option><option>IGA</option><option>Provigo</option><option>Costco</option>
           </select>
           <input id="offer-format" type="text" placeholder="Format (ex. 1.54 L, 454 g)" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50" />
           <input id="offer-size" type="number" step="any" placeholder="Quantité (auto si L/g)" class="rounded-lg border border-gray-200 px-2.5 py-2 bg-gray-50" />
@@ -613,7 +629,6 @@
       openDetailModal(productKey);
     }
 
-    // Étape 8 : Supprimer définitivement une offre précise
     function deleteOfferFromCatalog(productKey, offer) {
       const entry = getCatalogEntry(productKey);
       if (!entry || !Array.isArray(entry.offers)) return;
@@ -640,7 +655,6 @@
       showToast('Offre supprimée');
     }
 
-    // Étape 7 : Gestion de l'historique des meilleurs prix (prix plancher)
     function updatePriceHistoryForEntry(entry) {
       if (!entry || !Array.isArray(entry.offers) || !entry.offers.length) return false;
       if (!state.settings.priceHistory) state.settings.priceHistory = {};
@@ -1375,9 +1389,19 @@
               ${isRecord ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-600 text-white shadow-sm">🏆 Meilleur prix vu !</span>` : ''}
             </div>
             ${best.title ? `<p class="mt-0.5 text-[11px] font-medium text-green-700 truncate">🏷️ ${best.title}</p>` : ''}
-          ` : entry && entry.notFound
-            ? `<p class="mt-1 text-xs text-red-600 font-semibold">⚠️ ${entry.statusMessage || "Produit introuvable (vérifiez l'orthographe)"} · touchez pour relancer</p>`
-            : `<p class="mt-1 text-xs text-amber-700 font-medium">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
+          ` : `
+            <div class="mt-1.5 flex items-center flex-wrap gap-2">
+              <span class="text-xs font-medium ${entry && entry.notFound ? 'text-red-600 font-semibold' : 'text-amber-700'}">
+                ${entry && entry.notFound
+                  ? `⚠️ ${entry.statusMessage || "Produit introuvable"}`
+                  : `Prix non disponible`}
+              </span>
+              <button type="button" data-action="scan-week" data-key="${it.normalizedKey}"
+                class="px-2 py-0.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold hover:bg-blue-100 active:scale-95 transition">
+                📷 Scanner étiquette
+              </button>
+            </div>
+          `}
           ${alt ? `
             <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium">
               💡 Autre marque en vente : <strong>${alt.product.name}</strong> (${alt.offer.store} · ${formatCAD(alt.offer.price)} / ${alt.offer.format})
@@ -1758,7 +1782,11 @@
       const aisleSel = document.getElementById('detail-aisle');
       if (aisleSel) aisleSel.value = inferAisle(entry.name, entry.key);
 
-      // Étape 7 : Afficher le prix plancher (record)
+      const scanStatus = document.getElementById('scan-status');
+      const scanPreview = document.getElementById('scan-preview-text');
+      if (scanStatus) { scanStatus.classList.add('hidden'); scanStatus.textContent = ''; }
+      if (scanPreview) { scanPreview.classList.add('hidden'); scanPreview.textContent = ''; }
+
       const recBox = document.getElementById('detail-record-box');
       const rec = state.settings?.priceHistory?.[entry.key];
       if (rec && isFinite(rec.unitPrice)) {
@@ -1787,7 +1815,7 @@
       list.innerHTML = '';
       const sorted = (entry.offers || []).slice().sort((a, b) => unitPrice(a, entry.baseUnit) - unitPrice(b, entry.baseUnit));
       if (!sorted.length) {
-        list.innerHTML = `<p class="text-xs text-gray-400">Aucun prix enregistré pour ce produit.</p>`;
+        list.innerHTML = `<p class="text-xs text-gray-400">Aucun prix enregistré pour ce produit. Utilisez le scan d'étiquette ou saisissez-le ci-dessous.</p>`;
       } else {
         let bestActiveMarked = false;
         sorted.forEach((o) => {
@@ -1855,6 +1883,106 @@
       });
     }
 
+    // ==================== OCR : SCAN D'ÉTIQUETTE ====================
+    function extractPriceAndFormatFromOCR(rawText, baseUnit) {
+      const text = String(rawText || '')
+        .replace(/\r/g, '\n')
+        .replace(/[,]/g, '.');
+
+      let price = null;
+      const priceMatches = [...text.matchAll(/(?:\$\s*)?(\d{1,3})\s*\.\s*(\d{2})(?!\d)/g)];
+      const candidates = priceMatches
+        .map(m => parseFloat(`${m[1]}.${m[2]}`))
+        .filter(v => isFinite(v) && v >= 0.25 && v <= 250);
+      if (candidates.length) {
+        price = candidates[0];
+      }
+
+      let format = '';
+      let size = null;
+      const fmtMatch = text.match(/(\d+(?:\.\d+)?)\s*(kg|g|ml|l|rouleaux?|rlx|œufs?|oeufs?|un(?:it[eé]s?)?)\b/i);
+      if (fmtMatch) {
+        const num = fmtMatch[1];
+        const unit = fmtMatch[2].toLowerCase();
+        if (unit === 'l') {
+          format = `${num} L`;
+          size = Math.round(parseFloat(num) * 1000);
+        } else if (unit === 'ml') {
+          format = `${num} ml`;
+          size = parseFloat(num);
+        } else if (unit === 'kg') {
+          format = `${num} kg`;
+          size = Math.round(parseFloat(num) * 1000);
+        } else if (unit === 'g') {
+          format = `${num} g`;
+          size = parseFloat(num);
+        } else {
+          format = `${num} ${unit}`;
+          size = parseInt(num, 10);
+        }
+      }
+
+      if (!size && format) {
+        size = parseFormatToSize(format, baseUnit);
+      }
+
+      return { price, format, size };
+    }
+
+    async function handleLabelScan(file) {
+      if (!file || !activeDetailKey) return;
+      const statusEl = document.getElementById('scan-status');
+      const previewEl = document.getElementById('scan-preview-text');
+
+      statusEl.classList.remove('hidden');
+      previewEl.classList.add('hidden');
+      statusEl.textContent = 'Lecture de l’étiquette en cours… (quelques secondes)';
+
+      if (typeof Tesseract === 'undefined') {
+        statusEl.textContent = 'Outil de scan indisponible (vérifiez la connexion internet).';
+        return;
+      }
+
+      try {
+        const result = await Tesseract.recognize(file, 'fra+eng', {
+          logger: (m) => {
+            if (m.status === 'recognizing text') {
+              statusEl.textContent = `Analyse de l’étiquette : ${Math.round((m.progress || 0) * 100)} %`;
+            }
+          }
+        });
+
+        const rawText = (result?.data?.text || '').trim();
+        const entry = getCatalogEntry(activeDetailKey);
+        const baseUnit = document.getElementById('detail-base-unit').value || (entry ? entry.baseUnit : 'unité');
+        const parsed = extractPriceAndFormatFromOCR(rawText, baseUnit);
+
+        if (parsed.price !== null) {
+          document.getElementById('offer-price').value = parsed.price.toFixed(2);
+        }
+        if (parsed.format) {
+          document.getElementById('offer-format').value = parsed.format;
+        }
+        if (parsed.size) {
+          document.getElementById('offer-size').value = String(parsed.size);
+        }
+
+        if (parsed.price !== null || parsed.format) {
+          statusEl.textContent = `✅ Détecté : ${parsed.price !== null ? formatCAD(parsed.price) : 'prix à vérifier'}${parsed.format ? ` · ${parsed.format}` : ''}. Vérifiez puis cliquez sur « Enregistrer ».`;
+        } else {
+          statusEl.textContent = '⚠️ Prix non détecté clairement. Essayez de vous rapprocher de l’étiquette ou saisissez-le ci-dessous.';
+        }
+
+        if (rawText) {
+          previewEl.textContent = rawText;
+          previewEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.warn('Erreur OCR :', err);
+        statusEl.textContent = '❌ Impossible de lire cette image.';
+      }
+    }
+
     // ==================== EVENTS ====================
     document.addEventListener('DOMContentLoaded', () => {
       loadAll();
@@ -1900,6 +2028,12 @@
         renderAll();
         openDetailModal(activeDetailKey);
         showToast('Record recalculé depuis les offres actives');
+      });
+
+      document.getElementById('input-scan-label').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleLabelScan(file);
+        e.target.value = '';
       });
 
       const resSearch = document.getElementById('filter-reserve-search');
@@ -2050,11 +2184,16 @@
         } else if (action === 'del-week') {
           state.week = state.week.filter(i => i.id !== btn.dataset.id);
           saveAll(); renderWeek();
+        } else if (action === 'scan-week') {
+          openDetailModal(btn.dataset.key);
+          setTimeout(() => {
+            const scanInput = document.getElementById('input-scan-label');
+            if (scanInput) scanInput.click();
+          }, 150);
         } else if (action === 'detail') {
           const entry = getCatalogEntry(btn.dataset.key);
           if (!getBestOffer(entry)) {
-            const item = state.week.find(i => i.normalizedKey === btn.dataset.key);
-            notifyWorkerAddProduct(item ? item.name : (entry ? entry.name : btn.dataset.key), btn.dataset.key);
+            openDetailModal(btn.dataset.key);
           } else {
             openDetailModal(btn.dataset.key);
           }
@@ -2100,13 +2239,7 @@
             ? `${item.name} retiré (liste, inventaire, watchlist)`
             : `${item.name} retiré (liste, watchlist)`);
         } else if (action === 'detail') {
-          const entry = getCatalogEntry(btn.dataset.key);
-          if (!getBestOffer(entry)) {
-            const item = state.reserve.find(i => i.normalizedKey === btn.dataset.key);
-            notifyWorkerAddProduct(item ? item.name : (entry ? entry.name : btn.dataset.key), btn.dataset.key);
-          } else {
-            openDetailModal(btn.dataset.key);
-          }
+          openDetailModal(btn.dataset.key);
         }
       });
 
