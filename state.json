@@ -777,6 +777,11 @@
   "settings": {
     "maxStores": 2,
     "minSave": 0,
-    "stateUpdatedAt": 1797911570221
+    "rejectedOffers": {
+      "chou_fleur": [
+        "IGA|1 unité|2.99"
+      ]
+    },
+    "stateUpdatedAt": 1797912403328
   }
 }
