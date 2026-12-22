@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-21T17:08:39.894379+00:00",
+  "updatedAt": "2026-12-22T03:35:57.259851+00:00",
   "postalCode": "J4M2Y2",
+  "notFoundCount": 15,
+  "notFoundProducts": [
+    "Café moulu Starbucks",
+    "Café moulu Lavazza",
+    "Pâtes alimentaires",
+    "Œufs gros",
+    "Papier toilette",
+    "aliment test",
+    "test2",
+    "Testtt",
+    "Noix Hachés",
+    "Spaghettini",
+    "Savon à vaisselle",
+    "Thé vert",
+    "Savon lessive",
+    "Piment Cayenne broyé",
+    "Camenbert"
+  ],
   "catalog": [
     {
       "key": "lait_2",
@@ -26,7 +44,8 @@
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "ÉCORCES DE CHOCOLAT AU LAIT PANACHE"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "beurre",
@@ -52,63 +71,80 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "BEURRE LACTANTIA | LACTANTIA BUTTER, 454 G"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "cafe_moulu_starbucks",
       "name": "Café moulu Starbucks",
       "family": "cafe_moulu",
       "baseUnit": "g",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (café moulu starbucks) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "cafe_moulu_lavazza",
       "name": "Café moulu Lavazza",
       "family": "cafe_moulu",
       "baseUnit": "g",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (café moulu lavazza) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "pates",
       "name": "Pâtes alimentaires",
       "family": "pates",
       "baseUnit": "g",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (pâtes 900g) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "oeufs",
       "name": "Œufs gros",
       "family": "oeufs",
       "baseUnit": "œuf",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (oeufs gros 12) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "papier_toilette",
       "name": "Papier toilette",
       "family": "papier_toilette",
       "baseUnit": "rouleau",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (papier toilette) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "aliment_test",
       "name": "aliment test",
       "family": "aliment_test",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (aliment test) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "test2",
       "name": "test2",
       "family": "test2",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (test2) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "testtt",
       "name": "Testtt",
       "family": "testtt",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Testtt) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "poulet",
@@ -170,7 +206,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "CUISSES DE POULET | CHICKEN LEGS"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "spaghetti",
@@ -223,7 +260,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "PÂTES OU GNOCCHI, 500-700 G OU SAUCE POUR PÂTES, 600 ML FORMAT FAMILIAL OLIVIERI | OLIVIERI FAMILY PACK PASTA OR GNOCCHI OR PASTA SAUCE"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "creton",
@@ -258,7 +296,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "cretons Norel | Norel cretons"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "jambon",
@@ -320,7 +359,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "JAMBON FUMÉ P'TIT CAPRICE LAFLEUR | LAFLEUR SMOKED HAM, 550 G"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "bacon",
@@ -382,7 +422,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "BACON PC®, 375 G | PC® BACON"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "fromage_raclette",
@@ -408,7 +449,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "DUO DE FROMAGES À RACLETTE IRRÉSISTIBLE | IRRÉSISTIBLE RACLETTE CHEESE"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "brie",
@@ -461,14 +503,17 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "L'EXTRA BRIE BRIE DOUBLE CRÈME"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "noix_haches",
       "name": "Noix Hachés",
       "family": "noix_haches",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Noix Hachés) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "nutella",
@@ -512,14 +557,17 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "TARTINADE AUX NOISETTES OU AUX ARACHIDES NUTELLA, 725 g"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "spaghettini",
       "name": "Spaghettini",
       "family": "pates",
       "baseUnit": "g",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Spaghettini) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "sirop_d_erable",
@@ -572,7 +620,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "PARFAIT DE FOIE GRAS DE CANARD AU SIROP D'ÉRABLE"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "bieres",
@@ -625,7 +674,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "BIÈRE SANS ALCOOL ATHLETIC BREWING, 6X355 ML | ATHLETIC BREWING NON-ALCOHOLIC BEER"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "coca_cola",
@@ -660,21 +710,26 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "COCA-COLA"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "savon_a_vaisselle",
       "name": "Savon à vaisselle",
       "family": "savon_a_vaisselle",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Savon à vaisselle) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "the_vert",
       "name": "Thé vert",
       "family": "the_vert",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Thé vert) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "vin_rouge",
@@ -718,7 +773,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "VIN ROUGE OU BLANC | WHITE OR RED WINE"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "vin_blanc",
@@ -762,7 +818,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "VIN ROUGE OU BLANC | WHITE OR RED WINE"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "papier_essuie_tout",
@@ -797,21 +854,17 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "PAPIER HYGIÉNIQUE, 15=30 ROULEAUX OU MOUCHOIRS, 9X100 FEUILLES OU ESSUIE-TOUT, 3=6 ROULEAUX ROYALE"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "savon_lessive",
       "name": "Savon lessive",
       "family": "savon_lessive",
       "baseUnit": "unité",
-      "offers": []
-    },
-    {
-      "key": "assouplisseur",
-      "name": "Assouplisseur",
-      "family": "assouplisseur",
-      "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Savon lessive) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "dentifrice",
@@ -846,7 +899,8 @@
           "validTo": "2026-12-25T04:59:59+00:00",
           "title": "Dentifrice Optic White Avancé 73 ml ou Total Avancé 120 ml ou brosse à dents 360° Avancé ou en bambou au charbon de Colgate"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "papier_mouchoir",
@@ -890,14 +944,17 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "PAPIERS MOUCHOIRS SCOTTIES | SCOTTIES SPONGE TOWELS"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "piment_cayenne_broye",
       "name": "Piment Cayenne broyé",
       "family": "piment_cayenne_broye",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Piment Cayenne broyé) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "fromage_cottage",
@@ -914,7 +971,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "FROMAGE COTTAGE SELECTION | SELECTION COTTAGE CHEESE"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "camembert",
@@ -949,7 +1007,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "MONSIEUR GUSTAV DOUBLE CRÈME CAMEMBERT, 125 G"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "boeuf",
@@ -1011,7 +1070,8 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "RÔTI DE CÔTE DE BŒUF PARÉ | CAP OFF BEEF RIB ROAST"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "haut_de_cuisse",
@@ -1055,14 +1115,17 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "HAUTS DE CUISSE DE POULET PC MENU BLEU, 8 UN. | PC® BLUE MENU® CHICKEN THIGHS"
         }
-      ]
+      ],
+      "notFound": false
     },
     {
       "key": "camenbert",
       "name": "Camenbert",
       "family": "camenbert",
       "baseUnit": "unité",
-      "offers": []
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Camenbert) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "broccoli",
@@ -1097,7 +1160,44 @@
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "couronne de brocoli | broccoli crown"
         }
-      ]
+      ],
+      "notFound": false
+    },
+    {
+      "key": "chou_fleur",
+      "name": "Chou fleur",
+      "family": "chou_fleur",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "FLEURETTES DE CHOU-FLEUR"
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "FLEURETTES DE BROCOLI OU DE CHOU-FLEUR | BROCCOLI OR CAULIFLOWER FLORETS"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.76,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Chou-fleur ou brocoli"
+        }
+      ],
+      "notFound": false
     }
   ]
 }
