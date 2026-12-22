@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:41:10.799493+00:00",
+  "updatedAt": "2026-12-22T03:42:09.734850+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 13,
   "notFoundProducts": [
@@ -1247,6 +1247,24 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "FILETS DE PORC FRAIS | FRESH PORK TENDERLOINS, ECONOMIC PACK"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "noix_de_grenoble",
+      "name": "Noix de Grenoble",
+      "family": "noix_de_grenoble",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.0,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "NOIX MÉLANGÉES OU DE GRENOBLE PC | MIXED NUTS OR WALNUTS IN THE SHELL, 454 G"
         }
       ],
       "notFound": false
