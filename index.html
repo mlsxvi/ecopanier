@@ -420,6 +420,17 @@
         <button type="button" data-close="modal-detail" class="p-1 text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
       </div>
 
+      <!-- Étape 7 : Encadré Prix plancher (Record) -->
+      <div id="detail-record-box" class="hidden flex items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-900">
+        <div class="min-w-0">
+          <p id="detail-record-text" class="font-bold truncate">🏆 Record : —</p>
+          <p id="detail-record-meta" class="text-[10px] text-emerald-700 truncate">—</p>
+        </div>
+        <button id="btn-reset-record" type="button" class="text-[10px] font-semibold text-emerald-800 bg-white border border-emerald-300 px-2 py-1 rounded-lg hover:bg-red-50 hover:text-red-600 hover:border-red-200 shrink-0">
+          Réinitialiser
+        </button>
+      </div>
+
       <!-- Étape 5 : Choix manuel du rayon d'épicerie -->
       <div class="flex items-center justify-between gap-2 rounded-xl bg-gray-50 border border-gray-200 px-3 py-2 text-xs">
         <label for="detail-aisle" class="font-semibold text-gray-700 shrink-0">Rayon d'épicerie :</label>
@@ -511,7 +522,6 @@
       settings: 'ecopanier_settings_v1'
     };
 
-    // Étape 5 : Ordre traditionnel d'une épicerie au Québec
     const AISLES = [
       { id: 'fruits_legumes', label: 'Fruits et légumes', icon: '🥬' },
       { id: 'boulangerie', label: 'Boulangerie', icon: '🥖' },
@@ -530,10 +540,9 @@
       inventory: [],
       catalog: [],
       alerts: [],
-      settings: { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {} }
+      settings: { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {}, priceHistory: {} }
     };
 
-    // Étape 6 : État local des filtres de recherche
     let reserveFilter = { query: '', aisle: 'all' };
     let invFilter = { query: '', aisle: 'all' };
 
@@ -602,6 +611,51 @@
       saveAll();
       renderAll();
       openDetailModal(productKey);
+    }
+
+    // Étape 7 : Gestion de l'historique des meilleurs prix (prix plancher)
+    function updatePriceHistoryForEntry(entry) {
+      if (!entry || !Array.isArray(entry.offers) || !entry.offers.length) return false;
+      if (!state.settings.priceHistory) state.settings.priceHistory = {};
+      const valid = entry.offers.filter(o => !isOfferRejected(entry.key, o));
+      if (!valid.length) return false;
+
+      let best = null;
+      let bestUP = Infinity;
+      for (const o of valid) {
+        const up = unitPrice(o, entry.baseUnit);
+        if (up < bestUP) { bestUP = up; best = o; }
+      }
+      if (!best || !isFinite(bestUP)) return false;
+
+      const cur = state.settings.priceHistory[entry.key];
+      if (!cur || bestUP < cur.unitPrice - 0.0005) {
+        state.settings.priceHistory[entry.key] = {
+          unitPrice: bestUP,
+          store: best.store,
+          format: best.format,
+          price: best.price,
+          baseUnit: entry.baseUnit,
+          date: new Date().toLocaleDateString('fr-CA')
+        };
+        return true;
+      }
+      return false;
+    }
+
+    function updateAllPriceHistory() {
+      let changed = false;
+      state.catalog.forEach(entry => {
+        if (updatePriceHistoryForEntry(entry)) changed = true;
+      });
+      return changed;
+    }
+
+    function isBestPriceEver(productKey, currentUnitPrice) {
+      if (!productKey || !isFinite(currentUnitPrice)) return false;
+      const rec = state.settings?.priceHistory?.[productKey];
+      if (!rec || !isFinite(rec.unitPrice)) return false;
+      return currentUnitPrice <= rec.unitPrice + 0.001;
     }
 
     function inferFamily(name) {
@@ -716,6 +770,7 @@
               rejectedOffers: state.settings.rejectedOffers || {},
               groupMode: state.settings.groupMode || 'aisle',
               customAisles: state.settings.customAisles || {},
+              priceHistory: state.settings.priceHistory || {},
               stateUpdatedAt: state.settings.stateUpdatedAt || Date.now()
             }
           }
@@ -762,8 +817,10 @@
               if (remote.settings.rejectedOffers) state.settings.rejectedOffers = remote.settings.rejectedOffers;
               if (remote.settings.groupMode) state.settings.groupMode = remote.settings.groupMode;
               if (remote.settings.customAisles) state.settings.customAisles = remote.settings.customAisles;
+              if (remote.settings.priceHistory) state.settings.priceHistory = remote.settings.priceHistory;
               state.settings.stateUpdatedAt = remoteTs;
             }
+            updateAllPriceHistory();
             saveAll(true);
             renderAll();
             if (manual) showToast('Listes synchronisées (cloud)');
@@ -864,7 +921,8 @@
         { id: uid('alt'), type: 'brand', title: 'Autre marque de café moulu', message: 'Café moulu Lavazza en vente chez Maxi (7,49 $ / 340 g) vs Starbucks (10,97 $).', date: new Date().toLocaleDateString('fr-CA') }
       ];
 
-      state.settings = { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {}, stateUpdatedAt: 0 };
+      state.settings = { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {}, priceHistory: {}, stateUpdatedAt: 0 };
+      updateAllPriceHistory();
       saveAll(true);
     }
 
@@ -885,10 +943,12 @@
         state.inventory = i ? JSON.parse(i) : [];
         state.catalog = c ? JSON.parse(c) : [];
         state.alerts = a ? JSON.parse(a) : [];
-        state.settings = s ? Object.assign({ maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {} }, JSON.parse(s)) : { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {} };
+        state.settings = s ? Object.assign({ maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {}, priceHistory: {} }, JSON.parse(s)) : { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {}, priceHistory: {} };
         if (!state.settings.rejectedOffers) state.settings.rejectedOffers = {};
         if (!state.settings.groupMode) state.settings.groupMode = 'aisle';
         if (!state.settings.customAisles) state.settings.customAisles = {};
+        if (!state.settings.priceHistory) state.settings.priceHistory = {};
+        updateAllPriceHistory();
       } catch (err) {
         seedInitialData();
       }
@@ -1255,6 +1315,7 @@
       const alt = getAlternativeBrandSale(entry);
       const aisleId = inferAisle(it.name, it.normalizedKey);
       const aisleObj = AISLES.find(a => a.id === aisleId) || AISLES[AISLES.length - 1];
+      const isRecord = best && isBestPriceEver(it.normalizedKey, best.unitPrice);
 
       const sourceBadgeMap = {
         iphone: 'bg-blue-50 text-blue-700 border-blue-200',
@@ -1284,6 +1345,7 @@
               <span class="font-bold text-gray-900">${formatCAD(best.price * (it.qty || 1))}</span>
               <span class="text-gray-500">(${formatCAD(best.unitPrice)} / ${formatUnitLabel(best.baseUnit)})</span>
               <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${best.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}">${best.onSale ? 'En vente' : 'Prix régulier'}</span>
+              ${isRecord ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-600 text-white shadow-sm">🏆 Meilleur prix vu !</span>` : ''}
             </div>
             ${best.title ? `<p class="mt-0.5 text-[11px] font-medium text-green-700 truncate">🏷️ ${best.title}</p>` : ''}
           ` : entry && entry.notFound
@@ -1669,6 +1731,17 @@
       const aisleSel = document.getElementById('detail-aisle');
       if (aisleSel) aisleSel.value = inferAisle(entry.name, entry.key);
 
+      // Étape 7 : Afficher le prix plancher (record)
+      const recBox = document.getElementById('detail-record-box');
+      const rec = state.settings?.priceHistory?.[entry.key];
+      if (rec && isFinite(rec.unitPrice)) {
+        document.getElementById('detail-record-text').textContent = `🏆 Record : ${formatCAD(rec.unitPrice)} / ${formatUnitLabel(entry.baseUnit)}`;
+        document.getElementById('detail-record-meta').textContent = `${rec.store} · ${rec.format} à ${formatCAD(rec.price)} (${rec.date || ''})`;
+        recBox.classList.remove('hidden');
+      } else {
+        recBox.classList.add('hidden');
+      }
+
       const altBox = document.getElementById('detail-alt-brand-box');
       const alt = getAlternativeBrandSale(entry);
       if (alt) {
@@ -1695,6 +1768,7 @@
           const rejected = isOfferRejected(entry.key, o);
           const isBestActive = !rejected && !bestActiveMarked;
           if (isBestActive) bestActiveMarked = true;
+          const isRec = !rejected && isBestPriceEver(entry.key, up);
 
           const row = document.createElement('div');
           row.className = `flex items-center justify-between gap-2 p-2.5 rounded-xl border text-xs ${
@@ -1704,7 +1778,7 @@
             <div class="min-w-0 flex-1 pr-1">
               <p class="font-bold text-gray-900 ${rejected ? 'line-through' : ''}">${o.store} · ${o.format}</p>
               ${o.title ? `<p class="text-[11px] font-medium text-green-700 truncate ${rejected ? 'line-through' : ''}">🏷️ ${o.title}</p>` : ''}
-              <p class="text-gray-600">${formatCAD(up)} / ${formatUnitLabel(entry.baseUnit)}</p>
+              <p class="text-gray-600">${formatCAD(up)} / ${formatUnitLabel(entry.baseUnit)} ${isRec ? `<span class="ml-1 font-bold text-emerald-700">🏆 Record</span>` : ''}</p>
             </div>
             <div class="text-right shrink-0 flex flex-col items-end gap-1">
               <p class="font-extrabold text-sm text-gray-900 ${rejected ? 'line-through' : ''}">${formatCAD(o.price)}</p>
@@ -1786,7 +1860,18 @@
         showToast('Rayon mis à jour');
       });
 
-      // Étape 6 : Filtres de recherche et rayon (Liste produits)
+      // Étape 7 : Réinitialiser le record de prix plancher
+      document.getElementById('btn-reset-record').addEventListener('click', () => {
+        if (!activeDetailKey || !state.settings.priceHistory) return;
+        delete state.settings.priceHistory[activeDetailKey];
+        const entry = getCatalogEntry(activeDetailKey);
+        if (entry) updatePriceHistoryForEntry(entry);
+        saveAll();
+        renderAll();
+        openDetailModal(activeDetailKey);
+        showToast('Record recalculé depuis les offres actives');
+      });
+
       const resSearch = document.getElementById('filter-reserve-search');
       const resClear = document.getElementById('filter-reserve-clear');
       const resAisle = document.getElementById('filter-reserve-aisle');
@@ -1806,7 +1891,6 @@
         renderReserve();
       });
 
-      // Étape 6 : Filtres de recherche et rayon (Inventaire)
       const invSearch = document.getElementById('filter-inv-search');
       const invClear = document.getElementById('filter-inv-clear');
       const invAisle = document.getElementById('filter-inv-aisle');
@@ -2092,6 +2176,7 @@
         const entry = getCatalogEntry(activeDetailKey);
         if (!entry) return;
         entry.baseUnit = e.target.value;
+        updatePriceHistoryForEntry(entry);
         saveAll(); renderAll(); openDetailModal(activeDetailKey);
       });
 
@@ -2114,6 +2199,7 @@
         if (existingIdx >= 0) entry.offers[existingIdx] = newOffer;
         else entry.offers.push(newOffer);
 
+        updatePriceHistoryForEntry(entry);
         saveAll(); renderAll(); openDetailModal(activeDetailKey);
         document.getElementById('offer-format').value = '';
         document.getElementById('offer-size').value = '';
@@ -2146,6 +2232,7 @@
 
             if (!local) {
               state.catalog.push(remoteItem);
+              updatePriceHistoryForEntry(remoteItem);
               updatedCount++;
             } else {
               const oldBest = getBestOffer(local);
@@ -2156,6 +2243,7 @@
                 else merged.push(ro);
               });
               local.offers = merged;
+              updatePriceHistoryForEntry(local);
               updatedCount++;
 
               const newBest = getBestOffer(local);
@@ -2221,6 +2309,7 @@
             const parsed = JSON.parse(reader.result);
             if (parsed.week && parsed.reserve && parsed.inventory) {
               state = Object.assign(state, parsed);
+              updateAllPriceHistory();
               saveAll(); renderAll(); closeModal('modal-data');
               showToast('Données importées');
             } else {
