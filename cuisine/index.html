@@ -168,7 +168,7 @@
       font-size: 13px;
     }
     .check-label { font-weight: 700; }
-    .check-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+    .check-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; word-break: break-word; }
     .badge {
       padding: 4px 9px;
       border-radius: 999px;
@@ -344,7 +344,7 @@
     <section id="panel-book" class="tab-panel active">
       <div class="card">
         <h2>Étape 0 : Fondations en place</h2>
-        <p>Ce tableau vérifie que ton appareil est prêt avant d'ajouter tes recettes et ton Worker.</p>
+        <p>Ce tableau vérifie que ton appareil et ton Worker Cloudflare sont prêts avant de passer à l'Étape 1.</p>
 
         <ul class="check-list">
           <li class="check-item">
@@ -371,9 +371,9 @@
           <li class="check-item">
             <div>
               <span class="check-label">Worker Cloudflare (ecopanier-sync)</span>
-              <span id="diag-worker-sub" class="check-sub">Sera branché au Pas 5</span>
+              <span id="diag-worker-sub" class="check-sub">Test de connexion en cours…</span>
             </div>
-            <span id="diag-worker-badge" class="badge warn">Pas 5</span>
+            <span id="diag-worker-badge" class="badge warn">En cours</span>
           </li>
         </ul>
 
@@ -463,11 +463,11 @@
 
       <div class="field">
         <label for="input-worker-url">Adresse du Worker Cloudflare (ecopanier-sync)</label>
-        <input id="input-worker-url" type="url" placeholder="https://ecopanier-sync.marclouisseize.workers.dev" />
+        <input id="input-worker-url" type="url" placeholder="https://ecopanier-sync.ton-compte.workers.dev" />
       </div>
 
       <div class="btn-row" style="margin-bottom: 14px;">
-        <button type="button" id="btn-save-settings" class="btn primary">Enregistrer l'adresse</button>
+        <button type="button" id="btn-save-settings" class="btn primary">Enregistrer et tester</button>
       </div>
 
       <hr style="border: 0; border-top: 1px solid var(--border); margin: 14px 0;" />
@@ -502,6 +502,13 @@
         const el = document.getElementById(id);
         el.textContent = text;
         el.classList.add('visible');
+      }
+
+      function normalizeWorkerUrl(raw) {
+        return String(raw || DEFAULT_WORKER_URL)
+          .trim()
+          .replace(/\/health\/?$/i, '')
+          .replace(/\/+$/, '');
       }
 
       function updateNetworkLabel() {
@@ -556,9 +563,60 @@
         }
       }
 
+      // Vérifie le Worker Cloudflare via /health
+      async function checkWorkerHealth(rawUrl) {
+        const base = normalizeWorkerUrl(rawUrl);
+        if (!navigator.onLine) {
+          document.getElementById('diag-worker-sub').textContent = `${base} (mode avion)`;
+          setBadge('diag-worker-badge', 'Hors ligne', 'warn');
+          return false;
+        }
+
+        setBadge('diag-worker-badge', 'Test…', 'warn');
+        document.getElementById('diag-worker-sub').textContent = `Connexion à ${base}…`;
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+
+        try {
+          const res = await fetch(`${base}/health`, {
+            cache: 'no-store',
+            signal: controller.signal
+          });
+          if (!res.ok) {
+            document.getElementById('diag-worker-sub').textContent = `Réponse serveur ${res.status} — vérifie l'adresse dans ⚙️`;
+            setBadge('diag-worker-badge', 'Erreur', 'err');
+            return false;
+          }
+
+          const data = await res.json();
+          if (data && data.ok && data.githubReady) {
+            const aiNote = data.aiKeyConfigured ? 'IA prête' : 'IA à l’Étape 1';
+            document.getElementById('diag-worker-sub').textContent =
+              `v${data.version || '?'} · GitHub prêt · ${aiNote}`;
+            setBadge('diag-worker-badge', 'Actif', 'ok');
+            return true;
+          }
+
+          document.getElementById('diag-worker-sub').textContent =
+            'Worker joint, mais GitHub non détecté (vérifie les variables Cloudflare)';
+          setBadge('diag-worker-badge', 'À vérifier', 'warn');
+          return false;
+        } catch (err) {
+          document.getElementById('diag-worker-sub').textContent =
+            `Impossible de joindre ${base} — clique ⚙️ pour mettre ta vraie adresse`;
+          setBadge('diag-worker-badge', 'À vérifier', 'warn');
+          return false;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function runDiagnostics() {
         updateNetworkLabel();
         checkEcoPanierBridge();
+
+        let workerUrl = DEFAULT_WORKER_URL;
 
         // 1. IndexedDB
         try {
@@ -568,9 +626,10 @@
             `${stats.recipes} recette(s) · ${stats.versions} version(s) · ${stats.dictionary} ingrédient(s)`;
           setBadge('diag-db-badge', 'Actif', 'ok');
 
-          const savedUrl = await window.CuisineDB.getSetting('workerUrl', DEFAULT_WORKER_URL);
-          document.getElementById('input-worker-url').value = savedUrl;
-          document.getElementById('diag-worker-sub').textContent = savedUrl;
+          workerUrl = normalizeWorkerUrl(
+            await window.CuisineDB.getSetting('workerUrl', DEFAULT_WORKER_URL)
+          );
+          document.getElementById('input-worker-url').value = workerUrl;
         } catch (err) {
           document.getElementById('diag-db-sub').textContent = err.message || 'Erreur IndexedDB';
           setBadge('diag-db-badge', 'Erreur', 'err');
@@ -595,6 +654,9 @@
           document.getElementById('diag-sw-sub').textContent = 'Non supporté sur ce navigateur';
           setBadge('diag-sw-badge', 'Inactif', 'warn');
         }
+
+        // 3. Worker Cloudflare (/health)
+        await checkWorkerHealth(workerUrl);
       }
 
       // Test non destructif : vérifie l'écriture + la règle "transcrite intouchable"
@@ -623,7 +685,6 @@
             protectionOk = true;
           }
 
-          // Nettoyage de la fiche de test
           await window.CuisineDB.softDelete('versions', testId);
           await runDiagnostics();
 
@@ -667,11 +728,17 @@
       document.getElementById('btn-refresh-diag').addEventListener('click', runDiagnostics);
 
       document.getElementById('btn-save-settings').addEventListener('click', async () => {
-        const val = document.getElementById('input-worker-url').value.trim();
-        if (!val) return;
-        await window.CuisineDB.setSetting('workerUrl', val);
-        document.getElementById('diag-worker-sub').textContent = val;
-        showNote('settings-message', '✅ Adresse du Worker enregistrée.');
+        const cleanUrl = normalizeWorkerUrl(document.getElementById('input-worker-url').value);
+        if (!cleanUrl) return;
+        document.getElementById('input-worker-url').value = cleanUrl;
+        await window.CuisineDB.setSetting('workerUrl', cleanUrl);
+        const ok = await checkWorkerHealth(cleanUrl);
+        showNote(
+          'settings-message',
+          ok
+            ? '✅ Adresse enregistrée et Worker Cloudflare connecté !'
+            : '⚠️ Adresse enregistrée, mais le Worker ne répond pas encore. Vérifie l’URL exacte.'
+        );
       });
 
       document.getElementById('btn-export-json').addEventListener('click', async () => {
@@ -701,8 +768,14 @@
         e.target.value = '';
       });
 
-      window.addEventListener('online', updateNetworkLabel);
-      window.addEventListener('offline', updateNetworkLabel);
+      window.addEventListener('online', () => {
+        updateNetworkLabel();
+        runDiagnostics();
+      });
+      window.addEventListener('offline', () => {
+        updateNetworkLabel();
+        checkWorkerHealth(document.getElementById('input-worker-url').value);
+      });
 
       runDiagnostics();
     })();
