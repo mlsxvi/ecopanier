@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:37:12.650516+00:00",
+  "updatedAt": "2026-12-22T03:38:24.556081+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 14,
   "notFoundProducts": [
@@ -1221,6 +1221,24 @@
           "onSale": true,
           "validTo": "2026-12-25T04:59:59+00:00",
           "title": "Assouplissant textile liquide 1,36 L ou paq. de 80 feuilles assouplissantes Fleecy"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "liquide_a_vaisselle",
+      "name": "liquide à vaisselle",
+      "family": "liquide_a_vaisselle",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.5,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "DÉTERGENT À VAISSELLE LIQUIDE PALMOLIVE | DISHWASHING LIQUID, 591/828 ML"
         }
       ],
       "notFound": false
