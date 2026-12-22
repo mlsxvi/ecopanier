@@ -726,8 +726,8 @@
     "rejectedOffers": {
       "beurre": []
     },
-    "groupMode": "aisle",
+    "groupMode": "store",
     "customAisles": {},
-    "stateUpdatedAt": 1797948104718
+    "stateUpdatedAt": 1797948117840
   }
 }
