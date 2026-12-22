@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:38:56.483620+00:00",
+  "updatedAt": "2026-12-22T03:40:25.264537+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 14,
   "notFoundProducts": [
@@ -1239,6 +1239,24 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "DÉTERGENT À VAISSELLE LIQUIDE PALMOLIVE | DISHWASHING LIQUID, 591/828 ML"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "filet_de_porc",
+      "name": "Filet de porc",
+      "family": "filet_de_porc",
+      "baseUnit": "g",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 3.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "FILETS DE PORC FRAIS | FRESH PORK TENDERLOINS, ECONOMIC PACK"
         }
       ],
       "notFound": false
