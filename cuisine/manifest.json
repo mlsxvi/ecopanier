@@ -1,0 +1,19 @@
+{
+  "name": "Cuisine Intelligente",
+  "short_name": "Cuisine",
+  "description": "Livre de recettes logique, planification et cuisson mains libres relié à ÉcoPanier Familial",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#ea580c",
+  "lang": "fr-CA",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ea580c'/%3E%3Cpath d='M32 64h36v8H32zm4-4c-6 0-11-4.5-11-10.5 0-5.2 3.8-9.5 8.8-10.3C35.6 31.6 42.2 26 50 26s14.4 5.6 16.2 13.2c5 .8 8.8 5.1 8.8 10.3 0 6-5 10.5-11 10.5H36z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
