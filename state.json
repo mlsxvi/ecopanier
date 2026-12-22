@@ -262,15 +262,6 @@
       "purchased": true
     },
     {
-      "id": "wk_1797854571822_tts42",
-      "name": "Dentifrice",
-      "normalizedKey": "dentifrice",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1797856260677_9cg9b",
       "name": "Papier mouchoir",
       "normalizedKey": "papier_mouchoir",
@@ -764,6 +755,6 @@
     },
     "groupMode": "aisle",
     "customAisles": {},
-    "stateUpdatedAt": 1797948052417
+    "stateUpdatedAt": 1797948062371
   }
 }
