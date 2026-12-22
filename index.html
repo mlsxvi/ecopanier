@@ -143,9 +143,18 @@
 
       <!-- Shopping List -->
       <div class="space-y-2">
-        <div class="flex items-center justify-between px-1">
-          <h2 class="text-sm font-bold text-gray-900">Liste d'achats</h2>
-          <span class="text-[11px] text-gray-500">Cochez pour transférer vers Inventaire</span>
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div>
+            <h2 class="text-sm font-bold text-gray-900">Liste d'achats</h2>
+            <span class="text-[11px] text-gray-500">Cochez pour transférer vers Inventaire</span>
+          </div>
+          <button id="btn-search-all-prices" type="button"
+            class="px-3 py-1.5 rounded-xl bg-green-600 text-white text-xs font-bold shrink-0 hover:bg-green-700 active:scale-95 transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+            <span>Rechercher tous les prix</span>
+          </button>
         </div>
         <div id="week-list" class="space-y-2"></div>
       </div>
@@ -432,6 +441,7 @@
     let toastTimer = null;
     let cloudSaveTimer = null;
     let isPullingCloud = false;
+    let isSearchingAll = false;
 
     function uid(prefix = 'id') {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
@@ -516,7 +526,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function saveAll(skipCloud = false) {
@@ -747,10 +757,10 @@
       return null;
     }
 
-    async function notifyWorkerAddProduct(name, key) {
-      if (!WORKER_URL) return;
+    async function notifyWorkerAddProduct(name, key, silent = false) {
+      if (!WORKER_URL) return false;
       const cleanName = String(name || '').trim();
-      if (!cleanName) return;
+      if (!cleanName) return false;
       const baseUnit = inferBaseUnit(cleanName);
       const family = inferFamily(cleanName);
       try {
@@ -767,18 +777,23 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok !== false) {
-          showToast(`Recherche circulaire lancée pour ${cleanName}…`);
-          setTimeout(() => {
-            if (typeof window._loadRemotePrices === 'function') window._loadRemotePrices(false);
-          }, 75000);
+          if (!silent) {
+            showToast(`Recherche circulaire lancée pour ${cleanName}…`);
+            setTimeout(() => {
+              if (typeof window._loadRemotePrices === 'function') window._loadRemotePrices(false);
+            }, 75000);
+          }
+          return true;
         } else {
           const msg = data.error || `HTTP ${res.status}`;
           console.warn('Erreur Worker (ajout produit) :', msg);
-          showToast(`Erreur recherche (${cleanName}) : ${msg}`);
+          if (!silent) showToast(`Erreur recherche (${cleanName}) : ${msg}`);
+          return false;
         }
       } catch (err) {
         console.warn('Worker non joignable :', err);
-        showToast(`Worker inaccessible pour ${cleanName}`);
+        if (!silent) showToast(`Worker inaccessible pour ${cleanName}`);
+        return false;
       }
     }
 
@@ -970,6 +985,63 @@
       }
       saveAll();
       renderAll();
+    }
+
+    // ==================== SEARCH ALL PRICES (ÉTAPE 2) ====================
+    async function searchAllWeekPrices() {
+      if (isSearchingAll) return;
+      const activeItems = state.week.filter(i => !i.purchased);
+      if (!activeItems.length) {
+        showToast('Votre liste d\'achats est vide.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-search-all-prices');
+      const originalHtml = btn.innerHTML;
+      isSearchingAll = true;
+      btn.disabled = true;
+      btn.classList.add('opacity-70', 'cursor-wait');
+
+      // Articles sans prix (ou marqués introuvables)
+      const missingItems = activeItems.filter(it => {
+        const entry = getCatalogEntry(it.normalizedKey);
+        return !getBestOffer(entry);
+      });
+
+      try {
+        if (missingItems.length === 0) {
+          btn.querySelector('span').textContent = 'Actualisation…';
+          await window._loadRemotePrices(true);
+          return;
+        }
+
+        btn.querySelector('span').textContent = `Recherche (0/${missingItems.length})…`;
+        let sentCount = 0;
+
+        for (let i = 0; i < missingItems.length; i++) {
+          const it = missingItems[i];
+          const ok = await notifyWorkerAddProduct(it.name, it.normalizedKey, true);
+          if (ok) sentCount++;
+          btn.querySelector('span').textContent = `Recherche (${i + 1}/${missingItems.length})…`;
+          if (i < missingItems.length - 1) {
+            await new Promise(r => setTimeout(r, 800));
+          }
+        }
+
+        if (sentCount > 0) {
+          showToast(`${sentCount} recherche(s) lancée(s) — actualisation dans ~75 s…`);
+          setTimeout(() => {
+            if (typeof window._loadRemotePrices === 'function') window._loadRemotePrices(true);
+          }, 75000);
+        } else {
+          showToast('Impossible de joindre le serveur de recherche.');
+        }
+      } finally {
+        isSearchingAll = false;
+        btn.disabled = false;
+        btn.classList.remove('opacity-70', 'cursor-wait');
+        btn.innerHTML = originalHtml;
+      }
     }
 
     // ==================== RENDERING ====================
@@ -1341,6 +1413,9 @@
       document.getElementById('opt-min-save').addEventListener('change', (e) => {
         state.settings.minSave = Number(e.target.value); saveAll(); renderWeek();
       });
+
+      // Bouton "Rechercher tous les prix" (Étape 2)
+      document.getElementById('btn-search-all-prices').addEventListener('click', searchAllWeekPrices);
 
       document.querySelectorAll('[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
