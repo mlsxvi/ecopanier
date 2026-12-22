@@ -1,5 +1,5 @@
-/* Cuisine Intelligente — Service Worker v4 (Network-First dans /cuisine/) */
-const CACHE_NAME = 'cuisine-intelligente-v4';
+/* Cuisine Intelligente — Service Worker v5 (Network-First dans /cuisine/) */
+const CACHE_NAME = 'cuisine-intelligente-v5';
 
 const CORE_ASSETS = [
   './',
@@ -46,12 +46,12 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Ne jamais intercepter ÉcoPanier (hors /cuisine/) ni le Worker Cloudflare
+  // Ignore ÉcoPanier (hors /cuisine/) et le Worker Cloudflare
   if (!req.url.startsWith(self.registration.scope)) return;
 
   const isNavigation = req.mode === 'navigate';
 
-  // Network-First : toujours la version la plus récente en ligne, cache garanti hors ligne
+  // Network-First : prend la nouvelle version en ligne, garde le cache hors ligne
   event.respondWith(
     fetch(req, { cache: 'no-store' })
       .then((res) => {
