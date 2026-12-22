@@ -142,7 +142,7 @@
       </div>
 
       <!-- Shopping List -->
-      <div class="space-y-2">
+      <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2 px-1">
           <div>
             <h2 class="text-sm font-bold text-gray-900">Liste d'achats</h2>
@@ -156,7 +156,21 @@
             <span>Rechercher tous les prix</span>
           </button>
         </div>
-        <div id="week-list" class="space-y-2"></div>
+
+        <!-- Étape 5 : Sélecteur de regroupement (Par rayon / Par magasin) -->
+        <div class="flex items-center justify-between gap-2 px-1">
+          <span class="text-[11px] font-semibold text-gray-500">Regrouper :</span>
+          <div class="inline-flex rounded-xl bg-gray-200/80 p-0.5 text-xs font-bold">
+            <button id="btn-group-aisle" type="button" class="px-3 py-1 rounded-lg transition bg-white text-green-700 shadow-sm">
+              Par rayon
+            </button>
+            <button id="btn-group-store" type="button" class="px-3 py-1 rounded-lg transition text-gray-600 hover:text-gray-900">
+              Par magasin
+            </button>
+          </div>
+        </div>
+
+        <div id="week-list" class="space-y-3"></div>
       </div>
     </section>
 
@@ -353,6 +367,22 @@
         </div>
         <button type="button" data-close="modal-detail" class="p-1 text-gray-400 hover:text-gray-700 text-xl leading-none">&times;</button>
       </div>
+
+      <!-- Étape 5 : Choix manuel du rayon d'épicerie -->
+      <div class="flex items-center justify-between gap-2 rounded-xl bg-gray-50 border border-gray-200 px-3 py-2 text-xs">
+        <label for="detail-aisle" class="font-semibold text-gray-700 shrink-0">Rayon d'épicerie :</label>
+        <select id="detail-aisle" class="rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs font-semibold text-gray-800 max-w-[65%]">
+          <option value="fruits_legumes">🥬 Fruits et légumes</option>
+          <option value="boulangerie">🥖 Boulangerie</option>
+          <option value="boucherie">🥩 Boucherie / Charcuterie</option>
+          <option value="produits_laitiers">🥛 Produits laitiers / Œufs</option>
+          <option value="epicerie">🛒 Épicerie / Garde-manger</option>
+          <option value="surgeles">❄️ Surgelés</option>
+          <option value="menager">🧻 Produits ménagers / Hygiène</option>
+          <option value="autres">📦 Autres</option>
+        </select>
+      </div>
+
       <div id="detail-alt-brand-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-xs text-amber-800"></div>
       <div id="detail-offers-header" class="flex items-center justify-between gap-2">
         <span class="text-xs font-bold text-gray-700">Offres disponibles</span>
@@ -429,13 +459,26 @@
       settings: 'ecopanier_settings_v1'
     };
 
+    // Étape 5 : Ordre traditionnel d'une épicerie au Québec
+    const AISLES = [
+      { id: 'fruits_legumes', label: 'Fruits et légumes', icon: '🥬' },
+      { id: 'boulangerie', label: 'Boulangerie', icon: '🥖' },
+      { id: 'boucherie', label: 'Boucherie / Charcuterie', icon: '🥩' },
+      { id: 'produits_laitiers', label: 'Produits laitiers / Œufs', icon: '🥛' },
+      { id: 'epicerie', label: 'Épicerie / Garde-manger', icon: '🛒' },
+      { id: 'surgeles', label: 'Surgelés', icon: '❄️' },
+      { id: 'menager', label: 'Produits ménagers / Hygiène', icon: '🧻' },
+      { id: 'autres', label: 'Autres', icon: '📦' }
+    ];
+    const AISLE_ORDER = AISLES.reduce((acc, a, i) => { acc[a.id] = i; return acc; }, {});
+
     let state = {
       week: [],
       reserve: [],
       inventory: [],
       catalog: [],
       alerts: [],
-      settings: { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {} }
+      settings: { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {} }
     };
 
     let activeDetailKey = null;
@@ -457,6 +500,20 @@
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]+/g, '_')
         .replace(/^_+|_+$/g, '');
+    }
+
+    function inferAisle(name, key = null) {
+      const k = key || normalizeKey(name);
+      if (state.settings?.customAisles?.[k]) return state.settings.customAisles[k];
+      const text = normalizeKey(name);
+      if (/(surgele|congele|creme_glacee|pizza_congelee|frite_congelee|legumes_surgeles|fruits_surgeles)/.test(text)) return 'surgeles';
+      if (/(papier_toilette|papier_hygienique|essuie_tout|detergent|lessive|savon|shampoing|dentifrice|deodorant|mouchoir|sac_poubelle|javel|nettoyant|vaisselle|eponge|assouplisseur)/.test(text)) return 'menager';
+      if (/(pomme|banane|orange|fraise|bleuet|framboise|raisin|citron|lime|avocat|tomate|carotte|oignon|patate|pomme_de_terre|brocoli|chou|salade|laitue|epinard|concombre|poivron|celeri|ail|champignon|courgette|poire|ananas|melon|mangue|kiwi|peche|prune|herbe|coriandre|persil|basilic)/.test(text)) return 'fruits_legumes';
+      if (/(pain|bagel|muffin|croissant|baguette|tortilla|pita|brioche|pain_tranche|bun|hamburger|hot_dog|gateau|tarte|patisserie)/.test(text)) return 'boulangerie';
+      if (/(poulet|boeuf|porc|veau|agneau|jambon|bacon|saucisse|steack|steak|dinde|saumon|poisson|crevette|thon_frais|charcuterie|salami|pepperoni|bologne|hache)/.test(text)) return 'boucherie';
+      if (/(lait|beurre|fromage|yogourt|creme|oeuf|margarine|kefir|ricotta|mozzarella|cheddar|parmesan|feta|tofu)/.test(text)) return 'produits_laitiers';
+      if (/(cafe|the|pates|spaghetti|penne|macaroni|riz|farine|sucre|sel|poivre|huile|vinaigre|sauce|ketchup|moutarde|mayo|conserve|soupe|bouillon|cereale|avoine|granola|biscuit|craquelin|chips|noix|chocolat|confiture|beurre_d_arachide|miel|sirop|jus|eau|boisson|epice|levure)/.test(text)) return 'epicerie';
+      return 'autres';
     }
 
     function offerSignature(o) {
@@ -594,6 +651,8 @@
               maxStores: state.settings.maxStores || 2,
               minSave: state.settings.minSave ?? 5,
               rejectedOffers: state.settings.rejectedOffers || {},
+              groupMode: state.settings.groupMode || 'aisle',
+              customAisles: state.settings.customAisles || {},
               stateUpdatedAt: state.settings.stateUpdatedAt || Date.now()
             }
           }
@@ -638,6 +697,8 @@
               state.settings.maxStores = remote.settings.maxStores ?? state.settings.maxStores;
               state.settings.minSave = remote.settings.minSave ?? state.settings.minSave;
               if (remote.settings.rejectedOffers) state.settings.rejectedOffers = remote.settings.rejectedOffers;
+              if (remote.settings.groupMode) state.settings.groupMode = remote.settings.groupMode;
+              if (remote.settings.customAisles) state.settings.customAisles = remote.settings.customAisles;
               state.settings.stateUpdatedAt = remoteTs;
             }
             saveAll(true);
@@ -740,7 +801,7 @@
         { id: uid('alt'), type: 'brand', title: 'Autre marque de café moulu', message: 'Café moulu Lavazza en vente chez Maxi (7,49 $ / 340 g) vs Starbucks (10,97 $).', date: new Date().toLocaleDateString('fr-CA') }
       ];
 
-      state.settings = { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, stateUpdatedAt: 0 };
+      state.settings = { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {}, stateUpdatedAt: 0 };
       saveAll(true);
     }
 
@@ -761,8 +822,10 @@
         state.inventory = i ? JSON.parse(i) : [];
         state.catalog = c ? JSON.parse(c) : [];
         state.alerts = a ? JSON.parse(a) : [];
-        state.settings = s ? Object.assign({ maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {} }, JSON.parse(s)) : { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {} };
+        state.settings = s ? Object.assign({ maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {} }, JSON.parse(s)) : { maxStores: 2, minSave: 5, lastSync: null, rejectedOffers: {}, groupMode: 'aisle', customAisles: {} };
         if (!state.settings.rejectedOffers) state.settings.rejectedOffers = {};
+        if (!state.settings.groupMode) state.settings.groupMode = 'aisle';
+        if (!state.settings.customAisles) state.settings.customAisles = {};
       } catch (err) {
         seedInitialData();
       }
@@ -859,7 +922,6 @@
       return entry;
     }
 
-    // Étape 4 : Exclut automatiquement les offres passées/refusées
     function getBestOffer(entry, storeFilter = null) {
       if (!entry || !entry.offers || !entry.offers.length) return null;
       const nonRejected = entry.offers.filter(o => !isOfferRejected(entry.key, o));
@@ -875,7 +937,6 @@
       return best;
     }
 
-    // Étape 3 : Récupérer le prix régulier de référence (sans nom de bannière) pour Liste produits
     function getRegularPriceOffer(entry) {
       if (!entry || !entry.offers || !entry.offers.length) return null;
       const nonRejected = entry.offers.filter(o => !isOfferRejected(entry.key, o));
@@ -922,7 +983,7 @@
     function computeBasketComparison() {
       const items = state.week.filter(i => !i.purchased);
       const stores = getAllStores();
-      if (!items.length) return { single: null, combo: null, count: 0 };
+      if (!items.length) return { single: null, combo: null, count: 0, itemAssignments: {} };
 
       let bestSingle = null;
       for (const store of stores) {
@@ -962,6 +1023,7 @@
       for (const sub of subsets) {
         let total = 0;
         const byStore = {};
+        const assignments = {};
         for (const it of items) {
           const entry = getCatalogEntry(it.normalizedKey);
           let chosen = null;
@@ -974,21 +1036,35 @@
           if (chosen) {
             const cost = chosen.price * (it.qty || 1);
             total += cost;
+            assignments[it.id] = chosen;
             if (!byStore[chosen.store]) byStore[chosen.store] = { items: 0, total: 0 };
             byStore[chosen.store].items += (it.qty || 1);
             byStore[chosen.store].total += cost;
           }
         }
         if (!bestCombo || total < bestCombo.total) {
-          bestCombo = { stores: sub, total, byStore };
+          bestCombo = { stores: sub, total, byStore, assignments };
         }
       }
 
       const rawSavings = (bestSingle && bestCombo) ? (bestSingle.total - bestCombo.total) : 0;
       const useSingle = rawSavings < minSave && bestSingle;
+
+      let finalAssignments = {};
+      if (useSingle) {
+        for (const it of items) {
+          const entry = getCatalogEntry(it.normalizedKey);
+          const chosen = getBestOffer(entry, bestSingle.store) || getBestOffer(entry);
+          if (chosen) finalAssignments[it.id] = chosen;
+        }
+      } else if (bestCombo && bestCombo.assignments) {
+        finalAssignments = bestCombo.assignments;
+      }
+
       return {
         count: items.length,
         single: bestSingle,
+        itemAssignments: finalAssignments,
         combo: useSingle
           ? { stores: [bestSingle.store], total: bestSingle.total, byStore: { [bestSingle.store]: { items: items.reduce((a, b) => a + (b.qty || 1), 0), total: bestSingle.total } }, savings: 0, fallbackToSingle: true }
           : { ...bestCombo, savings: Math.max(0, rawSavings), fallbackToSingle: false }
@@ -1041,7 +1117,6 @@
       renderAll();
     }
 
-    // ==================== SEARCH ALL PRICES (ÉTAPE 2) ====================
     async function searchAllWeekPrices() {
       if (isSearchingAll) return;
       const activeItems = state.week.filter(i => !i.purchased);
@@ -1097,8 +1172,74 @@
       }
     }
 
+    function updateGroupModeUI() {
+      const mode = state.settings.groupMode || 'aisle';
+      const btnAisle = document.getElementById('btn-group-aisle');
+      const btnStore = document.getElementById('btn-group-store');
+      if (!btnAisle || !btnStore) return;
+      if (mode === 'store') {
+        btnStore.className = 'px-3 py-1 rounded-lg transition bg-white text-green-700 shadow-sm';
+        btnAisle.className = 'px-3 py-1 rounded-lg transition text-gray-600 hover:text-gray-900';
+      } else {
+        btnAisle.className = 'px-3 py-1 rounded-lg transition bg-white text-green-700 shadow-sm';
+        btnStore.className = 'px-3 py-1 rounded-lg transition text-gray-600 hover:text-gray-900';
+      }
+    }
+
+    function buildWeekCard(it, bestOfferOverride = null, showAisleBadge = false) {
+      const entry = getCatalogEntry(it.normalizedKey);
+      const best = bestOfferOverride || getBestOffer(entry);
+      const alt = getAlternativeBrandSale(entry);
+      const aisleId = inferAisle(it.name, it.normalizedKey);
+      const aisleObj = AISLES.find(a => a.id === aisleId) || AISLES[AISLES.length - 1];
+
+      const sourceBadgeMap = {
+        iphone: 'bg-blue-50 text-blue-700 border-blue-200',
+        reserve: 'bg-purple-50 text-purple-700 border-purple-200',
+        restock: 'bg-amber-50 text-amber-800 border-amber-200',
+        recipe: 'bg-pink-50 text-pink-700 border-pink-200',
+        manual: 'bg-gray-100 text-gray-600 border-gray-200'
+      };
+      const sBadge = sourceBadgeMap[it.source] || sourceBadgeMap.manual;
+
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-2xl p-3 shadow-sm border border-gray-200 flex items-start gap-3';
+      card.innerHTML = `
+        <button type="button" data-action="buy-week" data-id="${it.id}" title="Marquer comme acheté"
+          class="mt-0.5 w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 hover:border-green-500 hover:bg-green-50 active:scale-95 transition">
+        </button>
+        <div class="flex-1 min-w-0 cursor-pointer" data-action="detail" data-key="${it.normalizedKey}">
+          <div class="flex items-center flex-wrap gap-1.5">
+            <span class="font-bold text-sm text-gray-900 truncate">${it.name}</span>
+            <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-800">x${it.qty || 1}</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full border ${sBadge}">${it.sourceLabel || 'Manuel'}</span>
+            ${showAisleBadge ? `<span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-gray-50 text-gray-600 border border-gray-200">${aisleObj.icon} ${aisleObj.label}</span>` : ''}
+          </div>
+          ${best ? `
+            <div class="mt-1 flex items-center flex-wrap gap-1.5 text-xs">
+              <span class="font-semibold text-gray-800">${best.store} · ${best.format}</span>
+              <span class="font-bold text-gray-900">${formatCAD(best.price * (it.qty || 1))}</span>
+              <span class="text-gray-500">(${formatCAD(best.unitPrice)} / ${formatUnitLabel(best.baseUnit)})</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${best.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}">${best.onSale ? 'En vente' : 'Prix régulier'}</span>
+            </div>
+            ${best.title ? `<p class="mt-0.5 text-[11px] font-medium text-green-700 truncate">🏷️ ${best.title}</p>` : ''}
+          ` : entry && entry.notFound
+            ? `<p class="mt-1 text-xs text-red-600 font-semibold">⚠️ ${entry.statusMessage || "Produit introuvable (vérifiez l'orthographe)"} · touchez pour relancer</p>`
+            : `<p class="mt-1 text-xs text-amber-700 font-medium">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
+          ${alt ? `
+            <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium">
+              💡 Autre marque en vente : <strong>${alt.product.name}</strong> (${alt.offer.store} · ${formatCAD(alt.offer.price)} / ${alt.offer.format})
+            </div>
+          ` : ''}
+        </div>
+        <button type="button" data-action="del-week" data-id="${it.id}" class="p-1 text-gray-300 hover:text-red-500 text-lg leading-none" title="Retirer">&times;</button>
+      `;
+      return card;
+    }
+
     // ==================== RENDERING ====================
     function renderAll() {
+      updateGroupModeUI();
       renderWeek();
       renderReserve();
       renderInventory();
@@ -1136,52 +1277,74 @@
         return;
       }
 
-      for (const it of activeItems) {
-        const entry = getCatalogEntry(it.normalizedKey);
-        const best = getBestOffer(entry);
-        const alt = getAlternativeBrandSale(entry);
+      const mode = state.settings.groupMode || 'aisle';
 
-        const sourceBadgeMap = {
-          iphone: 'bg-blue-50 text-blue-700 border-blue-200',
-          reserve: 'bg-purple-50 text-purple-700 border-purple-200',
-          restock: 'bg-amber-50 text-amber-800 border-amber-200',
-          recipe: 'bg-pink-50 text-pink-700 border-pink-200',
-          manual: 'bg-gray-100 text-gray-600 border-gray-200'
-        };
-        const sBadge = sourceBadgeMap[it.source] || sourceBadgeMap.manual;
+      if (mode === 'store') {
+        const groups = {};
+        for (const it of activeItems) {
+          const assigned = comp.itemAssignments[it.id] || getBestOffer(getCatalogEntry(it.normalizedKey));
+          const storeKey = assigned ? assigned.store : 'Prix à confirmer / Autres';
+          if (!groups[storeKey]) groups[storeKey] = { items: [], subtotal: 0, isUnknown: !assigned };
+          groups[storeKey].items.push({ it, offer: assigned });
+          if (assigned) groups[storeKey].subtotal += assigned.price * (it.qty || 1);
+        }
 
-        const card = document.createElement('div');
-        card.className = 'bg-white rounded-2xl p-3 shadow-sm border border-gray-200 flex items-start gap-3';
-        card.innerHTML = `
-          <button type="button" data-action="buy-week" data-id="${it.id}" title="Marquer comme acheté"
-            class="mt-0.5 w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center shrink-0 hover:border-green-500 hover:bg-green-50 active:scale-95 transition">
-          </button>
-          <div class="flex-1 min-w-0 cursor-pointer" data-action="detail" data-key="${it.normalizedKey}">
-            <div class="flex items-center flex-wrap gap-1.5">
-              <span class="font-bold text-sm text-gray-900 truncate">${it.name}</span>
-              <span class="text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-800">x${it.qty || 1}</span>
-              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full border ${sBadge}">${it.sourceLabel || 'Manuel'}</span>
+        const sortedStores = Object.keys(groups).sort((a, b) => {
+          if (groups[a].isUnknown) return 1;
+          if (groups[b].isUnknown) return -1;
+          return a.localeCompare(b, 'fr');
+        });
+
+        for (const storeName of sortedStores) {
+          const g = groups[storeName];
+          g.items.sort((a, b) => {
+            const ao = AISLE_ORDER[inferAisle(a.it.name, a.it.normalizedKey)] ?? 99;
+            const bo = AISLE_ORDER[inferAisle(b.it.name, b.it.normalizedKey)] ?? 99;
+            return ao - bo;
+          });
+
+          const section = document.createElement('div');
+          section.className = 'space-y-2';
+          section.innerHTML = `
+            <div class="flex items-center justify-between px-2 py-1 rounded-xl ${g.isUnknown ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-green-50 text-green-900 border border-green-200'}">
+              <span class="text-xs font-extrabold">${g.isUnknown ? '⏳' : '🏪'} ${storeName} <span class="font-normal opacity-75">(${g.items.length})</span></span>
+              ${!g.isUnknown ? `<span class="text-xs font-extrabold">${formatCAD(g.subtotal)}</span>` : ''}
             </div>
-            ${best ? `
-              <div class="mt-1 flex items-center flex-wrap gap-1.5 text-xs">
-                <span class="font-semibold text-gray-800">${best.store} · ${best.format}</span>
-                <span class="font-bold text-gray-900">${formatCAD(best.price * (it.qty || 1))}</span>
-                <span class="text-gray-500">(${formatCAD(best.unitPrice)} / ${formatUnitLabel(best.baseUnit)})</span>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${best.onSale ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}">${best.onSale ? 'En vente' : 'Prix régulier'}</span>
-              </div>
-              ${best.title ? `<p class="mt-0.5 text-[11px] font-medium text-green-700 truncate">🏷️ ${best.title}</p>` : ''}
-            ` : entry && entry.notFound
-              ? `<p class="mt-1 text-xs text-red-600 font-semibold">⚠️ ${entry.statusMessage || "Produit introuvable (vérifiez l'orthographe)"} · touchez pour relancer</p>`
-              : `<p class="mt-1 text-xs text-amber-700 font-medium">Recherche automatique des prix en cours… (touchez pour relancer)</p>`}
-            ${alt ? `
-              <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium">
-                💡 Autre marque en vente : <strong>${alt.product.name}</strong> (${alt.offer.store} · ${formatCAD(alt.offer.price)} / ${alt.offer.format})
-              </div>
-            ` : ''}
-          </div>
-          <button type="button" data-action="del-week" data-id="${it.id}" class="p-1 text-gray-300 hover:text-red-500 text-lg leading-none" title="Retirer">&times;</button>
-        `;
-        list.appendChild(card);
+          `;
+          const inner = document.createElement('div');
+          inner.className = 'space-y-2';
+          g.items.forEach(({ it, offer }) => inner.appendChild(buildWeekCard(it, offer, true)));
+          section.appendChild(inner);
+          list.appendChild(section);
+        }
+      } else {
+        const groups = {};
+        for (const it of activeItems) {
+          const aisleId = inferAisle(it.name, it.normalizedKey);
+          if (!groups[aisleId]) groups[aisleId] = [];
+          groups[aisleId].push(it);
+        }
+
+        for (const aisle of AISLES) {
+          const items = groups[aisle.id];
+          if (!items || !items.length) continue;
+
+          const section = document.createElement('div');
+          section.className = 'space-y-2';
+          section.innerHTML = `
+            <div class="flex items-center justify-between px-2 py-1 rounded-xl bg-gray-200/70 text-gray-800">
+              <span class="text-xs font-extrabold">${aisle.icon} ${aisle.label} <span class="font-normal text-gray-500">(${items.length})</span></span>
+            </div>
+          `;
+          const inner = document.createElement('div');
+          inner.className = 'space-y-2';
+          items.forEach(it => {
+            const assigned = comp.itemAssignments[it.id] || null;
+            inner.appendChild(buildWeekCard(it, assigned, false));
+          });
+          section.appendChild(inner);
+          list.appendChild(section);
+        }
       }
     }
 
@@ -1390,6 +1553,9 @@
       const unitSel = document.getElementById('detail-base-unit');
       if (unitSel) unitSel.value = entry.baseUnit || 'unité';
 
+      const aisleSel = document.getElementById('detail-aisle');
+      if (aisleSel) aisleSel.value = inferAisle(entry.name, entry.key);
+
       const altBox = document.getElementById('detail-alt-brand-box');
       const alt = getAlternativeBrandSale(entry);
       if (alt) {
@@ -1483,6 +1649,28 @@
       });
       document.getElementById('opt-min-save').addEventListener('change', (e) => {
         state.settings.minSave = Number(e.target.value); saveAll(); renderWeek();
+      });
+
+      document.getElementById('btn-group-aisle').addEventListener('click', () => {
+        state.settings.groupMode = 'aisle';
+        saveAll();
+        updateGroupModeUI();
+        renderWeek();
+      });
+      document.getElementById('btn-group-store').addEventListener('click', () => {
+        state.settings.groupMode = 'store';
+        saveAll();
+        updateGroupModeUI();
+        renderWeek();
+      });
+
+      document.getElementById('detail-aisle').addEventListener('change', (e) => {
+        if (!activeDetailKey) return;
+        if (!state.settings.customAisles) state.settings.customAisles = {};
+        state.settings.customAisles[activeDetailKey] = e.target.value;
+        saveAll();
+        renderWeek();
+        showToast('Rayon mis à jour');
       });
 
       document.getElementById('btn-search-all-prices').addEventListener('click', searchAllWeekPrices);
