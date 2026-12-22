@@ -441,6 +441,15 @@
       "query": "Steak",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "saumon_atlantique_conserve",
+      "name": "Saumon atlantique conserve",
+      "family": "saumon_atlantique_conserve",
+      "baseUnit": "unité",
+      "query": "Saumon atlantique conserve",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
