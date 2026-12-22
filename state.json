@@ -721,13 +721,343 @@
     }
   ],
   "settings": {
-    "maxStores": 2,
+    "maxStores": 1,
     "minSave": 3,
     "rejectedOffers": {
       "beurre": []
     },
     "groupMode": "store",
     "customAisles": {},
-    "stateUpdatedAt": 1797948161150
+    "priceHistory": {
+      "lait_2": {
+        "unitPrice": 0.14975000000000002,
+        "store": "IGA",
+        "format": "4 L",
+        "price": 5.99,
+        "baseUnit": "ml",
+        "date": "2026-12-22"
+      },
+      "beurre": {
+        "unitPrice": 0.8788546255506609,
+        "store": "Maxi",
+        "format": "454 g",
+        "price": 3.99,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "cafe_moulu_starbucks": {
+        "unitPrice": 3.2264705882352946,
+        "store": "Walmart",
+        "format": "340 g",
+        "price": 10.97,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "cafe_moulu_lavazza": {
+        "unitPrice": 2.2029411764705884,
+        "store": "Maxi",
+        "format": "340 g",
+        "price": 7.49,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "pates": {
+        "unitPrice": 0.22111111111111112,
+        "store": "Super C",
+        "format": "900 g",
+        "price": 1.99,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "oeufs": {
+        "unitPrice": 0.29388888888888887,
+        "store": "Super C",
+        "format": "18 œufs",
+        "price": 5.29,
+        "baseUnit": "œuf",
+        "date": "2026-12-22"
+      },
+      "papier_toilette": {
+        "unitPrice": 0.5825,
+        "store": "Maxi",
+        "format": "12 rouleaux",
+        "price": 6.99,
+        "baseUnit": "rouleau",
+        "date": "2026-12-22"
+      },
+      "dinde": {
+        "unitPrice": 2.44,
+        "store": "Super C",
+        "format": "1 unité",
+        "price": 2.44,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "poulet": {
+        "unitPrice": 0.37,
+        "store": "Super C",
+        "format": "500 g",
+        "price": 1.85,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "poulet_cuisse": {
+        "unitPrice": 0.37,
+        "store": "Super C",
+        "format": "500 g",
+        "price": 1.85,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "lait_1": {
+        "unitPrice": 0.22742857142857142,
+        "store": "Walmart",
+        "format": "1.75 L",
+        "price": 3.98,
+        "baseUnit": "ml",
+        "date": "2026-12-22"
+      },
+      "spaghetti": {
+        "unitPrice": 0.594,
+        "store": "Super C",
+        "format": "500 g",
+        "price": 2.97,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "noix": {
+        "unitPrice": 1.98,
+        "store": "Walmart",
+        "format": "1 unité",
+        "price": 1.98,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "creton": {
+        "unitPrice": 2.19,
+        "store": "Metro",
+        "format": "1 unité",
+        "price": 2.19,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "jambon": {
+        "unitPrice": 0.598,
+        "store": "Super C",
+        "format": "500 g",
+        "price": 2.99,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "bacon": {
+        "unitPrice": 0.794,
+        "store": "Walmart",
+        "format": "500 g",
+        "price": 3.97,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "fromage_raclette": {
+        "unitPrice": 2,
+        "store": "Super C",
+        "format": "500 g",
+        "price": 10,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "brie": {
+        "unitPrice": 3.5,
+        "store": "Provigo",
+        "format": "1 unité",
+        "price": 3.5,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "nutella": {
+        "unitPrice": 5.96,
+        "store": "Super C",
+        "format": "1 unité",
+        "price": 5.96,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "sirop_d_erable": {
+        "unitPrice": 0.597,
+        "store": "Super C",
+        "format": "1 L",
+        "price": 5.97,
+        "baseUnit": "ml",
+        "date": "2026-12-22"
+      },
+      "bieres": {
+        "unitPrice": 3.99,
+        "store": "Metro",
+        "format": "1 unité",
+        "price": 3.99,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "coca_cola": {
+        "unitPrice": 3.98,
+        "store": "Walmart",
+        "format": "1 unité",
+        "price": 3.98,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "vin_rouge": {
+        "unitPrice": 9.59,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 9.59,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "vin_blanc": {
+        "unitPrice": 9.59,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 9.59,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "papier_essuie_tout": {
+        "unitPrice": 0.466,
+        "store": "Maxi",
+        "format": "15 rouleaus",
+        "price": 6.99,
+        "baseUnit": "rouleau",
+        "date": "2026-12-22"
+      },
+      "dentifrice": {
+        "unitPrice": 3.5,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 3.5,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "papier_mouchoir": {
+        "unitPrice": 5.99,
+        "store": "Provigo",
+        "format": "1 unité",
+        "price": 5.99,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "fromage_cottage": {
+        "unitPrice": 0.8580000000000001,
+        "store": "Metro",
+        "format": "500 g",
+        "price": 4.29,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "camembert": {
+        "unitPrice": 6,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 6,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "boeuf": {
+        "unitPrice": 1.1980000000000002,
+        "store": "IGA",
+        "format": "500 g",
+        "price": 5.99,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "haut_de_cuisse": {
+        "unitPrice": 6.99,
+        "store": "Super C",
+        "format": "1 unité",
+        "price": 6.99,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "broccoli": {
+        "unitPrice": 1.5,
+        "store": "Provigo",
+        "format": "1 unité",
+        "price": 1.5,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "assouplissant": {
+        "unitPrice": 4.5,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 4.5,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "chou_fleur": {
+        "unitPrice": 2.99,
+        "store": "IGA",
+        "format": "1 unité",
+        "price": 2.99,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "liquide_a_vaisselle": {
+        "unitPrice": 2.5,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 2.5,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "filet_de_porc": {
+        "unitPrice": 0.798,
+        "store": "Metro",
+        "format": "500 g",
+        "price": 3.99,
+        "baseUnit": "g",
+        "date": "2026-12-22"
+      },
+      "noix_de_grenoble": {
+        "unitPrice": 6,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 6,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "amandes": {
+        "unitPrice": 5.99,
+        "store": "Metro",
+        "format": "1 unité",
+        "price": 5.99,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "pacanes": {
+        "unitPrice": 13.99,
+        "store": "Metro",
+        "format": "1 unité",
+        "price": 13.99,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "the": {
+        "unitPrice": 1.25,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 1.25,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "detergent": {
+        "unitPrice": 1.98,
+        "store": "Walmart",
+        "format": "1 unité",
+        "price": 1.98,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      }
+    },
+    "stateUpdatedAt": 1797948908004
   }
 }
