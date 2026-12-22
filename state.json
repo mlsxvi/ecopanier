@@ -769,8 +769,8 @@
     "maxStores": 2,
     "minSave": 0,
     "rejectedOffers": {},
-    "groupMode": "store",
+    "groupMode": "aisle",
     "customAisles": {},
-    "stateUpdatedAt": 1797912930760
+    "stateUpdatedAt": 1797912943432
   }
 }
