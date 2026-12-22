@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:49:47.364177+00:00",
+  "updatedAt": "2026-12-22T03:50:21.430726+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 13,
   "notFoundProducts": [
@@ -1367,6 +1367,51 @@
       "offers": [],
       "notFound": true,
       "statusMessage": "Produit introuvable (Tisanes) — vérifiez l'orthographe ou utilisez un nom plus général"
+    },
+    {
+      "key": "detergent",
+      "name": "Détergent",
+      "family": "detergent",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.98,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Détergent à vaisselle Palmolive"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.0,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "DÉTERGENT À LESSIVE LIQUIDE PUREX1, 75-1,94 L, ASSOUPLISSANT TEXTILE LIQUIDE 1,16 L OU FEUILLES 120 UN. SNUGGLE | PUREX LIQUID LAUNDRY DETERGENT, SNUGGLE LIQUID OR SHEETS"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.5,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "DÉTERGENT À VAISSELLE LIQUIDE PALMOLIVE | DISHWASHING LIQUID, 591/828 ML"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 12.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "détergent pour la vaisselle Dawn Ultra | Dawn Ultra dishes detergent"
+        }
+      ],
+      "notFound": false
     }
   ]
 }
