@@ -450,22 +450,22 @@
       .replace(/[«»“”]/g, '')
       .replace(/[’‘]/g, "'");
 
-    s = s.replace(/\b(½|1\/2)\s*(?:c\.\s*à\s*s\.?|c\.\s*à\s*soupe|cuillères?\s*à\s*soupe)\b/gi, 'une demi-cuillère à soupe');
-    s = s.replace(/\b(¼|1\/4)\s*(?:c\.\s*à\s*s\.?|c\.\s*à\s*soupe|cuillères?\s*à\s*soupe)\b/gi, 'un quart de cuillère à soupe');
-    s = s.replace(/\b(¾|3\/4)\s*(?:c\.\s*à\s*s\.?|c\.\s*à\s*soupe|cuillères?\s*à\s*soupe)\b/gi, 'trois quarts de cuillère à soupe');
-    s = s.replace(/\b(\d+)\s*(?:c\.\s*à\s*s\.?|c\.\s*à\s*soupe|cuillères?\s*à\s*soupe)\b/gi, (_, n) =>
+    s = s.replace(/(^|[\s(,])(?:½|1\/2)\s*(?:c\.\s*à\s*s\.?|c\.\s*à\s*soupe|cuillères?\s*à\s*soupe)(?=$|[\s.,;/])/gi, '$1une demi-cuillère à soupe');
+    s = s.replace(/(^|[\s(,])(?:¼|1\/4)\s*(?:c\.\s*à\s*s\.?|c\.\s*à\s*soupe|cuillères?\s*à\s*soupe)(?=$|[\s.,;/])/gi, '$1un quart de cuillère à soupe');
+    s = s.replace(/(^|[\s(,])(?:¾|3\/4)\s*(?:c\.\s*à\s*s\.?|c\.\s*à\s*soupe|cuillères?\s*à\s*soupe)(?=$|[\s.,;/])/gi, '$1trois quarts de cuillère à soupe');
+    s = s.replace(/\b(\d+)\s*(?:c\.\s*à\s*s\.?|c\.\s*à\s*soupe|cuillères?\s*à\s*soupe)(?=$|[\s.,;/])/gi, (_, n) =>
       `${numToFrWord(n, true)} ${Number(n) > 1 ? 'cuillères' : 'cuillère'} à soupe`
     );
-    s = s.replace(/\bc\.\s*à\s*s\.?\b/gi, 'cuillère à soupe');
+    s = s.replace(/\bc\.\s*à\s*s\.?(?=$|[\s.,;/])/gi, 'cuillère à soupe');
 
-    s = s.replace(/\b(½|1\/2)\s*(?:c\.\s*à\s*t\.?|c\.\s*à\s*thé|cuillères?\s*à\s*thé)\b/gi, 'une demi-cuillère à thé');
-    s = s.replace(/\b(¼|1\/4)\s*(?:c\.\s*à\s*t\.?|c\.\s*à\s*thé|cuillères?\s*à\s*thé)\b/gi, 'un quart de cuillère à thé');
-    s = s.replace(/\b(¾|3\/4)\s*(?:c\.\s*à\s*t\.?|c\.\s*à\s*thé|cuillères?\s*à\s*thé)\b/gi, 'trois quarts de cuillère à thé');
-    s = s.replace(/\b(\d+)\s*(?:c\.\s*à\s*t\.?|c\.\s*à\s*thé|cuillères?\s*à\s*thé)\b/gi, (_, n) =>
+    s = s.replace(/(^|[\s(,])(?:½|1\/2)\s*(?:c\.\s*à\s*t\.?|c\.\s*à\s*thé|cuillères?\s*à\s*thé)(?=$|[\s.,;/])/gi, '$1une demi-cuillère à thé');
+    s = s.replace(/(^|[\s(,])(?:¼|1\/4)\s*(?:c\.\s*à\s*t\.?|c\.\s*à\s*thé|cuillères?\s*à\s*thé)(?=$|[\s.,;/])/gi, '$1un quart de cuillère à thé');
+    s = s.replace(/(^|[\s(,])(?:¾|3\/4)\s*(?:c\.\s*à\s*t\.?|c\.\s*à\s*thé|cuillères?\s*à\s*thé)(?=$|[\s.,;/])/gi, '$1trois quarts de cuillère à thé');
+    s = s.replace(/\b(\d+)\s*(?:c\.\s*à\s*t\.?|c\.\s*à\s*thé|cuillères?\s*à\s*thé)(?=$|[\s.,;/])/gi, (_, n) =>
       `${numToFrWord(n, true)} ${Number(n) > 1 ? 'cuillères' : 'cuillère'} à thé`
     );
-    s = s.replace(/\bc\.\s*à\s*t\.?\b/gi, 'cuillère à thé');
-    s = s.replace(/\bc\.\s*à\s*c\.?\b/gi, 'cuillère à café');
+    s = s.replace(/\bc\.\s*à\s*t\.?(?=$|[\s.,;/])/gi, 'cuillère à thé');
+    s = s.replace(/\bc\.\s*à\s*c\.?(?=$|[\s.,;/])/gi, 'cuillère à café');
 
     s = s.replace(/(\d+)\s*°\s*F\b/gi, '$1 degrés Fahrenheit');
     s = s.replace(/(\d+)\s*°\s*C\b/gi, '$1 degrés Celsius');
