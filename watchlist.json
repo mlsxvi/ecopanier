@@ -387,6 +387,15 @@
       "query": "Noix de Grenoble",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "amandes",
+      "name": "Amandes",
+      "family": "amandes",
+      "baseUnit": "unité",
+      "query": "Amandes",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
