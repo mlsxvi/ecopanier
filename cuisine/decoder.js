@@ -1219,4 +1219,182 @@
       ...steps.map((s) => s.text),
     ].join('\n');
 
-    const allAllergens =
+    const allAllergens = [
+      ...new Set([
+        ...detectAllergens(cleanAllergenText),
+        ...ingredients.flatMap((i) => i.allergens || []),
+      ]),
+    ];
+    const hasMystery = ingredients.some((i) => i.isMysteryKit);
+
+    return {
+      sourceRef: meta.sourceRef,
+      sourceBrand: detectedBrand,
+      allergens: allAllergens,
+      allergenWarning: hasMystery
+        ? `${ALLERGEN_WARNING} Attention particulière aux sachets/mélanges reconstitués (Estimation IA).`
+        : ALLERGEN_WARNING,
+      transcrite,
+      adaptee,
+    };
+  }
+
+  // ---------- 10. Décodeur logique : "transcrite" -> version fille "adaptee" ----------
+  function decodeToLogicalVersion(transcriteVersion, options = {}) {
+    if (!transcriteVersion || typeof transcriteVersion !== 'object') {
+      throw new Error('Version transcrite invalide.');
+    }
+
+    const ingredients = (transcriteVersion.ingredients || []).map((ing) => {
+      const parsed = ing.raw ? parseIngredientLine(ing.raw, ing.group || null) : null;
+      const mystery = ing.isMysteryKit
+        ? {
+            isMysteryKit: true,
+            suggestedSubstitute: ing.suggestedSubstitute || parsed?.suggestedSubstitute || null,
+            extraAllergens: parsed?.allergens || [],
+          }
+        : detectMysteryKit(ing.raw || ing.name || '');
+
+      const allergens = [
+        ...new Set([
+          ...(Array.isArray(ing.allergens) ? ing.allergens : []),
+          ...detectAllergens(ing.raw || ing.name || ''),
+          ...(mystery.extraAllergens || []),
+        ]),
+      ];
+
+      let confidence = ing.confidence || 'to_verify';
+      if (mystery.isMysteryKit) confidence = 'ai_estimate';
+
+      const out = {
+        raw: String(ing.raw || ing.name || '').trim(),
+        qty: ing.qty === undefined ? null : ing.qty,
+        unit: ing.unit || null,
+        name: String(ing.name || ing.raw || '').trim(),
+        prep: ing.prep || null,
+        normalizedHint: ing.normalizedHint || buildNormalizedHint(ing.name || ing.raw || ''),
+        isCommercialPack: Boolean(
+          ing.isCommercialPack || mystery.isMysteryKit || parsed?.isCommercialPack
+        ),
+        isMysteryKit: Boolean(mystery.isMysteryKit),
+        suggestedSubstitute: ing.suggestedSubstitute || mystery.suggestedSubstitute || null,
+        allergens,
+        confidence,
+        note:
+          ing.note ||
+          (mystery.isMysteryKit
+            ? 'Équivalent maison québécois estimé — vérifie les allergènes du sachet d’origine.'
+            : null),
+      };
+      if (ing.altMeasure || parsed?.altMeasure) out.altMeasure = ing.altMeasure || parsed.altMeasure;
+      if (ing.group) out.group = ing.group;
+      return out;
+    });
+
+    const expanded = [];
+    (transcriteVersion.steps || []).forEach((st, origIdx) => {
+      const atoms = splitIntoAtomicSteps(st.text || '');
+      atoms.forEach((atomText) => {
+        const cls = classifyStep(atomText);
+        expanded.push({
+          origIdx,
+          group: st.group || null,
+          phase: cls.phase,
+          priority: cls.priority,
+          duration: cls.duration,
+          rawText: atomText,
+          confidence:
+            st.confidence === 'to_verify'
+              ? 'to_verify'
+              : st.confidence === 'ai_estimate'
+              ? 'ai_estimate'
+              : 'confirmed',
+          note: st.note || null,
+        });
+      });
+    });
+
+    expanded.sort((a, b) => {
+      if (a.priority !== b.priority) return a.priority - b.priority;
+      if (a.phase === 'cuisson' && b.phase === 'cuisson' && b.duration !== a.duration) {
+        return b.duration - a.duration;
+      }
+      return a.origIdx - b.origIdx;
+    });
+
+    const steps = expanded.map((item, idx) => {
+      const withQty = injectQuantitiesIntoStep(item.rawText, ingredients, item.group);
+      const { timer, checkpoints } = extractTimerAndCheckpoints(withQty.text);
+      const spokenText = toSpokenTextFrCA(withQty.text);
+
+      let note = item.note;
+      const next = expanded[idx + 1];
+      if (!note && item.phase === 'cuisson' && item.duration >= 600 && next && next.phase === 'cuisson') {
+        note = 'Temps mort utile : enchaîne avec l’étape suivante pendant la cuisson.';
+      }
+
+      const out = {
+        index: idx + 1,
+        phase: item.phase,
+        text: withQty.text,
+        spokenText,
+        quantitiesMentioned: withQty.quantitiesMentioned,
+        timer,
+        checkpoints,
+        confidence: item.confidence,
+        note: note || null,
+      };
+      if (item.group) out.group = item.group;
+      return out;
+    });
+
+    const prepAhead = [];
+    for (const ing of ingredients) {
+      if (ing.prep && /hach|eminc|coupe|rape|cube|quartier/i.test(norm(ing.prep))) {
+        prepAhead.push(`Préparer à l’avance : ${ing.name} (${ing.prep}).`);
+      }
+      if (ing.isMysteryKit && ing.suggestedSubstitute) {
+        prepAhead.push(`Pré-mesurer le mélange maison pour « ${ing.name} » (Estimation IA).`);
+      }
+    }
+    const hasMarinade = (transcriteVersion.steps || []).some((s) => /marin/i.test(norm(s.text)));
+    if (hasMarinade) prepAhead.push('Faire mariner la veille au frigo pour gagner du temps le jour même.');
+
+    const fc = transcriteVersion.fieldConfidence || {};
+
+    return {
+      originType: 'adaptee',
+      parentVersionId: transcriteVersion.id || null,
+      reason:
+        options.reason ||
+        'Décodage logique hors ligne (7 règles : mise en place, chronologie, micro-étapes, quantités répétées, kits mystères estimés, minuteries/jalons, voix fr-CA).',
+      title: String(transcriteVersion.title || 'Recette sans titre').trim(),
+      servings: transcriteVersion.servings === undefined ? null : transcriteVersion.servings,
+      prepTimeMin: transcriteVersion.prepTimeMin === undefined ? null : transcriteVersion.prepTimeMin,
+      cookTimeMin: transcriteVersion.cookTimeMin === undefined ? null : transcriteVersion.cookTimeMin,
+      prepAhead: [...new Set(prepAhead)].slice(0, 8),
+      ingredients,
+      steps,
+      fieldConfidence: {
+        title: fc.title || 'to_verify',
+        servings: fc.servings || 'to_verify',
+        prepTimeMin: fc.prepTimeMin || 'to_verify',
+        cookTimeMin: fc.cookTimeMin || 'to_verify',
+      },
+    };
+  }
+
+  window.CuisineDecoder = {
+    VERSION,
+    ALLERGEN_WARNING,
+    detectAllergens,
+    detectMysteryKit,
+    detectSourceBrand,
+    parseIngredientLine,
+    parseRawRecipeText,
+    decodeToLogicalVersion,
+    toSpokenTextFrCA,
+    extractTimerAndCheckpoints,
+    splitIntoAtomicSteps,
+  };
+})();
