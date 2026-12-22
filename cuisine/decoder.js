@@ -1,11 +1,11 @@
-/* Cuisine Intelligente — Décodeur logique hors ligne v2
- * Gère les fiches HelloFresh / Goodfood / Cook it, textes bruts ET copier-coller complets
- * de pages web (ex. Ricardo : menu, doublon Mode cuisine, sous-groupes, mesures doubles, commentaires).
+/* Cuisine Intelligente — Décodeur logique hors ligne v2.0
+ * Gère HelloFresh / Goodfood / Cook it, textes bruts ET copier-coller complets de pages web (ex. Ricardo).
  * Respecte les 7 règles, la protection de "transcrite", fieldConfidence et allergènes sans garantie.
  */
 (function () {
   'use strict';
 
+  const VERSION = '2.0';
   const ALLERGEN_WARNING =
     'Détection indicative uniquement — aucune garantie d’absence d’allergènes ou de traces croisées. Vérifie toujours les emballages.';
 
@@ -365,7 +365,6 @@
       }
     }
 
-    // Extraire une mesure équivalente entre parenthèses juste après l'unité (ex. "(1 c. à soupe)", "(7 ½ lb)")
     const altM = rest.match(/^\(([^)]{1,28})\)\s*(.*)$/);
     if (altM && /\d|[½¼¾⅓⅔]/.test(altM[1])) {
       altMeasure = altM[1].trim();
@@ -795,7 +794,6 @@
     let text = stepText;
     const mentioned = [];
 
-    // Prioriser les ingrédients du même sous-groupe (ex. "ail" dans Boulettes ≠ "ail" dans Jarrets)
     const orderedIngredients = [...(ingredients || [])].sort((a, b) => {
       const aMatch = stepGroup && a.group === stepGroup ? 0 : a.group ? 2 : 1;
       const bMatch = stepGroup && b.group === stepGroup ? 0 : b.group ? 2 : 1;
@@ -855,9 +853,7 @@
     const n = norm(stripBullet(rawStr));
     if (!n) return null;
     const hm = n.match(/(\d+)\s*(?:h|heures?)(?:\s*(\d+)\s*(?:min|minutes?)?)?(?=$|[^a-z])/);
-    if (hm) {
-      return Number(hm[1]) * 60 + (hm[2] ? Number(hm[2]) : 0);
-    }
+    if (hm) return Number(hm[1]) * 60 + (hm[2] ? Number(hm[2]) : 0);
     const min = n.match(/(\d+)\s*(?:min|minutes?)(?=$|[^a-z])/);
     if (min) return Number(min[1]);
     return null;
@@ -873,7 +869,6 @@
     if (!/^(?:etapes?|preparation|instructions?|directives?|methode|recette|marche a suivre)$/.test(n)) {
       return false;
     }
-    // Exclure la ligne de métadonnée "- Préparation" suivie de "- 1 h 30 min"
     if (nextLine && /^\d+\s*(?:h|heures?|min|minutes?)/i.test(norm(stripBullet(nextLine)))) {
       if (parseDurationMinutes(nextLine) !== null && stripBullet(nextLine).length <= 20) {
         return false;
@@ -1105,4 +1100,123 @@
     }
 
     for (let i = 0; i < lines.length; i++) {
-      if (/^(
+      if (/^(?:evaluer cette recette|\(\d+\))$/.test(norm(stripBullet(lines[i])))) {
+        for (let j = i - 1; j >= Math.max(0, i - 3); j--) {
+          if (isCleanTitleCandidate(lines[j])) return stripBullet(lines[j]);
+        }
+      }
+    }
+
+    for (let i = 0; i < Math.min(lines.length, 15); i++) {
+      if (isCleanTitleCandidate(lines[i])) return stripBullet(lines[i]);
+    }
+    return null;
+  }
+
+  function parseIngredientSlice(rawSlice) {
+    const out = [];
+    let currentGroup = null;
+    for (let i = 0; i < rawSlice.length; i++) {
+      const clean = stripBullet(rawSlice[i]);
+      if (!clean) continue;
+      const next = findNextContentLine(rawSlice, i + 1);
+      if (isSubgroupHeader(rawSlice[i], next, false)) {
+        currentGroup = clean.replace(/:$/, '').trim();
+        continue;
+      }
+      const parsed = parseIngredientLine(rawSlice[i], currentGroup);
+      if (parsed) out.push(parsed);
+    }
+    return out;
+  }
+
+  function parseStepSlice(rawSlice) {
+    const out = [];
+    let currentGroup = null;
+    for (let i = 0; i < rawSlice.length; i++) {
+      const clean = stripBullet(rawSlice[i]).replace(/^(?:étape\s+)?\d+[.):]\s*/i, '').trim();
+      if (!clean) continue;
+      const next = findNextContentLine(rawSlice, i + 1);
+      if (isSubgroupHeader(rawSlice[i], next, true)) {
+        currentGroup = clean.replace(/:$/, '').trim();
+        continue;
+      }
+      const st = {
+        index: out.length + 1,
+        text: clean,
+        confidence: /\?\?|illisible/i.test(clean) ? 'to_verify' : 'confirmed',
+        note: /\?\?|illisible/i.test(clean) ? 'Passage incertain à vérifier.' : null,
+      };
+      if (currentGroup) st.group = currentGroup;
+      out.push(st);
+    }
+    return out;
+  }
+
+  function parseRawRecipeText(rawText, options = {}) {
+    const sourceText = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    const lines = sourceText
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => stripBullet(l).length > 0);
+
+    const detectedBrand = options.sourceBrand || detectSourceBrand(sourceText);
+    const meta = extractPageMetadata(lines, String(options.sourceRef || '').trim());
+    const bestBlock = findBestRecipeBlock(lines);
+
+    let ingredients = [];
+    let steps = [];
+
+    if (bestBlock) {
+      ingredients = parseIngredientSlice(bestBlock.ingSlice);
+      steps = parseStepSlice(bestBlock.stepSlice);
+    } else {
+      const rawIng = [];
+      const rawStep = [];
+      let inSteps = false;
+      for (const line of lines) {
+        if (isRecipeStopLine(line)) break;
+        if (isGluedNavLine(line)) continue;
+        const clean = stripBullet(line);
+        if (!inSteps && looksLikeIngredientLine(line)) {
+          rawIng.push(line);
+        } else if (rawIng.length > 0 && clean.length >= 25) {
+          inSteps = true;
+          rawStep.push(line);
+        }
+      }
+      ingredients = parseIngredientSlice(rawIng);
+      steps = parseStepSlice(rawStep);
+    }
+
+    const title = resolveTitle(lines, bestBlock, options.title || null);
+
+    const transcrite = {
+      originType: 'transcrite',
+      parentVersionId: null,
+      reason: 'Transcription fidèle du texte source (version originale protégée).',
+      title: title || 'Recette importée (à nommer)',
+      servings: meta.servings,
+      prepTimeMin: meta.prepTimeMin,
+      cookTimeMin: meta.cookTimeMin,
+      prepAhead: [],
+      ingredients,
+      steps,
+      fieldConfidence: {
+        title: title ? 'confirmed' : 'to_verify',
+        servings: meta.servings !== null ? 'confirmed' : 'to_verify',
+        prepTimeMin: meta.prepTimeMin !== null ? 'confirmed' : 'to_verify',
+        cookTimeMin: meta.cookTimeMin !== null ? 'confirmed' : 'to_verify',
+      },
+    };
+
+    const adaptee =
+      options.autoProposeLogical === false ? null : decodeToLogicalVersion(transcrite, options);
+
+    const cleanAllergenText = [
+      transcrite.title,
+      ...ingredients.map((i) => i.raw || i.name),
+      ...steps.map((s) => s.text),
+    ].join('\n');
+
+    const allAllergens =
