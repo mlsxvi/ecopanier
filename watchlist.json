@@ -369,6 +369,15 @@
       "query": "Assouplissant",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "liquide_a_vaisselle",
+      "name": "liquide à vaisselle",
+      "family": "liquide_a_vaisselle",
+      "baseUnit": "unité",
+      "query": "liquide à vaisselle",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
