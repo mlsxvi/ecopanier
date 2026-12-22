@@ -414,6 +414,15 @@
       "query": "Tisanes",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "detergent",
+      "name": "Détergent",
+      "family": "detergent",
+      "baseUnit": "unité",
+      "query": "Détergent",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
