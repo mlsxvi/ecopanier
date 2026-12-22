@@ -359,6 +359,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797953250166_yls66",
+      "name": "Steak",
+      "normalizedKey": "steak",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -594,6 +603,12 @@
       "id": "res_1797953233054_dnjya",
       "name": "Steak bœuf",
       "normalizedKey": "steak_b_uf",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797953250165_0absn",
+      "name": "Steak",
+      "normalizedKey": "steak",
       "targetUnitPrice": null
     }
   ],
@@ -1073,6 +1088,6 @@
         "date": "2026-12-22"
       }
     },
-    "stateUpdatedAt": 1797953233056
+    "stateUpdatedAt": 1797953250166
   }
 }
