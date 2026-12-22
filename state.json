@@ -395,6 +395,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797910998599_pi0wc",
+      "name": "Noix",
+      "normalizedKey": "noix",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -613,6 +622,12 @@
       "name": "Tisanes",
       "normalizedKey": "tisanes",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797910998599_tsqk1",
+      "name": "Noix",
+      "normalizedKey": "noix",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -764,6 +779,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910993978
+    "stateUpdatedAt": 1797910998599
   }
 }
