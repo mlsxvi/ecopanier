@@ -1155,11 +1155,15 @@
         let missing = 0;
         for (const it of items) {
           const entry = getCatalogEntry(it.normalizedKey);
-          const offer = getBestOffer(entry, store) || getBestOffer(entry);
+          const offer = getBestOffer(entry, store);
           if (offer) total += offer.price * (it.qty || 1);
           else missing++;
         }
-        if (!bestSingle || total < bestSingle.total) {
+        if (
+          !bestSingle ||
+          missing < bestSingle.missing ||
+          (missing === bestSingle.missing && total < bestSingle.total)
+        ) {
           bestSingle = { store, total, missing };
         }
       }
@@ -1217,17 +1221,42 @@
         }
       }
 
-      const rawSavings = (bestSingle && bestCombo) ? (bestSingle.total - bestCombo.total) : 0;
-      const useSingle = rawSavings < minSave && bestSingle;
+      const rawSavings = (bestSingle && bestCombo && bestCombo.missing === bestSingle.missing)
+        ? (bestSingle.total - bestCombo.total)
+        : 0;
+      const useSingle = (maxStores === 1) || (bestSingle && bestCombo && bestCombo.missing === bestSingle.missing && rawSavings < minSave);
 
       let finalAssignments = {};
-      if (useSingle) {
+      if (useSingle && bestSingle) {
+        const byStore = {};
+        let singleItemsCount = 0;
         for (const it of items) {
           const entry = getCatalogEntry(it.normalizedKey);
-          const chosen = getBestOffer(entry, bestSingle.store) || getBestOffer(entry);
-          if (chosen) finalAssignments[it.id] = chosen;
+          const chosen = getBestOffer(entry, bestSingle.store);
+          if (chosen) {
+            finalAssignments[it.id] = chosen;
+            singleItemsCount += (it.qty || 1);
+          }
         }
-      } else if (bestCombo && bestCombo.assignments) {
+        if (singleItemsCount > 0) {
+          byStore[bestSingle.store] = { items: singleItemsCount, total: bestSingle.total };
+        }
+        return {
+          count: items.length,
+          single: bestSingle,
+          itemAssignments: finalAssignments,
+          combo: {
+            stores: [bestSingle.store],
+            total: bestSingle.total,
+            missing: bestSingle.missing,
+            byStore,
+            savings: 0,
+            fallbackToSingle: maxStores > 1
+          }
+        };
+      }
+
+      if (bestCombo && bestCombo.assignments) {
         finalAssignments = bestCombo.assignments;
       }
 
@@ -1235,9 +1264,7 @@
         count: items.length,
         single: bestSingle,
         itemAssignments: finalAssignments,
-        combo: useSingle
-          ? { stores: [bestSingle.store], total: bestSingle.total, byStore: { [bestSingle.store]: { items: items.reduce((a, b) => a + (b.qty || 1), 0), total: bestSingle.total } }, savings: 0, fallbackToSingle: true }
-          : { ...bestCombo, savings: Math.max(0, rawSavings), fallbackToSingle: false }
+        combo: { ...bestCombo, savings: Math.max(0, rawSavings), fallbackToSingle: false }
       };
     }
 
