@@ -1,5 +1,5 @@
-/* Cuisine Intelligente — Service Worker v3 (Network-First dans /cuisine/) */
-const CACHE_NAME = 'cuisine-intelligente-v3';
+/* Cuisine Intelligente — Service Worker v4 (Network-First dans /cuisine/) */
+const CACHE_NAME = 'cuisine-intelligente-v4';
 
 const CORE_ASSETS = [
   './',
@@ -51,7 +51,7 @@ self.addEventListener('fetch', (event) => {
 
   const isNavigation = req.mode === 'navigate';
 
-  // Stratégie Network-First : fraîcheur en ligne, cache garanti en mode avion
+  // Network-First : toujours la version la plus récente en ligne, cache garanti hors ligne
   event.respondWith(
     fetch(req, { cache: 'no-store' })
       .then((res) => {
@@ -62,12 +62,12 @@ self.addEventListener('fetch', (event) => {
         return res;
       })
       .catch(async () => {
-        const cached = await caches.match(req);
+        const cached = await caches.match(req, { ignoreSearch: true });
         if (cached) return cached;
         if (isNavigation) {
           return (
-            (await caches.match('./index.html')) ||
-            (await caches.match('./'))
+            (await caches.match('./index.html', { ignoreSearch: true })) ||
+            (await caches.match('./', { ignoreSearch: true }))
           );
         }
         return new Response('Hors ligne', { status: 503 });
