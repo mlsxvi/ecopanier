@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T15:42:11.016316+00:00",
+  "updatedAt": "2026-12-22T18:15:41.539222+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 11,
+  "notFoundCount": 12,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Café moulu Lavazza",
@@ -13,7 +13,8 @@
     "Noix Hachés",
     "Spaghettini",
     "Thé vert",
-    "Piment Cayenne broyé"
+    "Piment Cayenne broyé",
+    "Saumon atlantique conserve"
   ],
   "catalog": [
     {
@@ -1617,6 +1618,15 @@
         }
       ],
       "notFound": false
+    },
+    {
+      "key": "saumon_atlantique_conserve",
+      "name": "Saumon atlantique conserve",
+      "family": "saumon_atlantique_conserve",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Saumon atlantique conserve) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
