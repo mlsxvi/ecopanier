@@ -543,7 +543,7 @@
 
           if (week.length || inv.length || cat.length) {
             document.getElementById('diag-eco-sub').textContent =
-              `${week.length} achat(s) ·${inv.length} en inventaire · ${cat.length} produit(s) catalogue`;
+              `${week.length} achat(s) · ${inv.length} en inventaire · ${cat.length} produit(s) catalogue`;
             setBadge('diag-eco-badge', 'Connecté', 'ok');
           } else {
             document.getElementById('diag-eco-sub').textContent =
@@ -565,7 +565,122 @@
           await window.CuisineDB.open();
           const stats = await window.CuisineDB.getStats();
           document.getElementById('diag-db-sub').textContent =
-            `${stats.recipes} recette(s) ·${stats.versions} version(s) · ${stats.dictionary} ingrédient(s)`; setBadge('diag-db-badge', 'Actif', 'ok');  const savedUrl = await window.CuisineDB.getSetting('workerUrl', DEFAULT_WORKER_URL); document.getElementById('input-worker-url').value = savedUrl; document.getElementById('diag-worker-sub').textContent = savedUrl; } catch (err) { document.getElementById('diag-db-sub').textContent = err.message \vert{}\vert{} 'Erreur IndexedDB'; setBadge('diag-db-badge', 'Erreur', 'err'); }  // 2. Service Worker (hors ligne) if ('serviceWorker' in navigator) { try { const reg = await navigator.serviceWorker.register('./sw.js'); if (reg.active \vert{}\vert{} navigator.serviceWorker.controller) { document.getElementById('diag-sw-sub').textContent = 'Prêt pour le mode avion'; setBadge('diag-sw-badge', 'Actif', 'ok'); } else { document.getElementById('diag-sw-sub').textContent = 'Installé — actualise 1 fois pour activer'; setBadge('diag-sw-badge', 'Installé', 'warn'); } } catch (err) { document.getElementById('diag-sw-sub').textContent = 'Non actif (HTTPS requis)'; setBadge('diag-sw-badge', 'Inactif', 'warn'); } } else { document.getElementById('diag-sw-sub').textContent = 'Non supporté sur ce navigateur'; setBadge('diag-sw-badge', 'Inactif', 'warn'); } }  // Test non destructif : vérifie l'écriture + la règle "transcrite intouchable" async function runStorageSelfTest() { try { const testId = 'ver_test_immuable'; const existing = await window.CuisineDB.get('versions', testId); if (!existing) { await window.CuisineDB.saveVersion({ id: testId, recipeId: 'rec_test_socle', originType: 'transcrite', title: 'Test socle (original protégé)' }); }  let protectionOk = false; try { await window.CuisineDB.saveVersion({ id: testId, recipeId: 'rec_test_socle', originType: 'transcrite', title: 'Tentative écrasement interdite' }); } catch (expectedErr) { protectionOk = true; }  // Nettoyage de la fiche de test await window.CuisineDB.softDelete('versions', testId); await runDiagnostics();  showNote( 'diag-message', protectionOk ? '✅ Test réussi : le classeur IndexedDB fonctionne et protège bien les recettes originales contre tout écrasement.' : '⚠️ Écriture OK, mais la protection anti-écrasement a besoin d’être vérifiée.' ); } catch (err) { showNote('diag-message', '❌ Erreur durant le test : ' + (err.message \vert{}\vert{} err)); } }  // Événements document.querySelectorAll('.nav-btn').forEach((btn) => { btn.addEventListener('click', () => switchTab(btn.dataset.tab)); });  document.getElementById('btn-open-chef').addEventListener('click', () => { document.getElementById('chef-context').textContent = 'Écran actif détecté : ' + TAB_LABELS[currentTab]; openModal('modal-chef'); });  document.getElementById('btn-open-settings').addEventListener('click', () => { openModal('modal-settings'); });  document.querySelectorAll('[data-close]').forEach((btn) => { btn.addEventListener('click', () => closeModal(btn.dataset.close)); });  document.querySelectorAll('.modal-bg').forEach((bg) => { bg.addEventListener('click', (e) => { if (e.target === bg) closeModal(bg.id); }); });  document.getElementById('btn-test-db').addEventListener('click', runStorageSelfTest); document.getElementById('btn-refresh-diag').addEventListener('click', runDiagnostics);  document.getElementById('btn-save-settings').addEventListener('click', async () => { const val = document.getElementById('input-worker-url').value.trim(); if (!val) return; await window.CuisineDB.setSetting('workerUrl', val); document.getElementById('diag-worker-sub').textContent = val; showNote('settings-message', '✅ Adresse du Worker enregistrée.'); });  document.getElementById('btn-export-json').addEventListener('click', async () => { const data = await window.CuisineDB.exportAll(); const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `cuisine_intelligente_${new Date().toISOString().slice(0, 10)}.json`;
+            `${stats.recipes} recette(s) · ${stats.versions} version(s) · ${stats.dictionary} ingrédient(s)`;
+          setBadge('diag-db-badge', 'Actif', 'ok');
+
+          const savedUrl = await window.CuisineDB.getSetting('workerUrl', DEFAULT_WORKER_URL);
+          document.getElementById('input-worker-url').value = savedUrl;
+          document.getElementById('diag-worker-sub').textContent = savedUrl;
+        } catch (err) {
+          document.getElementById('diag-db-sub').textContent = err.message || 'Erreur IndexedDB';
+          setBadge('diag-db-badge', 'Erreur', 'err');
+        }
+
+        // 2. Service Worker (hors ligne)
+        if ('serviceWorker' in navigator) {
+          try {
+            const reg = await navigator.serviceWorker.register('./sw.js');
+            if (reg.active || navigator.serviceWorker.controller) {
+              document.getElementById('diag-sw-sub').textContent = 'Prêt pour le mode avion';
+              setBadge('diag-sw-badge', 'Actif', 'ok');
+            } else {
+              document.getElementById('diag-sw-sub').textContent = 'Installé — actualise 1 fois pour activer';
+              setBadge('diag-sw-badge', 'Installé', 'warn');
+            }
+          } catch (err) {
+            document.getElementById('diag-sw-sub').textContent = 'Non actif (HTTPS requis)';
+            setBadge('diag-sw-badge', 'Inactif', 'warn');
+          }
+        } else {
+          document.getElementById('diag-sw-sub').textContent = 'Non supporté sur ce navigateur';
+          setBadge('diag-sw-badge', 'Inactif', 'warn');
+        }
+      }
+
+      // Test non destructif : vérifie l'écriture + la règle "transcrite intouchable"
+      async function runStorageSelfTest() {
+        try {
+          const testId = 'ver_test_immuable';
+          const existing = await window.CuisineDB.get('versions', testId);
+          if (!existing) {
+            await window.CuisineDB.saveVersion({
+              id: testId,
+              recipeId: 'rec_test_socle',
+              originType: 'transcrite',
+              title: 'Test socle (original protégé)'
+            });
+          }
+
+          let protectionOk = false;
+          try {
+            await window.CuisineDB.saveVersion({
+              id: testId,
+              recipeId: 'rec_test_socle',
+              originType: 'transcrite',
+              title: 'Tentative écrasement interdite'
+            });
+          } catch (expectedErr) {
+            protectionOk = true;
+          }
+
+          // Nettoyage de la fiche de test
+          await window.CuisineDB.softDelete('versions', testId);
+          await runDiagnostics();
+
+          showNote(
+            'diag-message',
+            protectionOk
+              ? '✅ Test réussi : le classeur IndexedDB fonctionne et protège bien les recettes originales contre tout écrasement.'
+              : '⚠️ Écriture OK, mais la protection anti-écrasement a besoin d’être vérifiée.'
+          );
+        } catch (err) {
+          showNote('diag-message', '❌ Erreur durant le test : ' + (err.message || err));
+        }
+      }
+
+      // Événements
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btn-open-chef').addEventListener('click', () => {
+        document.getElementById('chef-context').textContent =
+          'Écran actif détecté : ' + TAB_LABELS[currentTab];
+        openModal('modal-chef');
+      });
+
+      document.getElementById('btn-open-settings').addEventListener('click', () => {
+        openModal('modal-settings');
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll('.modal-bg').forEach((bg) => {
+        bg.addEventListener('click', (e) => {
+          if (e.target === bg) closeModal(bg.id);
+        });
+      });
+
+      document.getElementById('btn-test-db').addEventListener('click', runStorageSelfTest);
+      document.getElementById('btn-refresh-diag').addEventListener('click', runDiagnostics);
+
+      document.getElementById('btn-save-settings').addEventListener('click', async () => {
+        const val = document.getElementById('input-worker-url').value.trim();
+        if (!val) return;
+        await window.CuisineDB.setSetting('workerUrl', val);
+        document.getElementById('diag-worker-sub').textContent = val;
+        showNote('settings-message', '✅ Adresse du Worker enregistrée.');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', async () => {
+        const data = await window.CuisineDB.exportAll();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cuisine_intelligente_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
         showNote('settings-message', '✅ Fichier de sauvegarde JSON téléchargé.');
@@ -579,4 +694,18 @@
           const parsed = JSON.parse(text);
           const res = await window.CuisineDB.importAll(parsed);
           await runDiagnostics();
-          showNote('settings-message', `✅ Importation terminée (${res.importedCount}
+          showNote('settings-message', `✅ Importation terminée (${res.importedCount} élément(s) fusionné(s)).`);
+        } catch (err) {
+          showNote('settings-message', '❌ Fichier JSON invalide : ' + (err.message || err));
+        }
+        e.target.value = '';
+      });
+
+      window.addEventListener('online', updateNetworkLabel);
+      window.addEventListener('offline', updateNetworkLabel);
+
+      runDiagnostics();
+    })();
+  </script>
+</body>
+</html>
