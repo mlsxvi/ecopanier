@@ -8886,8 +8886,8 @@
     ],
     "allergenWarning": "Détection indicative uniquement — aucune garantie d’absence d’allergènes ou de traces croisées. Vérifie toujours les emballages.",
     "createdAt": 1797962085627,
-    "updatedAt": 1797962085627,
-    "deletedAt": null
+    "updatedAt": 1797964531553,
+    "deletedAt": 1797964531553
   },
   "ver_t_1797962085626_ibzq6": {
     "id": "ver_t_1797962085626_ibzq6",
@@ -9320,7 +9320,7 @@
     ],
     "allergenWarning": "Détection indicative uniquement — aucune garantie d’absence d’allergènes ou de traces croisées. Vérifie toujours les emballages.",
     "createdAt": 1797962085626,
-    "updatedAt": 1797962085626,
-    "deletedAt": null
+    "updatedAt": 1797964531553,
+    "deletedAt": 1797964531553
   }
 }
