@@ -432,6 +432,15 @@
       "query": "Steak bœuf",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "steak",
+      "name": "Steak",
+      "family": "steak",
+      "baseUnit": "unité",
+      "query": "Steak",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
