@@ -304,7 +304,7 @@
       "qty": 2,
       "source": "reserve",
       "sourceLabel": "Liste produits",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797864296090_7qwhg",
@@ -748,6 +748,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-22T03:28:25.567Z"
+    },
+    {
+      "id": "inv_1797955089911_5i0x2",
+      "name": "Filet de porc",
+      "normalizedKey": "filet_de_porc",
+      "qty": 2,
+      "unit": "unité",
+      "updatedAt": "2026-12-22T15:58:09.911Z"
     }
   ],
   "settings": {
@@ -1102,8 +1110,16 @@
         "price": 16.88,
         "baseUnit": "unité",
         "date": "2026-12-22"
+      },
+      "steak": {
+        "unitPrice": 13.99,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 13.99,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
       }
     },
-    "stateUpdatedAt": 1797954118780
+    "stateUpdatedAt": 1797955089911
   }
 }
