@@ -49,8 +49,23 @@
     ],
     "allergenWarning": "La recette contient potentiellement des produits laitiers (crème) et des sulfites.",
     "transcriteVersionId": "ver_1797966337734_wie8b",
-    "activeVersionId": "ver_1797966337734_rq9z5",
+    "activeVersionId": "ver_1797966770468_6qh8f",
     "createdAt": 1797966337731,
-    "updatedAt": 1797966337731
+    "updatedAt": 1797978603061,
+    "deletedAt": 1797978603061
+  },
+  "rec_1797978765104_gjy4w": {
+    "id": "rec_1797978765104_gjy4w",
+    "title": "Poulet et légumes",
+    "sourceBrand": "autre",
+    "sourceRef": "Page 1",
+    "allergens": [
+      "lait"
+    ],
+    "allergenWarning": "Peut contenir des traces d'allergènes selon les produits utilisés.",
+    "transcriteVersionId": "ver_1797978765105_x4pyf",
+    "activeVersionId": "ver_1797978765105_x4pyf",
+    "createdAt": 1797978765104,
+    "updatedAt": 1797978765104
   }
 }
