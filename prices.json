@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:42:09.734850+00:00",
+  "updatedAt": "2026-12-22T03:42:51.957471+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 13,
   "notFoundProducts": [
@@ -1265,6 +1265,42 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "NOIX MÉLANGÉES OU DE GRENOBLE PC | MIXED NUTS OR WALNUTS IN THE SHELL, 454 G"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "amandes",
+      "name": "Amandes",
+      "family": "amandes",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "AMANDES BLUE DIAMOND"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "pacanes",
+      "name": "Pacanes",
+      "family": "pacanes",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 13.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "TARTE PACANES | PIE"
         }
       ],
       "notFound": false
