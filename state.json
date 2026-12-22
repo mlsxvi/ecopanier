@@ -516,12 +516,6 @@
       "targetUnitPrice": null
     },
     {
-      "id": "res_1797828593481_z1sgj",
-      "name": "Savon lessive",
-      "normalizedKey": "savon_lessive",
-      "targetUnitPrice": null
-    },
-    {
       "id": "res_1797854571821_45q36",
       "name": "Dentifrice",
       "normalizedKey": "dentifrice",
@@ -726,14 +720,6 @@
       "updatedAt": "2026-12-21T15:25:50.099Z"
     },
     {
-      "id": "inv_1797866759633_ts828",
-      "name": "Savon lessive",
-      "normalizedKey": "savon_lessive",
-      "qty": 1,
-      "unit": "unité",
-      "updatedAt": "2026-12-21T15:25:59.633Z"
-    },
-    {
       "id": "inv_1797866856768_wxfwf",
       "name": "Fromage cottage",
       "normalizedKey": "fromage_cottage",
@@ -785,6 +771,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797911070591
+    "stateUpdatedAt": 1797911371616
   }
 }
