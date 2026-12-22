@@ -350,6 +350,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797910808958_h9ktv",
+      "name": "liquide à vaisselle",
+      "normalizedKey": "liquide_a_vaisselle",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -703,6 +712,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910806037
+    "stateUpdatedAt": 1797910808958
   }
 }
