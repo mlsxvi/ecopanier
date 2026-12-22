@@ -378,6 +378,15 @@
       "query": "Filet de porc",
       "defaultSize": 500,
       "defaultFormat": "500 g"
+    },
+    {
+      "key": "noix_de_grenoble",
+      "name": "Noix de Grenoble",
+      "family": "noix_de_grenoble",
+      "baseUnit": "unité",
+      "query": "Noix de Grenoble",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
