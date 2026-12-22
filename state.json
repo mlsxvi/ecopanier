@@ -768,13 +768,9 @@
   "settings": {
     "maxStores": 2,
     "minSave": 0,
-    "rejectedOffers": {
-      "chou_fleur": [
-        "IGA|1 unité|2.99"
-      ]
-    },
+    "rejectedOffers": {},
     "groupMode": "aisle",
     "customAisles": {},
-    "stateUpdatedAt": 1797913761827
+    "stateUpdatedAt": 1797913764158
   }
 }
