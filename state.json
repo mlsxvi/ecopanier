@@ -751,7 +751,7 @@
     }
   ],
   "settings": {
-    "maxStores": 4,
+    "maxStores": 1,
     "minSave": 0,
     "rejectedOffers": {
       "beurre": []
@@ -848,10 +848,10 @@
         "date": "2026-12-22"
       },
       "spaghetti": {
-        "unitPrice": 0.594,
+        "unitPrice": 0.298,
         "store": "Super C",
         "format": "500 g",
-        "price": 2.97,
+        "price": 1.49,
         "baseUnit": "g",
         "date": "2026-12-22"
       },
@@ -928,10 +928,10 @@
         "date": "2026-12-22"
       },
       "coca_cola": {
-        "unitPrice": 3.98,
-        "store": "Walmart",
+        "unitPrice": 2.99,
+        "store": "Maxi",
         "format": "1 unité",
-        "price": 3.98,
+        "price": 2.99,
         "baseUnit": "unité",
         "date": "2026-12-22"
       },
@@ -960,10 +960,10 @@
         "date": "2026-12-22"
       },
       "dentifrice": {
-        "unitPrice": 3.5,
+        "unitPrice": 1,
         "store": "Maxi",
         "format": "1 unité",
-        "price": 3.5,
+        "price": 1,
         "baseUnit": "unité",
         "date": "2026-12-22"
       },
@@ -992,10 +992,10 @@
         "date": "2026-12-22"
       },
       "boeuf": {
-        "unitPrice": 1.1980000000000002,
-        "store": "IGA",
-        "format": "500 g",
-        "price": 5.99,
+        "unitPrice": 1,
+        "store": "Maxi",
+        "format": "450 g",
+        "price": 4.5,
         "baseUnit": "g",
         "date": "2026-12-22"
       },
@@ -1040,10 +1040,10 @@
         "date": "2026-12-22"
       },
       "filet_de_porc": {
-        "unitPrice": 0.798,
-        "store": "Metro",
+        "unitPrice": 0.754,
+        "store": "Super C",
         "format": "500 g",
-        "price": 3.99,
+        "price": 3.77,
         "baseUnit": "g",
         "date": "2026-12-22"
       },
@@ -1056,10 +1056,10 @@
         "date": "2026-12-22"
       },
       "amandes": {
-        "unitPrice": 5.99,
-        "store": "Metro",
+        "unitPrice": 3.77,
+        "store": "IGA",
         "format": "1 unité",
-        "price": 5.99,
+        "price": 3.77,
         "baseUnit": "unité",
         "date": "2026-12-22"
       },
@@ -1086,8 +1086,24 @@
         "price": 1.98,
         "baseUnit": "unité",
         "date": "2026-12-22"
+      },
+      "tisanes": {
+        "unitPrice": 3.47,
+        "store": "Super C",
+        "format": "1 unité",
+        "price": 3.47,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
+      },
+      "steak_b_uf": {
+        "unitPrice": 16.88,
+        "store": "Super C",
+        "format": "1 unité",
+        "price": 16.88,
+        "baseUnit": "unité",
+        "date": "2026-12-22"
       }
     },
-    "stateUpdatedAt": 1797953250166
+    "stateUpdatedAt": 1797954023716
   }
 }
