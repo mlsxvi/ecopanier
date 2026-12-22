@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T03:40:25.264537+00:00",
+  "updatedAt": "2026-12-22T03:41:10.799493+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 14,
+  "notFoundCount": 13,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Café moulu Lavazza",
@@ -13,7 +13,6 @@
     "Testtt",
     "Noix Hachés",
     "Spaghettini",
-    "Savon à vaisselle",
     "Thé vert",
     "Savon lessive",
     "Piment Cayenne broyé"
@@ -711,15 +710,6 @@
         }
       ],
       "notFound": false
-    },
-    {
-      "key": "savon_a_vaisselle",
-      "name": "Savon à vaisselle",
-      "family": "savon_a_vaisselle",
-      "baseUnit": "unité",
-      "offers": [],
-      "notFound": true,
-      "statusMessage": "Produit introuvable (Savon à vaisselle) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "the_vert",
