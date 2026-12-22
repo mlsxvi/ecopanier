@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T03:35:57.259851+00:00",
+  "updatedAt": "2026-12-22T03:37:12.650516+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 15,
+  "notFoundCount": 14,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Café moulu Lavazza",
@@ -16,8 +16,7 @@
     "Savon à vaisselle",
     "Thé vert",
     "Savon lessive",
-    "Piment Cayenne broyé",
-    "Camenbert"
+    "Piment Cayenne broyé"
   ],
   "catalog": [
     {
@@ -1119,15 +1118,6 @@
       "notFound": false
     },
     {
-      "key": "camenbert",
-      "name": "Camenbert",
-      "family": "camenbert",
-      "baseUnit": "unité",
-      "offers": [],
-      "notFound": true,
-      "statusMessage": "Produit introuvable (Camenbert) — vérifiez l'orthographe ou utilisez un nom plus général"
-    },
-    {
       "key": "broccoli",
       "name": "Broccoli",
       "family": "broccoli",
@@ -1195,6 +1185,42 @@
           "onSale": true,
           "validTo": "2026-12-25T04:59:59+00:00",
           "title": "Chou-fleur ou brocoli"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "assouplissant",
+      "name": "Assouplissant",
+      "family": "assouplissant",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.0,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "DÉTERGENT À LESSIVE LIQUIDE PUREX1, 75-1,94 L, ASSOUPLISSANT TEXTILE LIQUIDE 1,16 L OU FEUILLES 120 UN. SNUGGLE | PUREX LIQUID LAUNDRY DETERGENT, SNUGGLE LIQUID OR SHEETS"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.5,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "DÉTERGENT À LESSIVE, 1,52 L LA PARISIENNE OU, 1,8 L ARCTIC POWER OU ASSOUPLISSANT, 1,44 L OU FEUILLES, 80 UN. LA PARISIENNE"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.97,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Assouplissant textile liquide 1,36 L ou paq. de 80 feuilles assouplissantes Fleecy"
         }
       ],
       "notFound": false
