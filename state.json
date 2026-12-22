@@ -768,9 +768,13 @@
   "settings": {
     "maxStores": 2,
     "minSave": 0,
-    "rejectedOffers": {},
+    "rejectedOffers": {
+      "beurre": [
+        "Maxi|454 g|3.99"
+      ]
+    },
     "groupMode": "aisle",
     "customAisles": {},
-    "stateUpdatedAt": 1797913764158
+    "stateUpdatedAt": 1797913780764
   }
 }
