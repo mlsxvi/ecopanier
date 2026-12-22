@@ -377,6 +377,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797910986536_pzidd",
+      "name": "Thé",
+      "normalizedKey": "the",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -583,6 +592,12 @@
       "name": "Pacanes",
       "normalizedKey": "pacanes",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797910986535_vawb0",
+      "name": "Thé",
+      "normalizedKey": "the",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -734,6 +749,6 @@
   "settings": {
     "maxStores": 4,
     "minSave": 10,
-    "stateUpdatedAt": 1797910937655
+    "stateUpdatedAt": 1797910986536
   }
 }
