@@ -414,6 +414,15 @@
       "query": "Thé",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "tisanes",
+      "name": "Tisanes",
+      "family": "tisanes",
+      "baseUnit": "unité",
+      "query": "Tisanes",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
