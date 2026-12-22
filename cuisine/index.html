@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cuisine Intelligente</title>
+
+  <!-- Mode plein écran sur iPhone et iPad -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cuisine" />
+  <meta name="theme-color" content="#ea580c" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ea580c'/%3E%3Cpath d='M32 64h36v8H32zm4-4c-6 0-11-4.5-11-10.5 0-5.2 3.8-9.5 8.8-10.3C35.6 31.6 42.2 26 50 26s14.4 5.6 16.2 13.2c5 .8 8.8 5.1 8.8 10.3 0 6-5 10.5-11 10.5H36z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ea580c'/%3E%3Cpath d='M32 64h36v8H32zm4-4c-6 0-11-4.5-11-10.5 0-5.2 3.8-9.5 8.8-10.3C35.6 31.6 42.2 26 50 26s14.4 5.6 16.2 13.2c5 .8 8.8 5.1 8.8 10.3 0 6-5 10.5-11 10.5H36z' fill='white'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --border: #e7e2da;
+      --text: #1c1917;
+      --muted: #78716c;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(96px + var(--safe-bottom));
+      line-height: 1.45;
+    }
+
+    /* En-tête */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill-btn.green {
+      background: var(--green-soft);
+      border-color: #bbf7d0;
+      color: var(--green);
+    }
+    .pill-btn:active { transform: scale(0.96); }
+
+    /* Contenu principal */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Tableau de vérification Étape 0 */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .check-label { font-weight: 700; }
+    .check-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge.ok { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
+    .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .badge.err { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn:active { transform: scale(0.97); }
+
+    .status-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #9a3412;
+      display: none;
+    }
+    .status-note.visible { display: block; }
+
+    /* Navigation du bas (4 portes d'entrée) */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+    }
+    .nav-grid {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 64px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 20px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); font-weight: 800; }
+
+    /* Bouton flottant Chef Personnel (Orchestrateur) */
+    .chef-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(78px + var(--safe-bottom));
+      z-index: 36;
+      border: none;
+      border-radius: 999px;
+      background: #1c1917;
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .chef-fab:active { transform: scale(0.95); }
+
+    /* Fenêtres modales */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(28, 25, 23, 0.55);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px calc(20px + var(--safe-bottom));
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
+    }
+    @media (min-width: 600px) {
+      .modal-bg { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; padding: 20px; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .close-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      background: var(--bg);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🍳</div>
+        <div>
+          <h1>Cuisine Intelligente</h1>
+          <p id="net-status">Vérification en cours…</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" class="pill-btn green" title="Retourner à ÉcoPanier Familial">🛒 ÉcoPanier</a>
+        <button type="button" id="btn-open-settings" class="pill-btn" title="Réglages et sauvegarde">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ONGLET 1 : MON LIVRE -->
+    <section id="panel-book" class="tab-panel active">
+      <div class="card">
+        <h2>Étape 0 : Fondations en place</h2>
+        <p>Ce tableau vérifie que ton appareil est prêt avant d'ajouter tes recettes et ton Worker.</p>
+
+        <ul class="check-list">
+          <li class="check-item">
+            <div>
+              <span class="check-label">Classeur interne (IndexedDB)</span>
+              <span id="diag-db-sub" class="check-sub">Ouverture en cours…</span>
+            </div>
+            <span id="diag-db-badge" class="badge warn">En cours</span>
+          </li>
+          <li class="check-item">
+            <div>
+              <span class="check-label">Mode hors ligne (Service Worker)</span>
+              <span id="diag-sw-sub" class="check-sub">Vérification du cache…</span>
+            </div>
+            <span id="diag-sw-badge" class="badge warn">En cours</span>
+          </li>
+          <li class="check-item">
+            <div>
+              <span class="check-label">Pont ÉcoPanier Familial (lecture seule)</span>
+              <span id="diag-eco-sub" class="check-sub">Recherche des listes existantes…</span>
+            </div>
+            <span id="diag-eco-badge" class="badge warn">En cours</span>
+          </li>
+          <li class="check-item">
+            <div>
+              <span class="check-label">Worker Cloudflare (ecopanier-sync)</span>
+              <span id="diag-worker-sub" class="check-sub">Sera branché au Pas 5</span>
+            </div>
+            <span id="diag-worker-badge" class="badge warn">Pas 5</span>
+          </li>
+        </ul>
+
+        <div class="btn-row">
+          <button type="button" id="btn-test-db" class="btn primary">Tester le classeur</button>
+          <button type="button" id="btn-refresh-diag" class="btn secondary">Actualiser</button>
+        </div>
+        <div id="diag-message" class="status-note"></div>
+      </div>
+
+      <div class="card">
+        <h2>📖 Mon livre</h2>
+        <p>À l'<strong>Étape 1</strong>, c'est ici que tu importeras tes pages de livres, tes fiches HelloFresh / Goodfood / Cook it (avec réorganisation logique) et tes recherches rapides.</p>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : MES REPAS -->
+    <section id="panel-meals" class="tab-panel">
+      <div class="card">
+        <h2>📅 Mes repas</h2>
+        <p>À l'<strong>Étape 3</strong>, cet onglet affichera ton calendrier de la semaine, la liste <em>Préparation la veille</em> et la reconstitution de plats à partir d'une photo (clairement marquée <strong>Estimation IA</strong>).</p>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : MON ÉPICERIE -->
+    <section id="panel-grocery" class="tab-panel">
+      <div class="card">
+        <h2>🧺 Mon épicerie</h2>
+        <p>À l'<strong>Étape 2</strong>, cet onglet fusionnera les ingrédients de tes recettes via le dictionnaire central, les traduira en vrais formats d'épicerie et t'affichera ton inventaire ÉcoPanier pour validation manuelle (règle <strong>zéro déduction silencieuse</strong>).</p>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : JE CUISINE -->
+    <section id="panel-cook" class="tab-panel">
+      <div class="card">
+        <h2>🔥 Je cuisine</h2>
+        <p>Aux <strong>Étapes 1 et 4</strong>, cet écran passera en mode gros caractères sur le comptoir avec maintien d'écran allumé (<em>Wake Lock</em>), voix <code>fr-CA</code>, rappels <em>brasser / virer</em> et commandes en parallèle (Apple Watch, Toucher le dos, Bluetooth HID, zone tactile géante).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bouton persistant Orchestrateur -->
+  <button type="button" id="btn-open-chef" class="chef-fab" aria-label="Ouvrir le Chef Personnel">
+    <span>👨‍🍳</span><span>Chef Personnel</span>
+  </button>
+
+  <!-- Navigation 4 onglets -->
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <div class="nav-grid">
+      <button type="button" class="nav-btn active" data-tab="book">
+        <span class="ico">📖</span><span>Mon livre</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="meals">
+        <span class="ico">📅</span><span>Mes repas</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="grocery">
+        <span class="ico">🧺</span><span>Mon épicerie</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cook">
+        <span class="ico">🔥</span><span>Je cuisine</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Chef Personnel -->
+  <div id="modal-chef" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="chef-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="chef-title">👨‍🍳 Chef Personnel (Orchestrateur)</h3>
+        <button type="button" class="close-btn" data-close="modal-chef">&times;</button>
+      </div>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 0;">
+        Cet assistant restera accessible depuis les 4 écrans pour déléguer tes demandes aux 5 spécialistes (Capture, Culinaire, Bibliothécaire, Épicerie et Assistant de cuisine), toujours avec aperçu avant de modifier tes listes.
+      </p>
+      <p id="chef-context" style="font-size: 12px; font-weight: 700; color: var(--accent);"></p>
+      <button type="button" class="btn primary" data-close="modal-chef" style="width: 100%;">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Modal Réglages & Sauvegarde -->
+  <div id="modal-settings" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="settings-title">⚙️ Réglages & Sauvegarde</h3>
+        <button type="button" class="close-btn" data-close="modal-settings">&times;</button>
+      </div>
+
+      <div class="field">
+        <label for="input-worker-url">Adresse du Worker Cloudflare (ecopanier-sync)</label>
+        <input id="input-worker-url" type="url" placeholder="https://ecopanier-sync.marclouisseize.workers.dev" />
+      </div>
+
+      <div class="btn-row" style="margin-bottom: 14px;">
+        <button type="button" id="btn-save-settings" class="btn primary">Enregistrer l'adresse</button>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin: 14px 0;" />
+
+      <div class="btn-row">
+        <button type="button" id="btn-export-json" class="btn secondary">Exporter sauvegarde JSON</button>
+        <label class="btn secondary" style="display: inline-flex; align-items: center;">
+          Importer JSON
+          <input id="input-import-json" type="file" accept="application/json" style="display: none;" />
+        </label>
+      </div>
+      <div id="settings-message" class="status-note"></div>
+    </div>
+  </div>
+
+  <script src="./db.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_WORKER_URL = 'https://ecopanier-sync.marclouisseize.workers.dev';
+      let currentTab = 'book';
+
+      const TAB_LABELS = {
+        book: 'Mon livre',
+        meals: 'Mes repas',
+        grocery: 'Mon épicerie',
+        cook: 'Je cuisine'
+      };
+
+      function showNote(id, text) {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.classList.add('visible');
+      }
+
+      function updateNetworkLabel() {
+        const el = document.getElementById('net-status');
+        el.textContent = navigator.onLine
+          ? 'En ligne · Prêt pour synchro'
+          : 'Hors ligne · Mode avion actif';
+      }
+
+      function setBadge(id, text, type) {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = 'badge ' + type;
+      }
+
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('active', p.id === 'panel-' + tab);
+        });
+        document.querySelectorAll('.nav-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      // Vérifie en LECTURE SEULE les listes d'ÉcoPanier sans jamais les modifier
+      function checkEcoPanierBridge() {
+        try {
+          const week = JSON.parse(localStorage.getItem('ecopanier_week_v1') || '[]');
+          const inv = JSON.parse(localStorage.getItem('ecopanier_inventory_v1') || '[]');
+          const cat = JSON.parse(localStorage.getItem('ecopanier_catalog_v1') || '[]');
+
+          if (week.length || inv.length || cat.length) {
+            document.getElementById('diag-eco-sub').textContent =
+              `${week.length} achat(s) ·${inv.length} en inventaire · ${cat.length} produit(s) catalogue`;
+            setBadge('diag-eco-badge', 'Connecté', 'ok');
+          } else {
+            document.getElementById('diag-eco-sub').textContent =
+              'Ouvre ÉcoPanier une fois sur cet appareil pour voir les données locales';
+            setBadge('diag-eco-badge', 'Prêt', 'ok');
+          }
+        } catch (err) {
+          document.getElementById('diag-eco-sub').textContent = 'Lecture locale impossible';
+          setBadge('diag-eco-badge', 'À vérifier', 'warn');
+        }
+      }
+
+      async function runDiagnostics() {
+        updateNetworkLabel();
+        checkEcoPanierBridge();
+
+        // 1. IndexedDB
+        try {
+          await window.CuisineDB.open();
+          const stats = await window.CuisineDB.getStats();
+          document.getElementById('diag-db-sub').textContent =
+            `${stats.recipes} recette(s) ·${stats.versions} version(s) · ${stats.dictionary} ingrédient(s)`; setBadge('diag-db-badge', 'Actif', 'ok');  const savedUrl = await window.CuisineDB.getSetting('workerUrl', DEFAULT_WORKER_URL); document.getElementById('input-worker-url').value = savedUrl; document.getElementById('diag-worker-sub').textContent = savedUrl; } catch (err) { document.getElementById('diag-db-sub').textContent = err.message \vert{}\vert{} 'Erreur IndexedDB'; setBadge('diag-db-badge', 'Erreur', 'err'); }  // 2. Service Worker (hors ligne) if ('serviceWorker' in navigator) { try { const reg = await navigator.serviceWorker.register('./sw.js'); if (reg.active \vert{}\vert{} navigator.serviceWorker.controller) { document.getElementById('diag-sw-sub').textContent = 'Prêt pour le mode avion'; setBadge('diag-sw-badge', 'Actif', 'ok'); } else { document.getElementById('diag-sw-sub').textContent = 'Installé — actualise 1 fois pour activer'; setBadge('diag-sw-badge', 'Installé', 'warn'); } } catch (err) { document.getElementById('diag-sw-sub').textContent = 'Non actif (HTTPS requis)'; setBadge('diag-sw-badge', 'Inactif', 'warn'); } } else { document.getElementById('diag-sw-sub').textContent = 'Non supporté sur ce navigateur'; setBadge('diag-sw-badge', 'Inactif', 'warn'); } }  // Test non destructif : vérifie l'écriture + la règle "transcrite intouchable" async function runStorageSelfTest() { try { const testId = 'ver_test_immuable'; const existing = await window.CuisineDB.get('versions', testId); if (!existing) { await window.CuisineDB.saveVersion({ id: testId, recipeId: 'rec_test_socle', originType: 'transcrite', title: 'Test socle (original protégé)' }); }  let protectionOk = false; try { await window.CuisineDB.saveVersion({ id: testId, recipeId: 'rec_test_socle', originType: 'transcrite', title: 'Tentative écrasement interdite' }); } catch (expectedErr) { protectionOk = true; }  // Nettoyage de la fiche de test await window.CuisineDB.softDelete('versions', testId); await runDiagnostics();  showNote( 'diag-message', protectionOk ? '✅ Test réussi : le classeur IndexedDB fonctionne et protège bien les recettes originales contre tout écrasement.' : '⚠️ Écriture OK, mais la protection anti-écrasement a besoin d’être vérifiée.' ); } catch (err) { showNote('diag-message', '❌ Erreur durant le test : ' + (err.message \vert{}\vert{} err)); } }  // Événements document.querySelectorAll('.nav-btn').forEach((btn) => { btn.addEventListener('click', () => switchTab(btn.dataset.tab)); });  document.getElementById('btn-open-chef').addEventListener('click', () => { document.getElementById('chef-context').textContent = 'Écran actif détecté : ' + TAB_LABELS[currentTab]; openModal('modal-chef'); });  document.getElementById('btn-open-settings').addEventListener('click', () => { openModal('modal-settings'); });  document.querySelectorAll('[data-close]').forEach((btn) => { btn.addEventListener('click', () => closeModal(btn.dataset.close)); });  document.querySelectorAll('.modal-bg').forEach((bg) => { bg.addEventListener('click', (e) => { if (e.target === bg) closeModal(bg.id); }); });  document.getElementById('btn-test-db').addEventListener('click', runStorageSelfTest); document.getElementById('btn-refresh-diag').addEventListener('click', runDiagnostics);  document.getElementById('btn-save-settings').addEventListener('click', async () => { const val = document.getElementById('input-worker-url').value.trim(); if (!val) return; await window.CuisineDB.setSetting('workerUrl', val); document.getElementById('diag-worker-sub').textContent = val; showNote('settings-message', '✅ Adresse du Worker enregistrée.'); });  document.getElementById('btn-export-json').addEventListener('click', async () => { const data = await window.CuisineDB.exportAll(); const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `cuisine_intelligente_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showNote('settings-message', '✅ Fichier de sauvegarde JSON téléchargé.');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const res = await window.CuisineDB.importAll(parsed);
+          await runDiagnostics();
+          showNote('settings-message', `✅ Importation terminée (${res.importedCount}
