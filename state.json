@@ -721,13 +721,13 @@
     }
   ],
   "settings": {
-    "maxStores": 1,
+    "maxStores": 2,
     "minSave": 0,
     "rejectedOffers": {
       "beurre": []
     },
     "groupMode": "store",
     "customAisles": {},
-    "stateUpdatedAt": 1797948144226
+    "stateUpdatedAt": 1797948150867
   }
 }
