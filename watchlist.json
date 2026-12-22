@@ -405,6 +405,15 @@
       "query": "Pacanes",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "the",
+      "name": "Thé",
+      "family": "the",
+      "baseUnit": "unité",
+      "query": "Thé",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
