@@ -1,6 +1,7 @@
-/* Cuisine Intelligente — Décodeur logique hors ligne (HelloFresh / Goodfood / Cook it)
- * Respecte les 7 règles du décodeur, la protection de "transcrite",
- * fieldConfidence et les alertes allergènes sans garantie d'absence.
+/* Cuisine Intelligente — Décodeur logique hors ligne v2
+ * Gère les fiches HelloFresh / Goodfood / Cook it, textes bruts ET copier-coller complets
+ * de pages web (ex. Ricardo : menu, doublon Mode cuisine, sous-groupes, mesures doubles, commentaires).
+ * Respecte les 7 règles, la protection de "transcrite", fieldConfidence et allergènes sans garantie.
  */
 (function () {
   'use strict';
@@ -22,6 +23,12 @@
     return new RegExp(`(?:^|[^a-z0-9])(?:${pattern})(?=$|[^a-z0-9])`, 'i').test(normStr);
   }
 
+  function stripBullet(line) {
+    return String(line || '')
+      .replace(/^[\s•\-*–·▪▫]+/, '')
+      .trim();
+  }
+
   // ---------- 1. Allergènes courants (Canada / Québec) ----------
   const ALLERGEN_RULES = [
     {
@@ -40,6 +47,7 @@
       patterns:
         'lait|beurre|creme|fromage|parmesan|cheddar|mozzarella|feta|yogourt|yaourt|ricotta|babeurre|lactoserum|ghee|mascarpone|brie|gruyere|emmental|halloumi|provolone|gouda|monterey|queso',
       exclude: [
+        'cuillere a creme glacee',
         'lait de coco',
         "lait d'amande",
         "lait d'amandes",
@@ -244,6 +252,7 @@
     if (n.includes('hellofresh') || n.includes('hello fresh')) return 'HelloFresh';
     if (n.includes('goodfood') || n.includes('good food') || n.includes('marche goodfood')) return 'Goodfood';
     if (n.includes('cook it') || n.includes('cookit')) return 'Cook it';
+    if (n.includes('ricardo')) return 'Ricardo';
     if (hasWord(n, 'page|chapitre|edition|isbn')) return 'livre';
     return 'autre';
   }
@@ -283,34 +292,38 @@
     return Math.round(total * 1000) / 1000;
   }
 
+  const END_BOUND = "(?=$|[\\s.,';()/])";
   const UNIT_DEFS = [
-    { re: /^(?:c\.\s*à\s*soupe|c\.\s*à\s*s\.?|cuillères?\s*à\s*soupe|cs)\b/i, unit: 'c. à soupe' },
-    { re: /^(?:c\.\s*à\s*thé|c\.\s*à\s*t\.?|cuillères?\s*à\s*thé|ct)\b/i, unit: 'c. à thé' },
-    { re: /^(?:c\.\s*à\s*café|cuillères?\s*à\s*café)\b/i, unit: 'c. à café' },
-    { re: /^(?:tasses?|ts)\b/i, unit: 'tasse' },
-    { re: /^(?:ml|mL|millilitres?)(?=$|[\s.,'])/, unit: 'ml' },
-    { re: /^(?:cl|centilitres?)(?=$|[\s.,'])/i, unit: 'cl' },
-    { re: /^(?:L|l|litres?)(?=$|[\s.,'])/, unit: 'L' },
-    { re: /^(?:kg|kilogrammes?)(?=$|[\s.,'])/i, unit: 'kg' },
-    { re: /^(?:g|gr|grammes?)(?=$|[\s.,'])/i, unit: 'g' },
-    { re: /^(?:oz|onces?)(?=$|[\s.,'])/i, unit: 'oz' },
-    { re: /^(?:lb|livres?)(?=$|[\s.,'])/i, unit: 'lb' },
-    { re: /^(?:gousses?)\b/i, unit: 'gousse' },
-    { re: /^(?:bo[iî]tes?)\b/i, unit: 'boîte' },
-    { re: /^(?:conserves?)\b/i, unit: 'conserve' },
-    { re: /^(?:sachets?)\b/i, unit: 'sachet' },
-    { re: /^(?:paquets?|pqts?)\b/i, unit: 'paquet' },
-    { re: /^(?:bocaux|bocal|pots?)\b/i, unit: 'bocal' },
-    { re: /^(?:bouteilles?)\b/i, unit: 'bouteille' },
-    { re: /^(?:bottes?)\b/i, unit: 'botte' },
-    { re: /^(?:tranches?)\b/i, unit: 'tranche' },
-    { re: /^(?:morceaux?)\b/i, unit: 'morceau' },
-    { re: /^(?:pincées?)\b/i, unit: 'pincée' },
-    { re: /^(?:branches?|brins?)\b/i, unit: 'branche' },
-    { re: /^(?:cubes?)\b/i, unit: 'cube' },
-    { re: /^(?:poitrines?)\b/i, unit: 'poitrine' },
-    { re: /^(?:filets?)\b/i, unit: 'filet' },
-    { re: /^(?:unités?)\b/i, unit: 'unité' },
+    { re: new RegExp(`^(?:c\\.\\s*à\\s*soupe|c\\.\\s*à\\s*s\\.?|cuillères?\\s*à\\s*soupe|cs)${END_BOUND}`, 'i'), unit: 'c. à soupe' },
+    { re: new RegExp(`^(?:c\\.\\s*à\\s*thé|c\\.\\s*à\\s*t\\.?|cuillères?\\s*à\\s*thé|ct)${END_BOUND}`, 'i'), unit: 'c. à thé' },
+    { re: new RegExp(`^(?:c\\.\\s*à\\s*café|cuillères?\\s*à\\s*café)${END_BOUND}`, 'i'), unit: 'c. à café' },
+    { re: new RegExp(`^(?:tasses?|ts)${END_BOUND}`, 'i'), unit: 'tasse' },
+    { re: /^(?:ml|mL|millilitres?)(?=$|[\s.,'/()])/, unit: 'ml' },
+    { re: /^(?:cl|centilitres?)(?=$|[\s.,'/()])/i, unit: 'cl' },
+    { re: /^(?:L|l|litres?)(?=$|[\s.,'/()])/, unit: 'L' },
+    { re: /^(?:kg|kilogrammes?)(?=$|[\s.,'/()])/i, unit: 'kg' },
+    { re: /^(?:g|gr|grammes?)(?=$|[\s.,'/()])/i, unit: 'g' },
+    { re: /^(?:oz|onces?)(?=$|[\s.,'/()])/i, unit: 'oz' },
+    { re: /^(?:lb|livres?)(?=$|[\s.,'/()])/i, unit: 'lb' },
+    { re: new RegExp(`^(?:gousses?)${END_BOUND}`, 'i'), unit: 'gousse' },
+    { re: new RegExp(`^(?:têtes?)${END_BOUND}`, 'i'), unit: 'tête' },
+    { re: new RegExp(`^(?:bâtons?)${END_BOUND}`, 'i'), unit: 'bâton' },
+    { re: new RegExp(`^(?:feuilles?)${END_BOUND}`, 'i'), unit: 'feuille' },
+    { re: new RegExp(`^(?:bo[iî]tes?)${END_BOUND}`, 'i'), unit: 'boîte' },
+    { re: new RegExp(`^(?:conserves?)${END_BOUND}`, 'i'), unit: 'conserve' },
+    { re: new RegExp(`^(?:sachets?)${END_BOUND}`, 'i'), unit: 'sachet' },
+    { re: new RegExp(`^(?:paquets?|pqts?)${END_BOUND}`, 'i'), unit: 'paquet' },
+    { re: new RegExp(`^(?:bocaux|bocal|pots?)${END_BOUND}`, 'i'), unit: 'bocal' },
+    { re: new RegExp(`^(?:bouteilles?)${END_BOUND}`, 'i'), unit: 'bouteille' },
+    { re: new RegExp(`^(?:bottes?)${END_BOUND}`, 'i'), unit: 'botte' },
+    { re: new RegExp(`^(?:tranches?)${END_BOUND}`, 'i'), unit: 'tranche' },
+    { re: new RegExp(`^(?:morceaux?)${END_BOUND}`, 'i'), unit: 'morceau' },
+    { re: new RegExp(`^(?:pincées?)${END_BOUND}`, 'i'), unit: 'pincée' },
+    { re: new RegExp(`^(?:branches?|brins?)${END_BOUND}`, 'i'), unit: 'branche' },
+    { re: new RegExp(`^(?:cubes?)${END_BOUND}`, 'i'), unit: 'cube' },
+    { re: new RegExp(`^(?:poitrines?)${END_BOUND}`, 'i'), unit: 'poitrine' },
+    { re: new RegExp(`^(?:filets?)${END_BOUND}`, 'i'), unit: 'filet' },
+    { re: new RegExp(`^(?:unités?)${END_BOUND}`, 'i'), unit: 'unité' },
   ];
 
   const COMMERCIAL_PACK_RE = /\b(?:boite|conserve|sachet|paquet|bocal|bouteille|bloc|sac|barquette|format|pot)\b/i;
@@ -326,14 +339,13 @@
       .trim();
   }
 
-  function parseIngredientLine(rawLine) {
-    const cleaned = String(rawLine || '')
-      .replace(/^[\s•\-*–·▪▫]+/, '')
-      .trim();
+  function parseIngredientLine(rawLine, group = null) {
+    const cleaned = stripBullet(rawLine);
     if (!cleaned) return null;
 
     let qty = null;
     let unit = null;
+    let altMeasure = null;
     let rest = cleaned;
 
     const qtyMatch = cleaned.match(
@@ -353,6 +365,13 @@
       }
     }
 
+    // Extraire une mesure équivalente entre parenthèses juste après l'unité (ex. "(1 c. à soupe)", "(7 ½ lb)")
+    const altM = rest.match(/^\(([^)]{1,28})\)\s*(.*)$/);
+    if (altM && /\d|[½¼¾⅓⅔]/.test(altM[1])) {
+      altMeasure = altM[1].trim();
+      rest = altM[2].trim();
+    }
+
     rest = rest.replace(/^(?:de\s+|du\s+|des\s+|d['’]\s*)/i, '').trim();
 
     let name = rest;
@@ -364,7 +383,7 @@
     }
 
     const isToTaste = /\b(?:au gout|selon le gout|au besoin|facultatif)\b/i.test(norm(cleaned));
-    const hasUncertainMarker = /(?:\?\?|illisible|\[|\benv\.?\b|\benviron\b)/i.test(norm(cleaned));
+    const hasUncertainMarker = /(?:\?\?|illisible|\[|\benv\.?\b)/i.test(norm(cleaned));
 
     const mystery = detectMysteryKit(cleaned);
     const allergens = [...new Set([...detectAllergens(cleaned), ...mystery.extraAllergens])];
@@ -383,7 +402,7 @@
       note = qty === null ? 'Quantité non précisée dans la source — à vérifier.' : 'Quantité approximative à vérifier.';
     }
 
-    return {
+    const item = {
       raw: cleaned,
       qty,
       unit,
@@ -397,6 +416,9 @@
       confidence,
       note,
     };
+    if (altMeasure) item.altMeasure = altMeasure;
+    if (group) item.group = group;
+    return item;
   }
 
   // ---------- 4. Voix fr-CA sans abréviations ambigües (Règle 7) ----------
@@ -448,7 +470,7 @@
 
     s = s.replace(/(\d+)\s*°\s*F\b/gi, '$1 degrés Fahrenheit');
     s = s.replace(/(\d+)\s*°\s*C\b/gi, '$1 degrés Celsius');
-    s = s.replace(/(\d+)\s*°(?=$|[\s.,;])/g, '$1 degrés');
+    s = s.replace(/(\d+)\s*°(?=$|[\s.,;/])/g, '$1 degrés');
 
     s = s
       .replace(/½|\b1\/2\b/g, 'une demie')
@@ -460,32 +482,32 @@
     s = s.replace(/(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)/g, '$1 à $2');
 
     s = s.replace(/(\d+)\s*h\s*(\d+)\b/gi, (_, h, m) => `${numToFrWord(h, true)} ${Number(h) > 1 ? 'heures' : 'heure'} ${m}`);
-    s = s.replace(/(\d+)\s*h(?=$|[\s.,;])/gi, (_, h) => `${numToFrWord(h, true)} ${Number(h) > 1 ? 'heures' : 'heure'}`);
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*min\.?(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+)\s*h(?=$|[\s.,;/])/gi, (_, h) => `${numToFrWord(h, true)} ${Number(h) > 1 ? 'heures' : 'heure'}`);
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*min\.?(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(String(n).replace(',', '.')) > 1 ? 'minutes' : 'minute'}`
     );
-    s = s.replace(/(\d+)\s*(?:sec\.?|s)(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+)\s*(?:sec\.?|s)(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(n) > 1 ? 'secondes' : 'seconde'}`
     );
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*ml(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*ml(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(String(n).replace(',', '.')) > 1 ? 'millilitres' : 'millilitre'}`
     );
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*cl(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*cl(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(String(n).replace(',', '.')) > 1 ? 'centilitres' : 'centilitre'}`
     );
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*kg(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*kg(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(String(n).replace(',', '.')) > 1 ? 'kilogrammes' : 'kilogramme'}`
     );
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*gr?\.?(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*gr?\.?(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(String(n).replace(',', '.')) > 1 ? 'grammes' : 'gramme'}`
     );
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*l(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*l(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(String(n).replace(',', '.')) > 1 ? 'litres' : 'litre'}`
     );
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*oz\.?(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*oz\.?(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(String(n).replace(',', '.')) > 1 ? 'onces' : 'once'}`
     );
-    s = s.replace(/(\d+(?:[.,]\d+)?)\s*lb\.?(?=$|[\s.,;])/gi, (_, n) =>
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*lb\.?(?=$|[\s.,;/])/gi, (_, n) =>
       `${n} ${Number(String(n).replace(',', '.')) > 1 ? 'livres' : 'livre'}`
     );
 
@@ -550,7 +572,7 @@
 
     const isProtein = hasWord(
       n,
-      'poulet|boeuf|porc|saumon|poisson|morue|crevettes?|tofu|steak|escalope|poitrine|boulettes?|saucisses?|canard|dinde|agneau'
+      'poulet|boeuf|porc|saumon|poisson|morue|crevettes?|tofu|steak|escalope|poitrine|boulettes?|saucisses?|canard|dinde|agneau|jarrets?'
     );
     const wantsFlip = hasWord(n, 'retourner|retournant|virer|mi.?cuisson|chaque cote');
     const wantsStir = hasWord(
@@ -769,20 +791,31 @@
     return -1;
   }
 
-  function injectQuantitiesIntoStep(stepText, ingredients) {
+  function injectQuantitiesIntoStep(stepText, ingredients, stepGroup = null) {
     let text = stepText;
     const mentioned = [];
 
-    for (const ing of ingredients || []) {
+    // Prioriser les ingrédients du même sous-groupe (ex. "ail" dans Boulettes ≠ "ail" dans Jarrets)
+    const orderedIngredients = [...(ingredients || [])].sort((a, b) => {
+      const aMatch = stepGroup && a.group === stepGroup ? 0 : a.group ? 2 : 1;
+      const bMatch = stepGroup && b.group === stepGroup ? 0 : b.group ? 2 : 1;
+      return aMatch - bMatch;
+    });
+
+    const usedWords = new Set();
+
+    for (const ing of orderedIngredients) {
       const badge = formatQtyBadge(ing);
       if (!badge) continue;
 
       const words = buildNormalizedHint(ing.name)
         .split(' ')
-        .filter((w) => w.length >= 4 && !INGREDIENT_STOP_WORDS.has(w));
+        .filter((w) => w.length >= 3 && !INGREDIENT_STOP_WORDS.has(w));
       if (!words.length) continue;
 
       const coreWord = words[0];
+      if (usedWords.has(coreWord)) continue;
+
       const stem = coreWord.length >= 6 ? coreWord.slice(0, -1) : coreWord;
       const nStep = norm(text);
       const re = new RegExp(`(?:^|[^a-z0-9])(${stem}[a-z0-9]{0,3})(?=$|[^a-z0-9])`, 'i');
@@ -795,6 +828,7 @@
 
       if (/(?:\d|[½¼¾⅓⅔]|un quart|une demi|trois quarts)/.test(before) || /^\s*\(\s*\d/.test(after)) {
         mentioned.push(`${badge} ${ing.name}`);
+        usedWords.add(coreWord);
         continue;
       }
 
@@ -803,6 +837,7 @@
         if (endIdx !== -1) {
           text = `${text.slice(0, endIdx)} (${badge})${text.slice(endIdx)}`;
           mentioned.push(`${badge} ${ing.name}`);
+          usedWords.add(coreWord);
         }
       }
     }
@@ -810,278 +845,264 @@
     return { text, quantitiesMentioned: [...new Set(mentioned)] };
   }
 
-  // ---------- 9. Extraction texte brut -> version "transcrite" ----------
-  function parseRawRecipeText(rawText, options = {}) {
-    const sourceText = String(rawText || '').replace(/\r\n/g, '\n').trim();
-    const lines = sourceText
-      .split('\n')
-      .map((l) => l.trim())
-      .filter(Boolean);
+  // ---------- 9. Extraction intelligente de pages web / copier-coller complets ----------
+  const COMMON_SINGLE_INGS = new Set([
+    'sel', 'poivre', 'eau', 'huile', 'sucre', 'beurre', 'farine', 'oeuf', 'oeufs',
+    'lait', 'creme', 'oignon', 'oignons', 'ail', 'citron', 'lime', 'vinaigre',
+  ]);
 
-    const detectedBrand = options.sourceBrand || detectSourceBrand(sourceText);
-    const sourceRef = String(options.sourceRef || '').trim() || null;
+  function parseDurationMinutes(rawStr) {
+    const n = norm(stripBullet(rawStr));
+    if (!n) return null;
+    const hm = n.match(/(\d+)\s*(?:h|heures?)(?:\s*(\d+)\s*(?:min|minutes?)?)?(?=$|[^a-z])/);
+    if (hm) {
+      return Number(hm[1]) * 60 + (hm[2] ? Number(hm[2]) : 0);
+    }
+    const min = n.match(/(\d+)\s*(?:min|minutes?)(?=$|[^a-z])/);
+    if (min) return Number(min[1]);
+    return null;
+  }
 
-    let title = options.title || null;
+  function isIngredientsHeading(line) {
+    const n = norm(stripBullet(line)).replace(/:$/, '').trim();
+    return /^(?:ingredients?|vous aurez besoin|ce qu'il vous faut|liste d'ingredients)$/.test(n);
+  }
+
+  function isPrepHeading(line, nextLine) {
+    const n = norm(stripBullet(line)).replace(/:$/, '').trim();
+    if (!/^(?:etapes?|preparation|instructions?|directives?|methode|recette|marche a suivre)$/.test(n)) {
+      return false;
+    }
+    // Exclure la ligne de métadonnée "- Préparation" suivie de "- 1 h 30 min"
+    if (nextLine && /^\d+\s*(?:h|heures?|min|minutes?)/i.test(norm(stripBullet(nextLine)))) {
+      if (parseDurationMinutes(nextLine) !== null && stripBullet(nextLine).length <= 20) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function isRecipeStopLine(line) {
+    const n = norm(stripBullet(line));
+    return /^(?:une question au sujet|vous avez besoin d'aide|ajouter a ma liste|ajouter a mon menu|ajouter a mes recettes|passer en mode cuisine|note de l'equipe|note personnelle|creer une note|en cours de lecture|commentaires?$|evaluer cette recette|vous aimerez aussi|afficher les commentaires|votre message pour l'assistant|poser une question|a propos$|mon ricardo$|service a la clientele$|infolettre$|offres par textos|©|tous droits reserves|politique de confidentialite|conditions generales|rechercher avec l'ia)/.test(
+      n
+    );
+  }
+
+  function isGluedNavLine(line) {
+    const s = stripBullet(line);
+    if (!s) return false;
+    const n = norm(s);
+    if (/^[a-z]{2,14}(?:[A-Z][a-zà-öø-ÿ]+){2,}/.test(s) && s.length > 26 && s.split(/\s+/).length <= 3) {
+      return true;
+    }
+    if (/^(?:en|fr)[a-z]{2,12}$/i.test(s)) return true;
+    if (/^(?:recettes|boutique|restaurant|abonnements|themes|chroniques|videos|mode cuisine|a propos|mon ricardo)$/.test(n)) {
+      return true;
+    }
+    return false;
+  }
+
+  function looksLikeIngredientLine(rawLine) {
+    const s = stripBullet(rawLine);
+    if (!s || s.length > 165) return false;
+    const n = norm(s);
+    if (/^(?:sel|poivre|sel et poivre|huile d'olive|eau|sucre|beurre)(?:\s+au gout)?$/i.test(n)) {
+      return true;
+    }
+    if (
+      /^\d+\s*(?:h|heures?|min|minutes?|sec|secondes?|\$|%|ans?)\b/i.test(n) &&
+      !/(?:ml|cl|kg|oz|lb|tasse|c\.|boite|conserve|sachet|paquet)/i.test(n)
+    ) {
+      return false;
+    }
+    if (/^\d+\s*(?:ans?|commentaires?|portions?|calories?)/i.test(n)) return false;
+    if (/^\d+[.):]\s+[a-z].{28,}/i.test(n)) return false;
+    if (/^(?:(?:\d+(?:[.,]\d+)?\s+)?(?:\d+\s*\/\s*\d+|[½¼¾⅓⅔⅛⅜⅝⅞]|\d+(?:[.,]\d+)?))\s+[a-z]/i.test(n)) {
+      return true;
+    }
+    if (/\b(?:au gout|selon le gout|facultatif|pincee)\b/i.test(n)) return true;
+    return false;
+  }
+
+  function findNextContentLine(lines, startIdx) {
+    for (let i = startIdx; i < lines.length; i++) {
+      const cleaned = stripBullet(lines[i]);
+      if (cleaned) return cleaned;
+    }
+    return '';
+  }
+
+  function isSubgroupHeader(rawLine, nextLine, inSteps = false) {
+    const stripped = stripBullet(rawLine);
+    const clean = stripped.replace(/:$/, '').trim();
+    if (!clean || clean.length < 2 || clean.length > 52) return false;
+    if (/[0-9½¼¾⅓⅔⅛⅜⅝⅞]/.test(clean)) return false;
+    if (clean.includes(',') || clean.includes('(') || /[.!?]$/.test(clean)) return false;
+    const words = clean.split(/\s+/);
+    if (words.length > 5) return false;
+    const n = norm(clean);
+    if (COMMON_SINGLE_INGS.has(n) || /\b(?:au gout|selon le gout|facultatif|sel et poivre)\b/.test(n)) {
+      return false;
+    }
+    if (stripped.endsWith(':')) return true;
+    if (inSteps) {
+      const startsWithAction = /^(?:prechauffer|placer|dans|porter|ecumer|retirer|desosser|au |a |cuire|passer|remettre|ajouter|poursuivre|rectifier|servir|melanger|hacher|couper|entre-temps|laisser|faire|chauffer|saisir|verser|egoutter|rincer|laver|fouetter|incorporer)/.test(
+        n
+      );
+      if (startsWithAction) return false;
+      return Boolean(nextLine && nextLine.length >= 25);
+    }
+    return Boolean(nextLine && looksLikeIngredientLine(nextLine));
+  }
+
+  function isCleanTitleCandidate(line) {
+    const s = stripBullet(line);
+    if (!s || s.length < 4 || s.length > 110) return false;
+    if (isGluedNavLine(line) || isRecipeStopLine(line)) return false;
+    if (isIngredientsHeading(line) || isPrepHeading(line, null)) return false;
+    const n = norm(s);
+    if (/^\(\d+\)$/.test(s)) return false;
+    if (/^(?:portions?|preparation|cuisson|attente|prix par portion|se congele|oui|non|voir la video|sans noix|sans lactose|sans produits laitiers)/.test(n)) {
+      return false;
+    }
+    if (/^\d+\s*(?:h|heures?|min|minutes?)/.test(n)) return false;
+    if (/\d/.test(s) && looksLikeIngredientLine(s)) return false;
+    if (/[.!?]$/.test(s) && s.length > 55) return false;
+    return true;
+  }
+
+  function extractPageMetadata(lines, fallbackRef) {
     let servings = null;
     let prepTimeMin = null;
     let cookTimeMin = null;
+    let sourceRef = fallbackRef || null;
 
-    let section = 'header';
-    const rawIngLines = [];
-    const rawStepLines = [];
+    for (let i = 0; i < lines.length; i++) {
+      const clean = stripBullet(lines[i]);
+      if (!clean) continue;
+      const n = norm(clean);
+      const next = findNextContentLine(lines, i + 1);
 
-    for (const line of lines) {
-      const n = norm(line);
-
-      if (/^(?:ingredients?|vous aurez besoin|ce qu'il vous faut)\s*:?$/i.test(n)) {
-        section = 'ingredients';
-        continue;
-      }
-      if (/^(?:etapes?|preparation|instructions?|directives?|methode|recette)\s*:?$/i.test(n)) {
-        section = 'steps';
-        continue;
+      if (!sourceRef) {
+        const refM = clean.match(/paru dans le\s+(.{6,80})/i);
+        if (refM) sourceRef = refM[1].trim();
       }
 
-      const servM =
-        n.match(/(?:portions?|pour|rendement)\s*:?\s*(\d+)/i) || n.match(/^(\d+)\s*portions?$/i);
-      if (servM && servings === null) {
-        servings = Number(servM[1]);
-        continue;
-      }
-      const prepM = n.match(/(?:preparation|prep\.?)\s*:?\s*(\d+)\s*min/i);
-      if (prepM && prepTimeMin === null) {
-        prepTimeMin = Number(prepM[1]);
-        continue;
-      }
-      const cookM = n.match(/(?:cuisson|cook)\s*:?\s*(\d+)\s*min/i);
-      if (cookM && cookTimeMin === null) {
-        cookTimeMin = Number(cookM[1]);
-        continue;
+      if (servings === null) {
+        const sInline =
+          n.match(/^(?:portions?|pour|rendement)\s*:?\s*(\d{1,3})\b/) ||
+          n.match(/^(\d{1,3})\s*portions?$/);
+        if (sInline) servings = Number(sInline[1]);
+        else if (/^(?:portions?|rendement):?$/.test(n) && /^\d{1,3}$/.test(next)) {
+          servings = Number(next);
+        }
       }
 
-      if (section === 'header') {
-        if (!title && line.length >= 3 && line.length <= 120) {
-          title = line.replace(/^#+\s*/, '').trim();
+      if (prepTimeMin === null) {
+        const pInline = n.match(/^(?:preparation|prep\.?)\s*:?\s*(.+)$/);
+        if (pInline) {
+          const d = parseDurationMinutes(pInline[1]);
+          if (d !== null) prepTimeMin = d;
+        } else if (/^(?:preparation|prep\.?):?$/.test(n)) {
+          const d = parseDurationMinutes(next);
+          if (d !== null && next.length <= 24) prepTimeMin = d;
+        }
+      }
+
+      if (cookTimeMin === null) {
+        const cInline = n.match(/^(?:cuisson|cook)\s*:?\s*(.+)$/);
+        if (cInline) {
+          const d = parseDurationMinutes(cInline[1]);
+          if (d !== null) cookTimeMin = d;
+        } else if (/^(?:cuisson|cook):?$/.test(n)) {
+          const d = parseDurationMinutes(next);
+          if (d !== null && next.length <= 24) cookTimeMin = d;
+        }
+      }
+    }
+
+    return { servings, prepTimeMin, cookTimeMin, sourceRef };
+  }
+
+  function findBestRecipeBlock(lines) {
+    const candidates = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      if (!isIngredientsHeading(lines[i])) continue;
+      const startsWithBullet = /^[\s•\-*–·▪▫]+/.test(lines[i]);
+
+      let prepIdx = -1;
+      for (let j = i + 1; j < lines.length; j++) {
+        if (isIngredientsHeading(lines[j])) break;
+        const nextAfterJ = findNextContentLine(lines, j + 1);
+        if (isPrepHeading(lines[j], nextAfterJ)) {
+          prepIdx = j;
+          break;
+        }
+      }
+      if (prepIdx === -1) continue;
+
+      const ingSlice = [];
+      let realIngCount = 0;
+      let noiseCount = 0;
+      for (let k = i + 1; k < prepIdx; k++) {
+        const raw = lines[k];
+        const clean = stripBullet(raw);
+        if (!clean) continue;
+        if (isRecipeStopLine(raw)) break;
+        if (isGluedNavLine(raw)) {
+          noiseCount++;
           continue;
         }
-        if (/^[-•*–]/.test(line) || /^(?:\d+\s*\/\s*\d+|[½¼¾⅓⅔]|\d)/.test(line)) {
-          section = 'ingredients';
-        }
+        if (looksLikeIngredientLine(raw)) realIngCount++;
+        ingSlice.push(raw);
       }
 
-      if (section === 'ingredients') {
-        if (/^(?:etape\s+)?\d+[.):]\s+[a-z].{20,}/i.test(n)) {
-          section = 'steps';
-          rawStepLines.push(line.replace(/^(?:étape\s+)?\d+[.):]\s*/i, '').trim());
-        } else {
-          rawIngLines.push(line);
+      if (realIngCount === 0) continue;
+
+      const stepSlice = [];
+      let stepSentenceCount = 0;
+      for (let k = prepIdx + 1; k < lines.length; k++) {
+        const raw = lines[k];
+        const clean = stripBullet(raw);
+        if (!clean) continue;
+        if (isRecipeStopLine(raw) || isIngredientsHeading(raw) || /^mode cuisine$/i.test(norm(clean))) {
+          break;
         }
-      } else if (section === 'steps') {
-        rawStepLines.push(line.replace(/^(?:étape\s+)?\d+[.):]\s*/i, '').trim());
+        if (clean.length >= 25) stepSentenceCount++;
+        stepSlice.push(raw);
       }
+
+      const prev1 = i > 0 ? stripBullet(lines[i - 1]) : '';
+      const prev2 = i > 1 ? stripBullet(lines[i - 2]) : '';
+      const hasModeCuisine = /^mode cuisine$/i.test(norm(prev1)) || /^mode cuisine$/i.test(norm(prev2));
+      const hasTitleDirectlyAbove = isCleanTitleCandidate(prev1);
+
+      const score =
+        realIngCount * 4 +
+        stepSentenceCount * 3 -
+        noiseCount * 5 +
+        (startsWithBullet ? -15 : 10) +
+        (hasModeCuisine ? 18 : 0) +
+        (hasTitleDirectlyAbove ? 8 : 0);
+
+      candidates.push({ ingIdx: i, prepIdx, ingSlice, stepSlice, score });
     }
 
-    const ingredients = rawIngLines.map(parseIngredientLine).filter(Boolean);
-    const steps = rawStepLines
-      .map((txt, idx) => ({
-        index: idx + 1,
-        text: txt,
-        confidence: /\?\?|illisible/i.test(txt) ? 'to_verify' : 'confirmed',
-        note: /\?\?|illisible/i.test(txt) ? 'Passage incertain à vérifier.' : null,
-      }))
-      .filter((s) => s.text);
-
-    const transcrite = {
-      originType: 'transcrite',
-      parentVersionId: null,
-      reason: 'Transcription fidèle du texte source (version originale protégée).',
-      title: title || 'Recette importée (à nommer)',
-      servings,
-      prepTimeMin,
-      cookTimeMin,
-      prepAhead: [],
-      ingredients,
-      steps,
-      fieldConfidence: {
-        title: title ? 'confirmed' : 'to_verify',
-        servings: servings !== null ? 'confirmed' : 'to_verify',
-        prepTimeMin: prepTimeMin !== null ? 'confirmed' : 'to_verify',
-        cookTimeMin: cookTimeMin !== null ? 'confirmed' : 'to_verify',
-      },
-    };
-
-    const adaptee =
-      options.autoProposeLogical === false ? null : decodeToLogicalVersion(transcrite, options);
-
-    const allAllergens = [
-      ...new Set([
-        ...detectAllergens(sourceText),
-        ...ingredients.flatMap((i) => i.allergens || []),
-      ]),
-    ];
-    const hasMystery = ingredients.some((i) => i.isMysteryKit);
-
-    return {
-      sourceRef,
-      sourceBrand: detectedBrand,
-      allergens: allAllergens,
-      allergenWarning: hasMystery
-        ? `${ALLERGEN_WARNING} Attention particulière aux sachets/mélanges reconstitués (Estimation IA).`
-        : ALLERGEN_WARNING,
-      transcrite,
-      adaptee,
-    };
+    if (!candidates.length) return null;
+    candidates.sort((a, b) => b.score - a.score);
+    return candidates[0];
   }
 
-  // ---------- 10. Décodeur logique : "transcrite" -> version fille "adaptee" ----------
-  function decodeToLogicalVersion(transcriteVersion, options = {}) {
-    if (!transcriteVersion || typeof transcriteVersion !== 'object') {
-      throw new Error('Version transcrite invalide.');
-    }
+  function resolveTitle(lines, bestBlock, explicitTitle) {
+    if (explicitTitle) return explicitTitle;
 
-    const ingredients = (transcriteVersion.ingredients || []).map((ing) => {
-      const parsed = ing.raw ? parseIngredientLine(ing.raw) : null;
-      const mystery = ing.isMysteryKit
-        ? {
-            isMysteryKit: true,
-            suggestedSubstitute: ing.suggestedSubstitute || parsed?.suggestedSubstitute || null,
-            extraAllergens: parsed?.allergens || [],
-          }
-        : detectMysteryKit(ing.raw || ing.name || '');
-
-      const allergens = [
-        ...new Set([
-          ...(Array.isArray(ing.allergens) ? ing.allergens : []),
-          ...detectAllergens(ing.raw || ing.name || ''),
-          ...(mystery.extraAllergens || []),
-        ]),
-      ];
-
-      let confidence = ing.confidence || 'to_verify';
-      if (mystery.isMysteryKit) confidence = 'ai_estimate';
-
-      return {
-        raw: String(ing.raw || ing.name || '').trim(),
-        qty: ing.qty === undefined ? null : ing.qty,
-        unit: ing.unit || null,
-        name: String(ing.name || ing.raw || '').trim(),
-        prep: ing.prep || null,
-        normalizedHint: ing.normalizedHint || buildNormalizedHint(ing.name || ing.raw || ''),
-        isCommercialPack: Boolean(
-          ing.isCommercialPack || mystery.isMysteryKit || parsed?.isCommercialPack
-        ),
-        isMysteryKit: Boolean(mystery.isMysteryKit),
-        suggestedSubstitute: ing.suggestedSubstitute || mystery.suggestedSubstitute || null,
-        allergens,
-        confidence,
-        note:
-          ing.note ||
-          (mystery.isMysteryKit
-            ? 'Équivalent maison québécois estimé — vérifie les allergènes du sachet d’origine.'
-            : null),
-      };
-    });
-
-    const expanded = [];
-    (transcriteVersion.steps || []).forEach((st, origIdx) => {
-      const atoms = splitIntoAtomicSteps(st.text || '');
-      atoms.forEach((atomText) => {
-        const cls = classifyStep(atomText);
-        expanded.push({
-          origIdx,
-          phase: cls.phase,
-          priority: cls.priority,
-          duration: cls.duration,
-          rawText: atomText,
-          confidence:
-            st.confidence === 'to_verify'
-              ? 'to_verify'
-              : st.confidence === 'ai_estimate'
-              ? 'ai_estimate'
-              : 'confirmed',
-          note: st.note || null,
-        });
-      });
-    });
-
-    expanded.sort((a, b) => {
-      if (a.priority !== b.priority) return a.priority - b.priority;
-      if (a.phase === 'cuisson' && b.phase === 'cuisson' && b.duration !== a.duration) {
-        return b.duration - a.duration;
-      }
-      return a.origIdx - b.origIdx;
-    });
-
-    const steps = expanded.map((item, idx) => {
-      const withQty = injectQuantitiesIntoStep(item.rawText, ingredients);
-      const { timer, checkpoints } = extractTimerAndCheckpoints(withQty.text);
-      const spokenText = toSpokenTextFrCA(withQty.text);
-
-      let note = item.note;
-      const next = expanded[idx + 1];
-      if (!note && item.phase === 'cuisson' && item.duration >= 600 && next && next.phase === 'cuisson') {
-        note = 'Temps mort utile : enchaîne avec l’étape suivante pendant la cuisson.';
-      }
-
-      return {
-        index: idx + 1,
-        phase: item.phase,
-        text: withQty.text,
-        spokenText,
-        quantitiesMentioned: withQty.quantitiesMentioned,
-        timer,
-        checkpoints,
-        confidence: item.confidence,
-        note: note || null,
-      };
-    });
-
-    const prepAhead = [];
-    for (const ing of ingredients) {
-      if (ing.prep && /hach|eminc|coupe|rape|cube|quartier/i.test(norm(ing.prep))) {
-        prepAhead.push(`Préparer à l’avance : ${ing.name} (${ing.prep}).`);
-      }
-      if (ing.isMysteryKit && ing.suggestedSubstitute) {
-        prepAhead.push(`Pré-mesurer le mélange maison pour « ${ing.name} » (Estimation IA).`);
+    if (bestBlock) {
+      for (let i = bestBlock.ingIdx - 1; i >= Math.max(0, bestBlock.ingIdx - 3); i--) {
+        if (isCleanTitleCandidate(lines[i])) return stripBullet(lines[i]);
       }
     }
-    const hasMarinade = (transcriteVersion.steps || []).some((s) => /marin/i.test(norm(s.text)));
-    if (hasMarinade) prepAhead.push('Faire mariner la veille au frigo pour gagner du temps le jour même.');
 
-    const fc = transcriteVersion.fieldConfidence || {};
-
-    return {
-      originType: 'adaptee',
-      parentVersionId: transcriteVersion.id || null,
-      reason:
-        options.reason ||
-        'Décodage logique hors ligne (7 règles : mise en place, chronologie, micro-étapes, quantités répétées, kits mystères estimés, minuteries/jalons, voix fr-CA).',
-      title: String(transcriteVersion.title || 'Recette sans titre').trim(),
-      servings: transcriteVersion.servings === undefined ? null : transcriteVersion.servings,
-      prepTimeMin: transcriteVersion.prepTimeMin === undefined ? null : transcriteVersion.prepTimeMin,
-      cookTimeMin: transcriteVersion.cookTimeMin === undefined ? null : transcriteVersion.cookTimeMin,
-      prepAhead: [...new Set(prepAhead)].slice(0, 8),
-      ingredients,
-      steps,
-      fieldConfidence: {
-        title: fc.title || 'to_verify',
-        servings: fc.servings || 'to_verify',
-        prepTimeMin: fc.prepTimeMin || 'to_verify',
-        cookTimeMin: fc.cookTimeMin || 'to_verify',
-      },
-    };
-  }
-
-  window.CuisineDecoder = {
-    ALLERGEN_WARNING,
-    detectAllergens,
-    detectMysteryKit,
-    detectSourceBrand,
-    parseIngredientLine,
-    parseRawRecipeText,
-    decodeToLogicalVersion,
-    toSpokenTextFrCA,
-    extractTimerAndCheckpoints,
-    splitIntoAtomicSteps,
-  };
-})();
+    for (let i = 0; i < lines.length; i++) {
+      if (/^(
