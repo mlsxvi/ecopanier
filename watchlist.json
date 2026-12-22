@@ -378,6 +378,15 @@
       "query": "liquide à vaisselle",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "filet_de_porc",
+      "name": "Filet de porc",
+      "family": "filet_de_porc",
+      "baseUnit": "g",
+      "query": "Filet de porc",
+      "defaultSize": 500,
+      "defaultFormat": "500 g"
     }
   ]
 }
