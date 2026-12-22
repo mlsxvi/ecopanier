@@ -368,6 +368,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1797963323088_8ylxz",
+      "name": "Saumon atlantique conserve",
+      "normalizedKey": "saumon_atlantique_conserve",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -609,6 +618,12 @@
       "id": "res_1797953250165_0absn",
       "name": "Steak",
       "normalizedKey": "steak",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1797963323086_m8x4z",
+      "name": "Saumon atlantique conserve",
+      "normalizedKey": "saumon_atlantique_conserve",
       "targetUnitPrice": null
     }
   ],
@@ -1120,6 +1135,6 @@
         "date": "2026-12-22"
       }
     },
-    "stateUpdatedAt": 1797955146017
+    "stateUpdatedAt": 1797963323088
   }
 }
