@@ -369,6 +369,15 @@
       "query": "Chou fleur",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "assouplissant",
+      "name": "Assouplissant",
+      "family": "assouplissant",
+      "baseUnit": "unité",
+      "query": "Assouplissant",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
