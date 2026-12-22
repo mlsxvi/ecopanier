@@ -45,7 +45,6 @@
       line-height: 1.45;
     }
 
-    /* En-tête */
     header {
       position: sticky;
       top: 0;
@@ -63,228 +62,101 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--accent);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 11px;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
     }
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .brand p {
-      margin: 0;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
     }
-    .pill-btn.green {
-      background: var(--green-soft);
-      border-color: #bbf7d0;
-      color: var(--green);
-    }
+    .pill-btn.green { background: var(--green-soft); border-color: #bbf7d0; color: var(--green); }
     .pill-btn:active { transform: scale(0.96); }
 
-    /* Contenu principal */
-    main {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    main { max-width: 680px; margin: 0 auto; padding: 16px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
-    .card h2 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .card p {
-      margin: 0 0 10px;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .card h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+    .card p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     .card p:last-child { margin-bottom: 0; }
 
-    /* Tableau de vérification Étape 0 */
-    .check-list {
-      list-style: none;
-      padding: 0;
-      margin: 10px 0 0;
-      display: grid;
-      gap: 8px;
-    }
+    .check-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
     .check-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--bg);
+      border: 1px solid var(--border); font-size: 13px;
     }
     .check-label { font-weight: 700; }
     .check-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; word-break: break-word; }
-    .badge {
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
+    .badge { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
     .badge.ok { background: var(--green-soft); color: var(--green); border: 1px solid #bbf7d0; }
     .badge.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
     .badge.err { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; border-radius: 12px; padding: 10px 14px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .btn.primary { background: var(--accent); color: #fff; }
     .btn.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
     .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
 
     .status-note {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: #9a3412;
-      display: none;
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      font-size: 12px; background: var(--accent-soft); border: 1px solid var(--accent-border);
+      color: #9a3412; display: none;
     }
     .status-note.visible { display: block; }
 
-    /* Navigation du bas (4 portes d'entrée) */
     nav.bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 35;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding-bottom: var(--safe-bottom);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); padding-bottom: var(--safe-bottom);
     }
     .nav-grid {
-      max-width: 680px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      height: 64px;
+      max-width: 680px; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(4, 1fr); height: 64px;
     }
     .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
     .nav-btn .ico { font-size: 20px; line-height: 1; }
     .nav-btn.active { color: var(--accent); font-weight: 800; }
 
-    /* Bouton flottant Chef Personnel (Orchestrateur) */
     .chef-fab {
-      position: fixed;
-      right: 16px;
-      bottom: calc(78px + var(--safe-bottom));
-      z-index: 36;
-      border: none;
-      border-radius: 999px;
-      background: #1c1917;
-      color: #fff;
-      padding: 12px 16px;
-      font-size: 13px;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      position: fixed; right: 16px; bottom: calc(78px + var(--safe-bottom)); z-index: 36;
+      border: none; border-radius: 999px; background: #1c1917; color: #fff;
+      padding: 12px 16px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); cursor: pointer;
+      display: flex; align-items: center; gap: 7px;
     }
     .chef-fab:active { transform: scale(0.95); }
 
-    /* Fenêtres modales */
     .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(28, 25, 23, 0.55);
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
+      display: none; position: fixed; inset: 0; z-index: 50;
+      background: rgba(28, 25, 23, 0.55); align-items: flex-end; justify-content: center;
     }
     .modal-bg.open { display: flex; }
     .modal-sheet {
-      background: var(--surface);
-      width: 100%;
-      max-width: 540px;
-      max-height: 85vh;
-      overflow-y: auto;
-      border-radius: 22px 22px 0 0;
+      background: var(--surface); width: 100%; max-width: 540px; max-height: 85vh;
+      overflow-y: auto; border-radius: 22px 22px 0 0;
       padding: 20px 18px calc(20px + var(--safe-bottom));
       box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
     }
@@ -292,33 +164,26 @@
       .modal-bg { align-items: center; padding: 16px; }
       .modal-sheet { border-radius: 20px; padding: 20px; }
     }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
     .close-btn {
-      border: none;
-      background: var(--bg);
-      color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 20px;
-      cursor: pointer;
+      border: none; background: var(--bg); color: var(--text);
+      width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer;
     }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
     .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      background: var(--bg);
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 13px; background: var(--bg);
     }
+    .input-with-btn { display: flex; gap: 6px; align-items: center; }
+    .input-with-btn input { flex: 1; }
+    .mini-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 10px; padding: 9px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+    .field-hint { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -343,8 +208,8 @@
     <!-- ONGLET 1 : MON LIVRE -->
     <section id="panel-book" class="tab-panel active">
       <div class="card">
-        <h2>Étape 0 : Fondations en place</h2>
-        <p>Ce tableau vérifie que ton appareil et ton Worker Cloudflare sont prêts avant de passer à l'Étape 1.</p>
+        <h2>État système</h2>
+        <p>Vérification locale et serveur avant l’activation de la capture IA et du décodeur.</p>
 
         <ul class="check-list">
           <li class="check-item">
@@ -375,6 +240,13 @@
             </div>
             <span id="diag-worker-badge" class="badge warn">En cours</span>
           </li>
+          <li class="check-item">
+            <div>
+              <span class="check-label">Synchro sécurisée (CUISINE_TOKEN)</span>
+              <span id="diag-auth-sub" class="check-sub">Vérification du jeton…</span>
+            </div>
+            <span id="diag-auth-badge" class="badge warn">En cours</span>
+          </li>
         </ul>
 
         <div class="btn-row">
@@ -386,7 +258,7 @@
 
       <div class="card">
         <h2>📖 Mon livre</h2>
-        <p>À l'<strong>Étape 1</strong>, c'est ici que tu importeras tes pages de livres, tes fiches HelloFresh / Goodfood / Cook it (avec réorganisation logique) et tes recherches rapides.</p>
+        <p>À l’<strong>Étape 1</strong> (Pas 4 et 5), tu pourras importer tes fiches HelloFresh / Goodfood / Cook it, tes pages de livres et vérifier chaque champ avant validation.</p>
       </div>
     </section>
 
@@ -394,7 +266,7 @@
     <section id="panel-meals" class="tab-panel">
       <div class="card">
         <h2>📅 Mes repas</h2>
-        <p>À l'<strong>Étape 3</strong>, cet onglet affichera ton calendrier de la semaine, la liste <em>Préparation la veille</em> et la reconstitution de plats à partir d'une photo (clairement marquée <strong>Estimation IA</strong>).</p>
+        <p>À l’<strong>Étape 3</strong>, cet onglet affichera ton calendrier de la semaine, la liste <em>Préparation la veille</em> et la reconstitution photo/menu marquée <strong>Estimation IA</strong>.</p>
       </div>
     </section>
 
@@ -402,7 +274,7 @@
     <section id="panel-grocery" class="tab-panel">
       <div class="card">
         <h2>🧺 Mon épicerie</h2>
-        <p>À l'<strong>Étape 2</strong>, cet onglet fusionnera les ingrédients de tes recettes via le dictionnaire central, les traduira en vrais formats d'épicerie et t'affichera ton inventaire ÉcoPanier pour validation manuelle (règle <strong>zéro déduction silencieuse</strong>).</p>
+        <p>À l’<strong>Étape 2</strong>, cet onglet fusionnera les ingrédients via le dictionnaire central et affichera l’inventaire ÉcoPanier pour validation manuelle (<strong>zéro déduction silencieuse</strong>).</p>
       </div>
     </section>
 
@@ -410,31 +282,21 @@
     <section id="panel-cook" class="tab-panel">
       <div class="card">
         <h2>🔥 Je cuisine</h2>
-        <p>Aux <strong>Étapes 1 et 4</strong>, cet écran passera en mode gros caractères sur le comptoir avec maintien d'écran allumé (<em>Wake Lock</em>), voix <code>fr-CA</code>, rappels <em>brasser / virer</em> et commandes en parallèle (Apple Watch, Toucher le dos, Bluetooth HID, zone tactile géante).</p>
+        <p>Aux <strong>Étapes 1 et 4</strong>, cet écran passera en mode gros caractères avec <em>Wake Lock</em>, voix <code>fr-CA</code>, rappels <em>brasser / virer</em> et commandes multi-canaux.</p>
       </div>
     </section>
   </main>
 
-  <!-- Bouton persistant Orchestrateur -->
   <button type="button" id="btn-open-chef" class="chef-fab" aria-label="Ouvrir le Chef Personnel">
     <span>👨‍🍳</span><span>Chef Personnel</span>
   </button>
 
-  <!-- Navigation 4 onglets -->
   <nav class="bottom-nav" aria-label="Navigation principale">
     <div class="nav-grid">
-      <button type="button" class="nav-btn active" data-tab="book">
-        <span class="ico">📖</span><span>Mon livre</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="meals">
-        <span class="ico">📅</span><span>Mes repas</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="grocery">
-        <span class="ico">🧺</span><span>Mon épicerie</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="cook">
-        <span class="ico">🔥</span><span>Je cuisine</span>
-      </button>
+      <button type="button" class="nav-btn active" data-tab="book"><span class="ico">📖</span><span>Mon livre</span></button>
+      <button type="button" class="nav-btn" data-tab="meals"><span class="ico">📅</span><span>Mes repas</span></button>
+      <button type="button" class="nav-btn" data-tab="grocery"><span class="ico">🧺</span><span>Mon épicerie</span></button>
+      <button type="button" class="nav-btn" data-tab="cook"><span class="ico">🔥</span><span>Je cuisine</span></button>
     </div>
   </nav>
 
@@ -446,7 +308,7 @@
         <button type="button" class="close-btn" data-close="modal-chef">&times;</button>
       </div>
       <p style="font-size: 13px; color: var(--muted); margin-top: 0;">
-        Cet assistant restera accessible depuis les 4 écrans pour déléguer tes demandes aux 5 spécialistes (Capture, Culinaire, Bibliothécaire, Épicerie et Assistant de cuisine), toujours avec aperçu avant de modifier tes listes.
+        Accessible depuis les 4 écrans pour orchestrer Capture, Culinaire, Bibliothécaire, Épicerie et Assistant de cuisine, toujours avec aperçu avant modification.
       </p>
       <p id="chef-context" style="font-size: 12px; font-weight: 700; color: var(--accent);"></p>
       <button type="button" class="btn primary" data-close="modal-chef" style="width: 100%;">Fermer</button>
@@ -457,7 +319,7 @@
   <div id="modal-settings" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3 id="settings-title">⚙️ Réglages & Sauvegarde</h3>
+        <h3 id="settings-title">⚙️ Réglages &amp; Sauvegarde</h3>
         <button type="button" class="close-btn" data-close="modal-settings">&times;</button>
       </div>
 
@@ -466,8 +328,18 @@
         <input id="input-worker-url" type="url" placeholder="https://ecopanier-sync.ton-compte.workers.dev" />
       </div>
 
+      <div class="field">
+        <label for="input-cuisine-token">Jeton personnel (CUISINE_TOKEN)</label>
+        <div class="input-with-btn">
+          <input id="input-cuisine-token" type="password" autocomplete="off" spellcheck="false" placeholder="Colle ton mot de passe CUISINE_TOKEN" />
+          <button type="button" id="btn-toggle-token" class="mini-btn">Afficher</button>
+        </div>
+        <span class="field-hint">Stocké uniquement sur cet appareil (IndexedDB). Jamais envoyé sur GitHub.</span>
+      </div>
+
       <div class="btn-row" style="margin-bottom: 14px;">
         <button type="button" id="btn-save-settings" class="btn primary">Enregistrer et tester</button>
+        <button type="button" id="btn-sync-now" class="btn secondary">Synchroniser maintenant</button>
       </div>
 
       <hr style="border: 0; border-top: 1px solid var(--border); margin: 14px 0;" />
@@ -484,13 +356,12 @@
   </div>
 
   <script src="./db.js"></script>
+  <script src="./sync.js"></script>
   <script>
     (function () {
       'use strict';
 
-      const DEFAULT_WORKER_URL = 'https://ecopanier-sync.marclouisseize.workers.dev';
       let currentTab = 'book';
-
       const TAB_LABELS = {
         book: 'Mon livre',
         meals: 'Mes repas',
@@ -504,17 +375,10 @@
         el.classList.add('visible');
       }
 
-      function normalizeWorkerUrl(raw) {
-        return String(raw || DEFAULT_WORKER_URL)
-          .trim()
-          .replace(/\/health\/?$/i, '')
-          .replace(/\/+$/, '');
-      }
-
       function updateNetworkLabel() {
         const el = document.getElementById('net-status');
         el.textContent = navigator.onLine
-          ? 'En ligne · Prêt pour synchro'
+          ? 'En ligne · Synchro prête'
           : 'Hors ligne · Mode avion actif';
       }
 
@@ -541,7 +405,6 @@
         document.getElementById(id).classList.remove('open');
       }
 
-      // Vérifie en LECTURE SEULE les listes d'ÉcoPanier sans jamais les modifier
       function checkEcoPanierBridge() {
         try {
           const week = JSON.parse(localStorage.getItem('ecopanier_week_v1') || '[]');
@@ -557,68 +420,62 @@
               'Ouvre ÉcoPanier une fois sur cet appareil pour voir les données locales';
             setBadge('diag-eco-badge', 'Prêt', 'ok');
           }
-        } catch (err) {
+        } catch {
           document.getElementById('diag-eco-sub').textContent = 'Lecture locale impossible';
           setBadge('diag-eco-badge', 'À vérifier', 'warn');
         }
       }
 
-      // Vérifie le Worker Cloudflare via /health
-      async function checkWorkerHealth(rawUrl) {
-        const base = normalizeWorkerUrl(rawUrl);
+      async function checkWorkerAndAuth(overrideUrl, overrideToken) {
         if (!navigator.onLine) {
-          document.getElementById('diag-worker-sub').textContent = `${base} (mode avion)`;
+          document.getElementById('diag-worker-sub').textContent = 'Mode avion actif';
           setBadge('diag-worker-badge', 'Hors ligne', 'warn');
-          return false;
+          document.getElementById('diag-auth-sub').textContent = 'En attente de réseau';
+          setBadge('diag-auth-badge', 'Hors ligne', 'warn');
+          return { healthOk: false, authOk: false };
         }
 
         setBadge('diag-worker-badge', 'Test…', 'warn');
-        document.getElementById('diag-worker-sub').textContent = `Connexion à ${base}…`;
+        setBadge('diag-auth-badge', 'Test…', 'warn');
 
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 6000);
-
-        try {
-          const res = await fetch(`${base}/health`, {
-            cache: 'no-store',
-            signal: controller.signal
-          });
-          if (!res.ok) {
-            document.getElementById('diag-worker-sub').textContent = `Réponse serveur ${res.status} — vérifie l'adresse dans ⚙️`;
-            setBadge('diag-worker-badge', 'Erreur', 'err');
-            return false;
-          }
-
-          const data = await res.json();
-          if (data && data.ok && data.githubReady) {
-            const aiNote = data.aiKeyConfigured ? 'IA prête' : 'IA à l’Étape 1';
-            document.getElementById('diag-worker-sub').textContent =
-              `v${data.version || '?'} · GitHub prêt · ${aiNote}`;
-            setBadge('diag-worker-badge', 'Actif', 'ok');
-            return true;
-          }
-
-          document.getElementById('diag-worker-sub').textContent =
-            'Worker joint, mais GitHub non détecté (vérifie les variables Cloudflare)';
-          setBadge('diag-worker-badge', 'À vérifier', 'warn');
-          return false;
-        } catch (err) {
-          document.getElementById('diag-worker-sub').textContent =
-            `Impossible de joindre ${base} — clique ⚙️ pour mettre ta vraie adresse`;
-          setBadge('diag-worker-badge', 'À vérifier', 'warn');
-          return false;
-        } finally {
-          clearTimeout(timer);
+        const health = await window.CuisineSync.checkHealth(overrideUrl);
+        if (!health.ok) {
+          document.getElementById('diag-worker-sub').textContent = health.error || 'Injoignable';
+          setBadge('diag-worker-badge', 'Erreur', 'err');
+          document.getElementById('diag-auth-sub').textContent = 'Worker requis d’abord';
+          setBadge('diag-auth-badge', 'En attente', 'warn');
+          return { healthOk: false, authOk: false, health };
         }
+
+        const aiNote = health.aiCaptureReady ? 'Gemini prêt' : 'IA non configurée';
+        document.getElementById('diag-worker-sub').textContent =
+          `v${health.version || '?'} · GitHub ${health.githubReady ? 'OK' : 'KO'} · ${aiNote}`;
+        setBadge('diag-worker-badge', health.githubReady ? 'Actif' : 'À vérifier', health.githubReady ? 'ok' : 'warn');
+
+        const auth = await window.CuisineSync.testAuth(overrideUrl, overrideToken);
+        if (auth.ok) {
+          document.getElementById('diag-auth-sub').textContent = 'Jeton validé · routes privées & IA déverrouillées';
+          setBadge('diag-auth-badge', 'Valide', 'ok');
+          return { healthOk: true, authOk: true, health, auth };
+        }
+
+        if (auth.missingToken) {
+          document.getElementById('diag-auth-sub').textContent = 'Clique ⚙️ et colle ton CUISINE_TOKEN';
+          setBadge('diag-auth-badge', 'À saisir', 'warn');
+        } else if (auth.unauthorized) {
+          document.getElementById('diag-auth-sub').textContent = 'Jeton refusé (401) — vérifie dans ⚙️';
+          setBadge('diag-auth-badge', 'Refusé', 'err');
+        } else {
+          document.getElementById('diag-auth-sub').textContent = auth.error || 'Erreur auth';
+          setBadge('diag-auth-badge', 'Erreur', 'err');
+        }
+        return { healthOk: true, authOk: false, health, auth };
       }
 
       async function runDiagnostics() {
         updateNetworkLabel();
         checkEcoPanierBridge();
 
-        let workerUrl = DEFAULT_WORKER_URL;
-
-        // 1. IndexedDB
         try {
           await window.CuisineDB.open();
           const stats = await window.CuisineDB.getStats();
@@ -626,27 +483,26 @@
             `${stats.recipes} recette(s) · ${stats.versions} version(s) · ${stats.dictionary} ingrédient(s)`;
           setBadge('diag-db-badge', 'Actif', 'ok');
 
-          workerUrl = normalizeWorkerUrl(
-            await window.CuisineDB.getSetting('workerUrl', DEFAULT_WORKER_URL)
-          );
-          document.getElementById('input-worker-url').value = workerUrl;
+          const cfg = await window.CuisineSync.getConfig();
+          document.getElementById('input-worker-url').value = cfg.workerUrl;
+          document.getElementById('input-cuisine-token').value = cfg.cuisineToken;
         } catch (err) {
           document.getElementById('diag-db-sub').textContent = err.message || 'Erreur IndexedDB';
           setBadge('diag-db-badge', 'Erreur', 'err');
         }
 
-        // 2. Service Worker (hors ligne)
         if ('serviceWorker' in navigator) {
           try {
             const reg = await navigator.serviceWorker.register('./sw.js');
+            reg.update().catch(() => {});
             if (reg.active || navigator.serviceWorker.controller) {
-              document.getElementById('diag-sw-sub').textContent = 'Prêt pour le mode avion';
+              document.getElementById('diag-sw-sub').textContent = 'Prêt pour le mode avion (Network-First)';
               setBadge('diag-sw-badge', 'Actif', 'ok');
             } else {
               document.getElementById('diag-sw-sub').textContent = 'Installé — actualise 1 fois pour activer';
               setBadge('diag-sw-badge', 'Installé', 'warn');
             }
-          } catch (err) {
+          } catch {
             document.getElementById('diag-sw-sub').textContent = 'Non actif (HTTPS requis)';
             setBadge('diag-sw-badge', 'Inactif', 'warn');
           }
@@ -655,11 +511,9 @@
           setBadge('diag-sw-badge', 'Inactif', 'warn');
         }
 
-        // 3. Worker Cloudflare (/health)
-        await checkWorkerHealth(workerUrl);
+        await checkWorkerAndAuth();
       }
 
-      // Test non destructif : vérifie l'écriture + la règle "transcrite intouchable"
       async function runStorageSelfTest() {
         try {
           const testId = 'ver_test_immuable';
@@ -681,7 +535,7 @@
               originType: 'transcrite',
               title: 'Tentative écrasement interdite'
             });
-          } catch (expectedErr) {
+          } catch {
             protectionOk = true;
           }
 
@@ -691,54 +545,82 @@
           showNote(
             'diag-message',
             protectionOk
-              ? '✅ Test réussi : le classeur IndexedDB fonctionne et protège bien les recettes originales contre tout écrasement.'
-              : '⚠️ Écriture OK, mais la protection anti-écrasement a besoin d’être vérifiée.'
+              ? '✅ Test réussi : IndexedDB fonctionne et protège les versions originales "transcrite".'
+              : '⚠️ Écriture OK, mais la protection anti-écrasement est à vérifier.'
           );
         } catch (err) {
           showNote('diag-message', '❌ Erreur durant le test : ' + (err.message || err));
         }
       }
 
-      // Événements
+      // Événements navigation & modales
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
-
       document.getElementById('btn-open-chef').addEventListener('click', () => {
-        document.getElementById('chef-context').textContent =
-          'Écran actif détecté : ' + TAB_LABELS[currentTab];
+        document.getElementById('chef-context').textContent = 'Écran actif : ' + TAB_LABELS[currentTab];
         openModal('modal-chef');
       });
-
-      document.getElementById('btn-open-settings').addEventListener('click', () => {
-        openModal('modal-settings');
-      });
-
+      document.getElementById('btn-open-settings').addEventListener('click', () => openModal('modal-settings'));
       document.querySelectorAll('[data-close]').forEach((btn) => {
         btn.addEventListener('click', () => closeModal(btn.dataset.close));
       });
-
       document.querySelectorAll('.modal-bg').forEach((bg) => {
         bg.addEventListener('click', (e) => {
           if (e.target === bg) closeModal(bg.id);
         });
       });
 
+      document.getElementById('btn-toggle-token').addEventListener('click', (e) => {
+        const inp = document.getElementById('input-cuisine-token');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        e.currentTarget.textContent = show ? 'Masquer' : 'Afficher';
+      });
+
       document.getElementById('btn-test-db').addEventListener('click', runStorageSelfTest);
       document.getElementById('btn-refresh-diag').addEventListener('click', runDiagnostics);
 
       document.getElementById('btn-save-settings').addEventListener('click', async () => {
-        const cleanUrl = normalizeWorkerUrl(document.getElementById('input-worker-url').value);
-        if (!cleanUrl) return;
-        document.getElementById('input-worker-url').value = cleanUrl;
-        await window.CuisineDB.setSetting('workerUrl', cleanUrl);
-        const ok = await checkWorkerHealth(cleanUrl);
-        showNote(
-          'settings-message',
-          ok
-            ? '✅ Adresse enregistrée et Worker Cloudflare connecté !'
-            : '⚠️ Adresse enregistrée, mais le Worker ne répond pas encore. Vérifie l’URL exacte.'
-        );
+        const rawUrl = document.getElementById('input-worker-url').value;
+        const rawToken = document.getElementById('input-cuisine-token').value;
+        const saved = await window.CuisineSync.saveConfig({
+          workerUrl: rawUrl,
+          cuisineToken: rawToken,
+        });
+        document.getElementById('input-worker-url').value = saved.workerUrl;
+        document.getElementById('input-cuisine-token').value = saved.cuisineToken;
+
+        const res = await checkWorkerAndAuth(saved.workerUrl, saved.cuisineToken);
+        if (res.healthOk && res.authOk) {
+          showNote('settings-message', '✅ Worker connecté et CUISINE_TOKEN validé. Routes privées et Gemini prêts.');
+        } else if (res.healthOk && res.auth?.missingToken) {
+          showNote('settings-message', '⚠️ Worker joint, mais colle ton CUISINE_TOKEN pour activer la synchro et l’IA.');
+        } else if (res.healthOk && res.auth?.unauthorized) {
+          showNote('settings-message', '❌ Jeton refusé (401). Vérifie qu’il correspond exactement au Secret Cloudflare.');
+        } else {
+          showNote('settings-message', `❌ Connexion impossible : ${res.health?.error || res.auth?.error || 'erreur inconnue'}.`);
+        }
+      });
+
+      document.getElementById('btn-sync-now').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        btn.disabled = true;
+        try {
+          const res = await window.CuisineSync.syncAll();
+          if (res.ok) {
+            await runDiagnostics();
+            showNote(
+              'settings-message',
+              `✅ Synchro OK — envoyé : ${res.totalPushed}, reçu : ${res.totalPulled}` +
+                (res.totalProtected ? `, originaux protégés : ${res.totalProtected}` : '')
+            );
+          } else {
+            showNote('settings-message', `❌ Synchro arrêtée (${res.failedRoute || 'auth'}) : ${res.error}`);
+          }
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       document.getElementById('btn-export-json').addEventListener('click', async () => {
@@ -750,15 +632,14 @@
         a.download = `cuisine_intelligente_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showNote('settings-message', '✅ Fichier de sauvegarde JSON téléchargé.');
+        showNote('settings-message', '✅ Sauvegarde JSON téléchargée.');
       });
 
       document.getElementById('input-import-json').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         try {
-          const text = await file.text();
-          const parsed = JSON.parse(text);
+          const parsed = JSON.parse(await file.text());
           const res = await window.CuisineDB.importAll(parsed);
           await runDiagnostics();
           showNote('settings-message', `✅ Importation terminée (${res.importedCount} élément(s) fusionné(s)).`);
@@ -774,7 +655,7 @@
       });
       window.addEventListener('offline', () => {
         updateNetworkLabel();
-        checkWorkerHealth(document.getElementById('input-worker-url').value);
+        checkWorkerAndAuth();
       });
 
       runDiagnostics();
