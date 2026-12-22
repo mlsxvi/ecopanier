@@ -613,6 +613,33 @@
       openDetailModal(productKey);
     }
 
+    // Étape 8 : Supprimer définitivement une offre précise
+    function deleteOfferFromCatalog(productKey, offer) {
+      const entry = getCatalogEntry(productKey);
+      if (!entry || !Array.isArray(entry.offers)) return;
+      const sig = offerSignature(offer);
+      const ok = confirm(`Supprimer définitivement l'offre « ${offer.store} · ${offer.format} (${formatCAD(offer.price)}) » ?`);
+      if (!ok) return;
+
+      entry.offers = entry.offers.filter(o => offerSignature(o) !== sig);
+
+      if (state.settings?.rejectedOffers?.[productKey]) {
+        state.settings.rejectedOffers[productKey] = state.settings.rejectedOffers[productKey].filter(s => s !== sig);
+      }
+
+      if (state.settings?.priceHistory?.[productKey]) {
+        const rec = state.settings.priceHistory[productKey];
+        if (rec.store === offer.store && rec.format === offer.format && Math.abs(Number(rec.price) - Number(offer.price)) < 0.005) {
+          delete state.settings.priceHistory[productKey];
+        }
+      }
+      updatePriceHistoryForEntry(entry);
+      saveAll();
+      renderAll();
+      openDetailModal(productKey);
+      showToast('Offre supprimée');
+    }
+
     // Étape 7 : Gestion de l'historique des meilleurs prix (prix plancher)
     function updatePriceHistoryForEntry(entry) {
       if (!entry || !Array.isArray(entry.offers) || !entry.offers.length) return false;
@@ -1788,6 +1815,10 @@
                   class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border ${rejected ? 'bg-white border-green-300 text-green-700' : 'bg-white border-gray-300 text-gray-600 hover:bg-red-50 hover:text-red-600 hover:border-red-200'}">
                   ${rejected ? 'Réafficher' : 'Passer'}
                 </button>
+                <button type="button" data-action="delete-offer" data-store="${encodeURIComponent(o.store)}" data-format="${encodeURIComponent(o.format)}" data-price="${o.price}" title="Supprimer cette offre"
+                  class="text-[11px] px-1.5 py-0.5 rounded-md border border-gray-300 bg-white text-gray-500 hover:bg-red-50 hover:text-red-600 hover:border-red-200">
+                  🗑️
+                </button>
               </div>
             </div>
           `;
@@ -1860,7 +1891,6 @@
         showToast('Rayon mis à jour');
       });
 
-      // Étape 7 : Réinitialiser le record de prix plancher
       document.getElementById('btn-reset-record').addEventListener('click', () => {
         if (!activeDetailKey || !state.settings.priceHistory) return;
         delete state.settings.priceHistory[activeDetailKey];
@@ -1913,14 +1943,25 @@
       document.getElementById('btn-search-all-prices').addEventListener('click', searchAllWeekPrices);
 
       document.getElementById('detail-offers-list').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-action="toggle-reject-offer"]');
-        if (!btn || !activeDetailKey) return;
-        const offer = {
-          store: decodeURIComponent(btn.dataset.store),
-          format: decodeURIComponent(btn.dataset.format),
-          price: parseFloat(btn.dataset.price)
-        };
-        toggleRejectOffer(activeDetailKey, offer);
+        const rejectBtn = e.target.closest('[data-action="toggle-reject-offer"]');
+        if (rejectBtn && activeDetailKey) {
+          const offer = {
+            store: decodeURIComponent(rejectBtn.dataset.store),
+            format: decodeURIComponent(rejectBtn.dataset.format),
+            price: parseFloat(rejectBtn.dataset.price)
+          };
+          toggleRejectOffer(activeDetailKey, offer);
+          return;
+        }
+        const delBtn = e.target.closest('[data-action="delete-offer"]');
+        if (delBtn && activeDetailKey) {
+          const offer = {
+            store: decodeURIComponent(delBtn.dataset.store),
+            format: decodeURIComponent(delBtn.dataset.format),
+            price: parseFloat(delBtn.dataset.price)
+          };
+          deleteOfferFromCatalog(activeDetailKey, offer);
+        }
       });
 
       document.getElementById('btn-reset-rejected').addEventListener('click', () => {
