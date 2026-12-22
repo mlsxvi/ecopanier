@@ -343,15 +343,6 @@
       "purchased": false
     },
     {
-      "id": "wk_1797910924533_0nfup",
-      "name": "Amandes",
-      "normalizedKey": "amandes",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1797910937655_1et9g",
       "name": "Pacanes",
       "normalizedKey": "pacanes",
@@ -746,6 +737,6 @@
     },
     "groupMode": "aisle",
     "customAisles": {},
-    "stateUpdatedAt": 1797948064779
+    "stateUpdatedAt": 1797948069799
   }
 }
