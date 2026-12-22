@@ -227,15 +227,6 @@
       "defaultFormat": "1 unité"
     },
     {
-      "key": "savon_a_vaisselle",
-      "name": "Savon à vaisselle",
-      "family": "savon_a_vaisselle",
-      "baseUnit": "unité",
-      "query": "Savon à vaisselle",
-      "defaultSize": 1,
-      "defaultFormat": "1 unité"
-    },
-    {
       "key": "the_vert",
       "name": "Thé vert",
       "family": "the_vert",
