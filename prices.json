@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-23T15:54:00.651030+00:00",
+  "updatedAt": "2026-12-23T16:44:59.458048+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 14,
+  "notFoundCount": 15,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Café moulu Lavazza",
@@ -16,7 +16,8 @@
     "Piment Cayenne broyé",
     "Saumon atlantique conserve",
     "Capsule fraîcheur",
-    "Pain croûter"
+    "Pain croûter",
+    "Détachant pour divan"
   ],
   "catalog": [
     {
@@ -1827,6 +1828,15 @@
       "offers": [],
       "notFound": true,
       "statusMessage": "Produit introuvable (Pain croûter) — vérifiez l'orthographe ou utilisez un nom plus général"
+    },
+    {
+      "key": "detachant_pour_divan",
+      "name": "Détachant pour divan",
+      "family": "detachant_pour_divan",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Détachant pour divan) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
