@@ -468,6 +468,15 @@
       "query": "Épinards",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "huile_d_olive",
+      "name": "Huile d'olive",
+      "family": "huile_d_olive",
+      "baseUnit": "ml",
+      "query": "Huile d'olive",
+      "defaultSize": 1000,
+      "defaultFormat": "1 L"
     }
   ]
 }
