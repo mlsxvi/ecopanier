@@ -322,7 +322,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797872922661_vakny",
@@ -923,6 +923,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T20:56:51.854Z"
+    },
+    {
+      "id": "inv_1798059431455_5s7sa",
+      "name": "Broccoli",
+      "normalizedKey": "broccoli",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T20:57:11.455Z"
     }
   ],
   "settings": {
@@ -1327,6 +1335,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798059411854
+    "stateUpdatedAt": 1798059431455
   }
 }
