@@ -358,7 +358,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797953250166_yls66",
@@ -839,6 +839,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T14:38:33.671Z"
+    },
+    {
+      "id": "inv_1798036749066_tv8qe",
+      "name": "Steak bœuf",
+      "normalizedKey": "steak_b_uf",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T14:39:09.066Z"
     }
   ],
   "settings": {
@@ -1227,6 +1235,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798036713672
+    "stateUpdatedAt": 1798036749066
   }
 }
