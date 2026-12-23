@@ -394,7 +394,7 @@
       "qty": 2,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798035878678_qzfv1",
@@ -931,6 +931,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T20:57:11.455Z"
+    },
+    {
+      "id": "inv_1798059471892_a90eb",
+      "name": "Épinards",
+      "normalizedKey": "epinards",
+      "qty": 2,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T20:57:51.892Z"
     }
   ],
   "settings": {
@@ -1335,6 +1343,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798059431455
+    "stateUpdatedAt": 1798059471892
   }
 }
