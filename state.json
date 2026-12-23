@@ -377,6 +377,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798035535026_xjn10",
+      "name": "Tomates cerises",
+      "normalizedKey": "tomates_cerises",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -624,6 +633,12 @@
       "id": "res_1797963323086_m8x4z",
       "name": "Saumon atlantique conserve",
       "normalizedKey": "saumon_atlantique_conserve",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798035535025_vj5eg",
+      "name": "Tomates cerises",
+      "normalizedKey": "tomates_cerises",
       "targetUnitPrice": null
     }
   ],
@@ -1135,6 +1150,6 @@
         "date": "2026-12-22"
       }
     },
-    "stateUpdatedAt": 1797963323088
+    "stateUpdatedAt": 1798035535026
   }
 }
