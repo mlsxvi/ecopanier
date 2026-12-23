@@ -367,7 +367,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798035535026_xjn10",
@@ -977,6 +977,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T21:15:00.351Z"
+    },
+    {
+      "id": "inv_1798060694320_7eplz",
+      "name": "Saumon atlantique conserve",
+      "normalizedKey": "saumon_atlantique_conserve",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T21:18:14.321Z"
     }
   ],
   "settings": {
@@ -1381,6 +1389,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798060500351
+    "stateUpdatedAt": 1798060694321
   }
 }
