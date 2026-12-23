@@ -522,6 +522,15 @@
       "query": "Détachant pour divan",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "piment_broye",
+      "name": "Piment broyé",
+      "family": "piment_broye",
+      "baseUnit": "unité",
+      "query": "Piment broyé",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
