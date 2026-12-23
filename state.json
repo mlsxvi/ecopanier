@@ -809,7 +809,7 @@
     "rejectedOffers": {
       "beurre": []
     },
-    "groupMode": "store",
+    "groupMode": "aisle",
     "customAisles": {},
     "priceHistory": {
       "lait_2": {
@@ -1165,6 +1165,6 @@
         "date": "2026-12-22"
       }
     },
-    "stateUpdatedAt": 1798035580714
+    "stateUpdatedAt": 1798035599490
   }
 }
