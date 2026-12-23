@@ -422,6 +422,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798041128274_0knqs",
+      "name": "Crème à café",
+      "normalizedKey": "creme_a_cafe",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -699,6 +708,12 @@
       "id": "res_1798041098433_8er14",
       "name": "silk",
       "normalizedKey": "silk",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798041128273_sn3d9",
+      "name": "Crème à café",
+      "normalizedKey": "creme_a_cafe",
       "targetUnitPrice": null
     }
   ],
@@ -1250,6 +1265,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798041098434
+    "stateUpdatedAt": 1798041128274
   }
 }
