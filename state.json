@@ -271,15 +271,6 @@
       "purchased": true
     },
     {
-      "id": "wk_1797857263079_eykx1",
-      "name": "Piment Cayenne broyé",
-      "normalizedKey": "piment_cayenne_broye",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1797857522338_4edpv",
       "name": "Fromage cottage",
       "normalizedKey": "fromage_cottage",
@@ -1359,6 +1350,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798060357074
+    "stateUpdatedAt": 1798060370863
   }
 }
