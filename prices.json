@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T18:15:41.539222+00:00",
+  "updatedAt": "2026-12-23T14:19:09.168742+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 12,
   "notFoundProducts": [
@@ -510,15 +510,6 @@
           "title": "FROMAGE BRIE OU CAMEMBERT ÎLE DE FRANCE"
         },
         {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 13.49,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "Brie Irrésistible Artisan"
-        },
-        {
           "store": "Provigo",
           "format": "1 unité",
           "size": 1,
@@ -526,6 +517,15 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "L'EXTRA BRIE BRIE DOUBLE CRÈME"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 13.49,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "Brie Irrésistible Artisan"
         },
         {
           "store": "Maxi",
@@ -690,15 +690,6 @@
           "title": "BIÈRE DÉSALCOOLISÉE PC | DE-ALCOHOLIZED BEER, 12X355 ML"
         },
         {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.99,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "BIÈRE BOLDWIN"
-        },
-        {
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
@@ -706,6 +697,15 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "BIÈRE LE TROU DU DIABLE"
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "BIÈRE BOLDWIN"
         },
         {
           "store": "Provigo",
@@ -789,15 +789,6 @@
           "title": "vin rouge, blanc ou rosé Smoky Bay, Wallaroo Trail | red, white or rosé wine"
         },
         {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 11.49,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "VIN BLANC OU ROUGE MISS SUSHI"
-        },
-        {
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
@@ -805,6 +796,15 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "VIN ROUGE OU BLANC | WHITE OR RED WINE"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 11.49,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "VIN BLANC OU ROUGE MISS SUSHI"
         }
       ],
       "notFound": false
@@ -825,6 +825,15 @@
           "title": "SUR LES VINS ROUGES OU BLANCS DE 750 ML"
         },
         {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 17.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "VIN ROUGE OU BLANC | WHITE OR RED WINE"
+        },
+        {
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
@@ -841,15 +850,6 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "vin rouge, blanc ou rosé Smoky Bay, Wallaroo Trail | red, white or rosé wine"
-        },
-        {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 17.99,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "VIN ROUGE OU BLANC | WHITE OR RED WINE"
         }
       ],
       "notFound": false
@@ -1410,13 +1410,13 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Metro",
+          "store": "Provigo",
           "format": "1 unité",
           "size": 1,
-          "price": 3.99,
+          "price": 1.25,
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "POMMES DE TERRE GRELOTS THE LITTLE POTATO CO. | THE LITTLE POTATO CO. CREAMER POTATOES"
+          "title": "JUS OU BOISSON ALLEN'S OU DEL MONTE, 1 L OU THÉ GLACÉ ARIZONA, 960 ML | ALLEN'S OR DEL MONTE JUICE OR DRINK OR OASIS JUICE OR ARIZONA ICED TEA"
         },
         {
           "store": "Maxi",
@@ -1428,22 +1428,13 @@
           "title": "JUS OASIS OU THÉ GLACÉ ARIZONA, 960 ML OU BOISSONS EXOTIQUES DEL MONTE, 1 L"
         },
         {
-          "store": "Provigo",
+          "store": "Metro",
           "format": "1 unité",
           "size": 1,
-          "price": 1.25,
+          "price": 3.99,
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "JUS OU BOISSON ALLEN'S OU DEL MONTE, 1 L OU THÉ GLACÉ ARIZONA, 960 ML | ALLEN'S OR DEL MONTE JUICE OR DRINK OR OASIS JUICE OR ARIZONA ICED TEA"
-        },
-        {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.49,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "COCKTAIL DE TOMATE ET DE PALOURDES MOTT'S CLAMATO COCKTAIL AUX FRUITS OCEAN SPRAY OU THÉ GLACÉ NESTEA TOMATO AND CLAM COCKTAIL, FRUIT COCKTAIL OR ICED TEA 1,89 L"
+          "title": "POMMES DE TERRE GRELOTS THE LITTLE POTATO CO. | THE LITTLE POTATO CO. CREAMER POTATOES"
         },
         {
           "store": "Super C",
@@ -1453,6 +1444,15 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "pommes de terre grelots The Little Potato Co. | The Little Potato Co. creamer potatoes"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.49,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "COCKTAIL DE TOMATE ET DE PALOURDES MOTT'S CLAMATO COCKTAIL AUX FRUITS OCEAN SPRAY OU THÉ GLACÉ NESTEA TOMATO AND CLAM COCKTAIL, FRUIT COCKTAIL OR ICED TEA 1,89 L"
         },
         {
           "store": "Walmart",
@@ -1627,6 +1627,42 @@
       "offers": [],
       "notFound": true,
       "statusMessage": "Produit introuvable (Saumon atlantique conserve) — vérifiez l'orthographe ou utilisez un nom plus général"
+    },
+    {
+      "key": "tomates_cerises",
+      "name": "Tomates cerises",
+      "family": "tomates_cerises",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "TOMATES CERISES SAVOURA"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 7.0,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "TOMATES CERISES ROUGES OU MIXTES DEMERS | RED OR MIXED CHERRY TOMATOES"
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.99,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "TOMATES CERISES, CERISES COLORÉES OU COCKTAILS SAVOURA"
+        }
+      ],
+      "notFound": false
     }
   ]
 }
