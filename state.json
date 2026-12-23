@@ -431,6 +431,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798041227042_areii",
+      "name": "Pain croûter",
+      "normalizedKey": "pain_crouter",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -714,6 +723,12 @@
       "id": "res_1798041128273_sn3d9",
       "name": "Crème à café",
       "normalizedKey": "creme_a_cafe",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798041227041_v794n",
+      "name": "Pain croûter",
+      "normalizedKey": "pain_crouter",
       "targetUnitPrice": null
     }
   ],
@@ -1263,8 +1278,24 @@
         "price": 8.44,
         "baseUnit": "ml",
         "date": "2026-12-23"
+      },
+      "silk": {
+        "unitPrice": 2.79,
+        "store": "Super C",
+        "format": "1 unité",
+        "price": 2.79,
+        "baseUnit": "unité",
+        "date": "2026-12-23"
+      },
+      "creme_a_cafe": {
+        "unitPrice": 0.297,
+        "store": "Walmart",
+        "format": "1 L",
+        "price": 2.97,
+        "baseUnit": "ml",
+        "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798041128274
+    "stateUpdatedAt": 1798041227042
   }
 }
