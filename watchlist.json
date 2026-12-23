@@ -459,6 +459,15 @@
       "query": "Tomates cerises",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "epinards",
+      "name": "Épinards",
+      "family": "epinards",
+      "baseUnit": "unité",
+      "query": "Épinards",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
