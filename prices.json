@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T14:27:51.964881+00:00",
+  "updatedAt": "2026-12-23T15:51:53.602667+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 13,
   "notFoundProducts": [
@@ -66,7 +66,7 @@
           "size": 454.0,
           "price": 6.5,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "BEURRE LACTANTIA | LACTANTIA BUTTER, 454 G"
         }
       ],
@@ -210,7 +210,7 @@
           "size": 500,
           "price": 4.0,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "CUISSES DE POULET | CHICKEN LEGS"
         }
       ],
@@ -232,15 +232,6 @@
           "title": "courge poivrée, buttercup, spaghetti ou musquée (butternut) | squashes"
         },
         {
-          "store": "Maxi",
-          "format": "250 g",
-          "size": 250.0,
-          "price": 6.99,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "SAUCE POUR PÂTES STEFANO, 635-648 ML OU FROMAGE PARMESAN RÂPÉ KRAFT, 250 G | PASTA SAUCE OR SHREDDED PARMESAN CHEESE"
-        },
-        {
           "store": "Metro",
           "format": "500 g",
           "size": 500,
@@ -250,13 +241,13 @@
           "title": "SAUCE POUR PÂTES STEFANO FAITA | STEFANO FAITA PASTA SAUCE"
         },
         {
-          "store": "Walmart",
-          "format": "500 g",
-          "size": 500,
-          "price": 3.98,
+          "store": "Maxi",
+          "format": "250 g",
+          "size": 250.0,
+          "price": 6.99,
           "onSale": true,
-          "validTo": "2026-12-25T04:59:59+00:00",
-          "title": "Sauce à spaghettis S&W"
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "SAUCE POUR PÂTES STEFANO, 635-648 ML OU FROMAGE PARMESAN RÂPÉ KRAFT, 250 G | PASTA SAUCE OR SHREDDED PARMESAN CHEESE"
         },
         {
           "store": "Provigo",
@@ -264,8 +255,17 @@
           "size": 700.0,
           "price": 9.0,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
+          "validTo": "2026-12-30T04:59:59+00:00",
           "title": "PÂTES OU GNOCCHI 500-700 G OU SAUCE POUR PÂTES 600 ML FORMAT FAMILIAL OLIVIERI | OLIVIERI FAMILY PACK PASTA OR GNOCCHI OR PASTA SAUCE"
+        },
+        {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 3.98,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Sauce à spaghettis S&W"
         }
       ],
       "notFound": false
@@ -309,7 +309,7 @@
           "size": 1,
           "price": 5.0,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
+          "validTo": "2026-12-30T04:59:59+00:00",
           "title": "CRETONS PAYSAN | PAYSAN CRETON, 150 G"
         },
         {
@@ -372,7 +372,7 @@
           "size": 500,
           "price": 2.99,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "JAMBONNEAU COOK'S | COOK'S PORTION HAM"
         },
         {
@@ -435,7 +435,7 @@
           "size": 375.0,
           "price": 5.0,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
+          "validTo": "2026-12-30T04:59:59+00:00",
           "title": "BACON PC | PC® BACON, 375 G"
         },
         {
@@ -502,15 +502,6 @@
           "title": "Brie double crème Mon marché fraîcheur ou fromage Boursin"
         },
         {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.5,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "L'EXTRA BRIE BRIE DOUBLE CRÈME"
-        },
-        {
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
@@ -518,6 +509,15 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "FROMAGE BRIE OU CAMEMBERT ÎLE DE FRANCE"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.5,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "L'EXTRA BRIE BRIE DOUBLE CRÈME"
         },
         {
           "store": "Super C",
@@ -624,7 +624,7 @@
           "size": 540.0,
           "price": 6.0,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "SIROP D'ÉRABLE BERNARD | BERNARD MAPLE SYRUP, 540 ML"
         },
         {
@@ -714,7 +714,7 @@
           "size": 1,
           "price": 10.99,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "BIÈRE SANS ALCOOL ATHLETIC BREWING, 6X355 ML | ATHLETIC BREWING NON-ALCOHOLIC BEER"
         }
       ],
@@ -876,7 +876,7 @@
           "size": 30,
           "price": 13.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
+          "validTo": "2026-12-30T04:59:59+00:00",
           "title": "PAPIER HYGIÉNIQUE, 30=60 ROULEAUX, ESSUIE-TOUT, 6=12 ROULEAUX OU MOUCHOIRS, 12 UN. ROYALE | ROYALE BATHROOM TISSUE, PAPER TOWELS OR FACIAL TISSUE"
         },
         {
@@ -957,7 +957,7 @@
           "size": 1,
           "price": 5.99,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "PAPIER HYGIÉNIQUE CASHMERE, 12 ROULEAUX DOUBLES, ESSUIE-TOUT SPONGETOWELS, 3=6 ROULEAUX OU MOUCHOIRS SCOTTIES, 6 UN."
         },
         {
@@ -1047,7 +1047,7 @@
           "size": 1,
           "price": 6.0,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "MONSIEUR GUSTAV DOUBLE CRÈME CAMEMBERT, 125 G"
         }
       ],
@@ -1110,7 +1110,7 @@
           "size": 500,
           "price": 8.99,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "RÔTI DE CÔTE DE BŒUF PARÉ | CAP OFF BEEF RIB ROAST"
         }
       ],
@@ -1155,7 +1155,7 @@
           "size": 1,
           "price": 15.0,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "HAUTS DE CUISSE DE POULET PC MENU BLEU, 8 UN. | PC® BLUE MENU® CHICKEN THIGHS"
         }
       ],
@@ -1173,7 +1173,7 @@
           "size": 1,
           "price": 1.5,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "COURONNES DE BROCOLI | BROCCOLI CROWNS"
         },
         {
@@ -1263,7 +1263,7 @@
           "size": 1,
           "price": 6.0,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "DÉTERGENT À LESSIVE LIQUIDE PUREX1, 75-1,94 L, ASSOUPLISSANT TEXTILE LIQUIDE 1,16 L OU FEUILLES 120 UN. SNUGGLE | PUREX LIQUID LAUNDRY DETERGENT, SNUGGLE LIQUID OR SHEETS"
         },
         {
@@ -1411,15 +1411,6 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 1.25,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "JUS OU BOISSON ALLEN'S OU DEL MONTE, 1 L OU THÉ GLACÉ ARIZONA, 960 ML | ALLEN'S OR DEL MONTE JUICE OR DRINK OR OASIS JUICE OR ARIZONA ICED TEA"
-        },
-        {
           "store": "Maxi",
           "format": "1 unité",
           "size": 1,
@@ -1427,6 +1418,15 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "JUS OASIS OU THÉ GLACÉ ARIZONA, 960 ML OU BOISSONS EXOTIQUES DEL MONTE, 1 L"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.25,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "JUS OU BOISSON ALLEN'S OU DEL MONTE, 1 L OU THÉ GLACÉ ARIZONA, 960 ML | ALLEN'S OR DEL MONTE JUICE OR DRINK OR OASIS JUICE OR ARIZONA ICED TEA"
         },
         {
           "store": "Metro",
@@ -1515,7 +1515,7 @@
           "size": 1,
           "price": 6.0,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "DÉTERGENT À LESSIVE LIQUIDE PUREX1, 75-1,94 L, ASSOUPLISSANT TEXTILE LIQUIDE 1,16 L OU FEUILLES 120 UN. SNUGGLE | PUREX LIQUID LAUNDRY DETERGENT, SNUGGLE LIQUID OR SHEETS"
         },
         {
@@ -1614,7 +1614,7 @@
           "size": 1,
           "price": 18.0,
           "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
+          "validTo": "2026-12-25T04:59:59+00:00",
           "title": "BIFTECK DE PALETTE DÉSOSSÉ | BONELESS BLADE STEAK"
         }
       ],
@@ -1745,6 +1745,42 @@
       "offers": [],
       "notFound": true,
       "statusMessage": "Produit introuvable (Capsule fraîcheur) — vérifiez l'orthographe ou utilisez un nom plus général"
+    },
+    {
+      "key": "silk",
+      "name": "silk",
+      "family": "silk",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.79,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "COLORANT À CAFÉ SILK | SILK COFFEE WHITENER"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.98,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Boisson à base de plantes Silk 1,75 l ou 1,79 l ou lait de poule à l'avoine Earth's Own 946 ml"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.33,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "CRÈME À CAFÉ À BASE DE PLANTES SILK"
+        }
+      ],
+      "notFound": false
     }
   ]
 }
