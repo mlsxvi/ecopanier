@@ -486,6 +486,15 @@
       "query": "Capsule fraîcheur",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "silk",
+      "name": "silk",
+      "family": "silk",
+      "baseUnit": "unité",
+      "query": "silk",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
