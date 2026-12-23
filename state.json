@@ -395,6 +395,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798035878678_qzfv1",
+      "name": "Huile d'olive",
+      "normalizedKey": "huile_d_olive",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -654,6 +663,12 @@
       "id": "res_1798035566430_8pwle",
       "name": "Épinards",
       "normalizedKey": "epinards",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798035878677_m6dug",
+      "name": "Huile d'olive",
+      "normalizedKey": "huile_d_olive",
       "targetUnitPrice": null
     }
   ],
@@ -1163,8 +1178,24 @@
         "price": 13.99,
         "baseUnit": "unité",
         "date": "2026-12-22"
+      },
+      "tomates_cerises": {
+        "unitPrice": 5.99,
+        "store": "Metro",
+        "format": "1 unité",
+        "price": 5.99,
+        "baseUnit": "unité",
+        "date": "2026-12-23"
+      },
+      "epinards": {
+        "unitPrice": 4.77,
+        "store": "IGA",
+        "format": "1 unité",
+        "price": 4.77,
+        "baseUnit": "unité",
+        "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798035599490
+    "stateUpdatedAt": 1798035878678
   }
 }
