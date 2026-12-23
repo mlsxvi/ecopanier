@@ -367,7 +367,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797963323088_8ylxz",
@@ -831,6 +831,14 @@
       "qty": 2,
       "unit": "unité",
       "updatedAt": "2026-12-22T15:58:09.911Z"
+    },
+    {
+      "id": "inv_1798036713669_ylkqe",
+      "name": "Steak",
+      "normalizedKey": "steak",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T14:38:33.671Z"
     }
   ],
   "settings": {
@@ -1219,6 +1227,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798036075199
+    "stateUpdatedAt": 1798036713672
   }
 }
