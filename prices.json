@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-23T14:24:53.405805+00:00",
+  "updatedAt": "2026-12-23T14:27:51.964881+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 12,
+  "notFoundCount": 13,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Café moulu Lavazza",
@@ -14,7 +14,8 @@
     "Spaghettini",
     "Thé vert",
     "Piment Cayenne broyé",
-    "Saumon atlantique conserve"
+    "Saumon atlantique conserve",
+    "Capsule fraîcheur"
   ],
   "catalog": [
     {
@@ -501,15 +502,6 @@
           "title": "Brie double crème Mon marché fraîcheur ou fromage Boursin"
         },
         {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 9.99,
-          "onSale": true,
-          "validTo": "2026-12-24T04:59:59+00:00",
-          "title": "FROMAGE BRIE OU CAMEMBERT ÎLE DE FRANCE"
-        },
-        {
           "store": "Provigo",
           "format": "1 unité",
           "size": 1,
@@ -517,6 +509,15 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "L'EXTRA BRIE BRIE DOUBLE CRÈME"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 9.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "FROMAGE BRIE OU CAMEMBERT ÎLE DE FRANCE"
         },
         {
           "store": "Super C",
@@ -1735,6 +1736,15 @@
         }
       ],
       "notFound": false
+    },
+    {
+      "key": "capsule_fraicheur",
+      "name": "Capsule fraîcheur",
+      "family": "capsule_fraicheur",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Capsule fraîcheur) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
