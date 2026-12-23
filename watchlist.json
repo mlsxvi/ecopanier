@@ -513,6 +513,15 @@
       "query": "Pain croûter",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "detachant_pour_divan",
+      "name": "Détachant pour divan",
+      "family": "detachant_pour_divan",
+      "baseUnit": "unité",
+      "query": "Détachant pour divan",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
