@@ -440,6 +440,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798060394748_f6t7g",
+      "name": "Piment broyé",
+      "normalizedKey": "piment_broye",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -735,6 +744,12 @@
       "id": "res_1798044284506_5vpqa",
       "name": "Détachant pour divan",
       "normalizedKey": "detachant_pour_divan",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798060394747_eur3t",
+      "name": "Piment broyé",
+      "normalizedKey": "piment_broye",
       "targetUnitPrice": null
     }
   ],
@@ -1350,6 +1365,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798060370863
+    "stateUpdatedAt": 1798060394748
   }
 }
