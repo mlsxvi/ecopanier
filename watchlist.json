@@ -450,6 +450,15 @@
       "query": "Saumon atlantique conserve",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "tomates_cerises",
+      "name": "Tomates cerises",
+      "family": "tomates_cerises",
+      "baseUnit": "unité",
+      "query": "Tomates cerises",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
