@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T14:19:09.168742+00:00",
+  "updatedAt": "2026-12-23T14:19:53.926327+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 12,
   "notFoundProducts": [
@@ -1660,6 +1660,33 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "TOMATES CERISES, CERISES COLORÉES OU COCKTAILS SAVOURA"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "epinards",
+      "name": "Épinards",
+      "family": "epinards",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.77,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "JEUNES ÉPINARDS, MÉLANGE PRINTANIER OU ROQUETTE ATTITUDE FRAÎCHE"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 14.0,
+          "onSale": true,
+          "validTo": "2027-07-01T03:59:59+00:00",
+          "title": "PLATEAU DE TREMPETTE AUX ÉPINARDS ET PUMPERNICKEL, 8 À 10 PORTIONS"
         }
       ],
       "notFound": false
