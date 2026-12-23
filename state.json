@@ -448,7 +448,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     }
   ],
   "reserve": [
@@ -985,6 +985,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T21:18:14.321Z"
+    },
+    {
+      "id": "inv_1798060760279_b2cy3",
+      "name": "Piment broyé",
+      "normalizedKey": "piment_broye",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T21:19:20.279Z"
     }
   ],
   "settings": {
@@ -1389,6 +1397,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798060694321
+    "stateUpdatedAt": 1798060760279
   }
 }
