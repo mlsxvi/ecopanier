@@ -404,6 +404,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798036055824_h0uuh",
+      "name": "Capsule fraîcheur",
+      "normalizedKey": "capsule_fraicheur",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -669,6 +678,12 @@
       "id": "res_1798035878677_m6dug",
       "name": "Huile d'olive",
       "normalizedKey": "huile_d_olive",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798036055823_fvpk4",
+      "name": "Capsule fraîcheur",
+      "normalizedKey": "capsule_fraicheur",
       "targetUnitPrice": null
     }
   ],
@@ -1194,8 +1209,16 @@
         "price": 4.77,
         "baseUnit": "unité",
         "date": "2026-12-23"
+      },
+      "huile_d_olive": {
+        "unitPrice": 0.844,
+        "store": "Walmart",
+        "format": "1 L",
+        "price": 8.44,
+        "baseUnit": "ml",
+        "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798035878678
+    "stateUpdatedAt": 1798036055824
   }
 }
