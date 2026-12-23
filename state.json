@@ -205,7 +205,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797828568288_m36gz",
@@ -969,6 +969,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T21:14:55.094Z"
+    },
+    {
+      "id": "inv_1798060500351_h6eop",
+      "name": "Thé vert",
+      "normalizedKey": "the_vert",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T21:15:00.351Z"
     }
   ],
   "settings": {
@@ -1373,6 +1381,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798060495094
+    "stateUpdatedAt": 1798060500351
   }
 }
