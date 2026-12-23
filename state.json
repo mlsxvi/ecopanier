@@ -386,6 +386,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798035566431_ep335",
+      "name": "Épinards",
+      "normalizedKey": "epinards",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -639,6 +648,12 @@
       "id": "res_1798035535025_vj5eg",
       "name": "Tomates cerises",
       "normalizedKey": "tomates_cerises",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798035566430_8pwle",
+      "name": "Épinards",
+      "normalizedKey": "epinards",
       "targetUnitPrice": null
     }
   ],
@@ -1150,6 +1165,6 @@
         "date": "2026-12-22"
       }
     },
-    "stateUpdatedAt": 1798035535026
+    "stateUpdatedAt": 1798035566431
   }
 }
