@@ -331,7 +331,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797910914796_lwcpu",
@@ -385,7 +385,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798035566431_ep335",
@@ -907,6 +907,22 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T14:39:09.066Z"
+    },
+    {
+      "id": "inv_1798059410507_v0myi",
+      "name": "Chou fleur",
+      "normalizedKey": "chou_fleur",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T20:56:50.507Z"
+    },
+    {
+      "id": "inv_1798059411854_jhubf",
+      "name": "Tomates cerises",
+      "normalizedKey": "tomates_cerises",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T20:56:51.854Z"
     }
   ],
   "settings": {
@@ -1311,6 +1327,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798059279836
+    "stateUpdatedAt": 1798059411854
   }
 }
