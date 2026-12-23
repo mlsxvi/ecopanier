@@ -349,7 +349,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1797953233056_9z0ai",
@@ -947,6 +947,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T21:04:26.252Z"
+    },
+    {
+      "id": "inv_1798060357073_6z4tb",
+      "name": "Tisanes",
+      "normalizedKey": "tisanes",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T21:12:37.074Z"
     }
   ],
   "settings": {
@@ -1351,6 +1359,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798059866252
+    "stateUpdatedAt": 1798060357074
   }
 }
