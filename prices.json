@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-23T15:52:24.348182+00:00",
+  "updatedAt": "2026-12-23T15:54:00.651030+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 13,
+  "notFoundCount": 14,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Café moulu Lavazza",
@@ -15,7 +15,8 @@
     "Thé vert",
     "Piment Cayenne broyé",
     "Saumon atlantique conserve",
-    "Capsule fraîcheur"
+    "Capsule fraîcheur",
+    "Pain croûter"
   ],
   "catalog": [
     {
@@ -1817,6 +1818,15 @@
         }
       ],
       "notFound": false
+    },
+    {
+      "key": "pain_crouter",
+      "name": "Pain croûter",
+      "family": "pain",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Pain croûter) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
