@@ -504,6 +504,15 @@
       "query": "Crème à café",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "pain_crouter",
+      "name": "Pain croûter",
+      "family": "pain",
+      "baseUnit": "unité",
+      "query": "Pain croûter",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
