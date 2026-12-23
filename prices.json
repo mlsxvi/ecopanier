@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-23T16:44:59.458048+00:00",
+  "updatedAt": "2026-12-23T21:13:29.704594+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 15,
+  "notFoundCount": 16,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Café moulu Lavazza",
@@ -17,7 +17,8 @@
     "Saumon atlantique conserve",
     "Capsule fraîcheur",
     "Pain croûter",
-    "Détachant pour divan"
+    "Détachant pour divan",
+    "Piment broyé"
   ],
   "catalog": [
     {
@@ -333,6 +334,15 @@
       "baseUnit": "g",
       "offers": [
         {
+          "store": "Walmart",
+          "format": "800 g",
+          "size": 800.0,
+          "price": 8.97,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Jambon fume Mere Michel 800 g ou"
+        },
+        {
           "store": "Super C",
           "format": "500 g",
           "size": 500,
@@ -349,15 +359,6 @@
           "onSale": true,
           "validTo": "2026-12-24T04:59:59+00:00",
           "title": "JAMBON CUIT OU FUMÉ L. FORTIN | L. FORTIN COOKED OR SMOKED HAM"
-        },
-        {
-          "store": "Walmart",
-          "format": "800 g",
-          "size": 800.0,
-          "price": 8.97,
-          "onSale": true,
-          "validTo": "2026-12-25T04:59:59+00:00",
-          "title": "Jambon fume Mere Michel 800 g ou"
         },
         {
           "store": "IGA",
@@ -1837,6 +1838,15 @@
       "offers": [],
       "notFound": true,
       "statusMessage": "Produit introuvable (Détachant pour divan) — vérifiez l'orthographe ou utilisez un nom plus général"
+    },
+    {
+      "key": "piment_broye",
+      "name": "Piment broyé",
+      "family": "piment_broye",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Piment broyé) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
