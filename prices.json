@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T14:19:53.926327+00:00",
+  "updatedAt": "2026-12-23T14:24:53.405805+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 12,
   "notFoundProducts": [
@@ -1687,6 +1687,51 @@
           "onSale": true,
           "validTo": "2027-07-01T03:59:59+00:00",
           "title": "PLATEAU DE TREMPETTE AUX ÉPINARDS ET PUMPERNICKEL, 8 À 10 PORTIONS"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "huile_d_olive",
+      "name": "Huile d'olive",
+      "family": "huile_d_olive",
+      "baseUnit": "ml",
+      "offers": [
+        {
+          "store": "Walmart",
+          "format": "1 L",
+          "size": 1000,
+          "price": 8.44,
+          "onSale": true,
+          "validTo": "2026-12-25T04:59:59+00:00",
+          "title": "Huile d'olive vierge extra Saporito"
+        },
+        {
+          "store": "Super C",
+          "format": "1 L",
+          "size": 1000,
+          "price": 9.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "huile d'olive Bertolli | Bertolli olive Oil"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 L",
+          "size": 1000.0,
+          "price": 9.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "HUILE D'OLIVE EXTRA-VIERGE TERRA DELYSSA, 1 L"
+        },
+        {
+          "store": "Metro",
+          "format": "1 L",
+          "size": 1000,
+          "price": 15.99,
+          "onSale": true,
+          "validTo": "2026-12-24T04:59:59+00:00",
+          "title": "HUILE D'OLIVE BERTOLLI | BERTOLLI OLIVE OIL"
         }
       ],
       "notFound": false
