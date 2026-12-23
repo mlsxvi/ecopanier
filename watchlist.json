@@ -477,6 +477,15 @@
       "query": "Huile d'olive",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "capsule_fraicheur",
+      "name": "Capsule fraîcheur",
+      "family": "capsule_fraicheur",
+      "baseUnit": "unité",
+      "query": "Capsule fraîcheur",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
