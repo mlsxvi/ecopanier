@@ -421,7 +421,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798041227042_areii",
@@ -961,6 +961,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T21:12:37.074Z"
+    },
+    {
+      "id": "inv_1798060495094_rc2xy",
+      "name": "Crème à café",
+      "normalizedKey": "creme_a_cafe",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T21:14:55.094Z"
     }
   ],
   "settings": {
@@ -1365,6 +1373,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798060394748
+    "stateUpdatedAt": 1798060495094
   }
 }
