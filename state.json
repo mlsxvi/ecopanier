@@ -440,6 +440,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798044284509_frmcg",
+      "name": "Détachant pour divan",
+      "normalizedKey": "detachant_pour_divan",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -729,6 +738,12 @@
       "id": "res_1798041227041_v794n",
       "name": "Pain croûter",
       "normalizedKey": "pain_crouter",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798044284506_5vpqa",
+      "name": "Détachant pour divan",
+      "normalizedKey": "detachant_pour_divan",
       "targetUnitPrice": null
     }
   ],
@@ -1296,6 +1311,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798041227042
+    "stateUpdatedAt": 1798044284509
   }
 }
