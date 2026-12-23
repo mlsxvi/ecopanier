@@ -403,7 +403,7 @@
       "qty": 1,
       "source": "manual",
       "sourceLabel": "Manuel",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798036055824_h0uuh",
@@ -939,6 +939,14 @@
       "qty": 2,
       "unit": "unité",
       "updatedAt": "2026-12-23T20:57:51.892Z"
+    },
+    {
+      "id": "inv_1798059866252_tsir4",
+      "name": "Huile d'olive",
+      "normalizedKey": "huile_d_olive",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-23T21:04:26.252Z"
     }
   ],
   "settings": {
@@ -1343,6 +1351,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798059471892
+    "stateUpdatedAt": 1798059866252
   }
 }
