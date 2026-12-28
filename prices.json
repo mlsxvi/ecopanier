@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-28T17:58:21.069806+00:00",
+  "updatedAt": "2026-12-28T17:58:50.862787+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 23,
+  "notFoundCount": 24,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Café moulu Lavazza",
@@ -25,7 +25,8 @@
     "Pain croûter",
     "Détachant pour divan",
     "Piment broyé",
-    "Fraise congelée"
+    "Fraise congelée",
+    "Bleuet congelé"
   ],
   "catalog": [
     {
@@ -1404,6 +1405,15 @@
       "offers": [],
       "notFound": true,
       "statusMessage": "Produit introuvable (Fraise congelée) — vérifiez l'orthographe ou utilisez un nom plus général"
+    },
+    {
+      "key": "bleuet_congele",
+      "name": "Bleuet congelé",
+      "family": "bleuet_congele",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Bleuet congelé) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
