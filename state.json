@@ -467,6 +467,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798480762636_b6pg7",
+      "name": "Framboise congelée",
+      "normalizedKey": "framboise_congelee",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1433,6 +1442,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798480759406
+    "stateUpdatedAt": 1798480762636
   }
 }
