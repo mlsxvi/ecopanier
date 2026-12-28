@@ -766,6 +766,12 @@
       "name": "Fraise congelée",
       "normalizedKey": "fraise_congelee",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798480719090_7va2m",
+      "name": "Bleuet congelé",
+      "normalizedKey": "bleuet_congele",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1412,6 +1418,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798480692980
+    "stateUpdatedAt": 1798480719090
   }
 }
