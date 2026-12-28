@@ -531,6 +531,15 @@
       "query": "Piment broyé",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "fraise_congelee",
+      "name": "Fraise congelée",
+      "family": "fraise_congelee",
+      "baseUnit": "unité",
+      "query": "Fraise congelée",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
