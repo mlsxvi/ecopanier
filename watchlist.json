@@ -540,6 +540,15 @@
       "query": "Fraise congelée",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "bleuet_congele",
+      "name": "Bleuet congelé",
+      "family": "bleuet_congele",
+      "baseUnit": "unité",
+      "query": "Bleuet congelé",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
