@@ -449,6 +449,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": true
+    },
+    {
+      "id": "wk_1798480692980_l555v",
+      "name": "Fraise congelée",
+      "normalizedKey": "fraise_congelee",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1403,6 +1412,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798480688518
+    "stateUpdatedAt": 1798480692980
   }
 }
