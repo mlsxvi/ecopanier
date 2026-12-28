@@ -476,6 +476,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798481210425_yc7wn",
+      "name": "Œufs gros",
+      "normalizedKey": "oeufs",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -795,6 +804,12 @@
       "id": "res_1798480739254_qds82",
       "name": "Framboise congelée",
       "normalizedKey": "framboise_congelee",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798481210425_d0vuo",
+      "name": "Œufs gros",
+      "normalizedKey": "oeufs",
       "targetUnitPrice": null
     }
   ],
@@ -1442,6 +1457,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798480817160
+    "stateUpdatedAt": 1798481210425
   }
 }
