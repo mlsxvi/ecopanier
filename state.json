@@ -458,6 +458,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798480759406_9ydyx",
+      "name": "Bleuet congelé",
+      "normalizedKey": "bleuet_congele",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1424,6 +1433,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798480739255
+    "stateUpdatedAt": 1798480759406
   }
 }
