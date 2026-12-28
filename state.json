@@ -751,6 +751,12 @@
       "name": "Piment broyé",
       "normalizedKey": "piment_broye",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798480688516_w0rtr",
+      "name": "Fraise congelée",
+      "normalizedKey": "fraise_congelee",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1397,6 +1403,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798060760279
+    "stateUpdatedAt": 1798480688518
   }
 }
