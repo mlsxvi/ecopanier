@@ -772,6 +772,12 @@
       "name": "Bleuet congelé",
       "normalizedKey": "bleuet_congele",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798480739254_qds82",
+      "name": "Framboise congelée",
+      "normalizedKey": "framboise_congelee",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1418,6 +1424,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798480719090
+    "stateUpdatedAt": 1798480739255
   }
 }
