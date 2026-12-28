@@ -549,6 +549,15 @@
       "query": "Bleuet congelé",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "framboise_congelee",
+      "name": "Framboise congelée",
+      "family": "framboise_congelee",
+      "baseUnit": "unité",
+      "query": "Framboise congelée",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
