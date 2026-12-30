@@ -557,6 +557,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798604346562_jssmy",
+      "name": "Raisin",
+      "normalizedKey": "raisin",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1577,6 +1586,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604341482
+    "stateUpdatedAt": 1798604346562
   }
 }
