@@ -575,6 +575,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798604454911_kpxjc",
+      "name": "Sauve hollandaise",
+      "normalizedKey": "sauve_hollandaise",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -948,6 +957,12 @@
       "id": "res_1798604396405_rtj92",
       "name": "Cantaloupe",
       "normalizedKey": "cantaloupe",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798604454910_7e6mv",
+      "name": "Sauve hollandaise",
+      "normalizedKey": "sauve_hollandaise",
       "targetUnitPrice": null
     }
   ],
@@ -1595,6 +1610,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604400813
+    "stateUpdatedAt": 1798604454911
   }
 }
