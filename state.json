@@ -584,6 +584,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798641314322_lsrpm",
+      "name": "Crème à café",
+      "normalizedKey": "creme_a_cafe",
+      "qty": 1,
+      "source": "restock",
+      "sourceLabel": "Rachat inventaire",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1176,14 +1185,6 @@
       "updatedAt": "2026-12-23T21:12:37.074Z"
     },
     {
-      "id": "inv_1798060495094_rc2xy",
-      "name": "Crème à café",
-      "normalizedKey": "creme_a_cafe",
-      "qty": 0,
-      "unit": "unité",
-      "updatedAt": "2026-12-23T21:14:55.094Z"
-    },
-    {
       "id": "inv_1798060500351_h6eop",
       "name": "Thé vert",
       "normalizedKey": "the_vert",
@@ -1674,6 +1675,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798641311675
+    "stateUpdatedAt": 1798641314334
   }
 }
