@@ -648,6 +648,15 @@
       "query": "Sauce hollandaise",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "lait_avoine",
+      "name": "Lait avoine",
+      "family": "lait_avoine",
+      "baseUnit": "ml",
+      "query": "Lait avoine",
+      "defaultSize": 1000,
+      "defaultFormat": "1 L"
     }
   ]
 }
