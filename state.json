@@ -1155,7 +1155,7 @@
       "id": "inv_1798059471892_a90eb",
       "name": "Épinards",
       "normalizedKey": "epinards",
-      "qty": 2,
+      "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T20:57:51.892Z"
     },
@@ -1426,12 +1426,12 @@
         "date": "2026-12-22"
       },
       "papier_mouchoir": {
-        "unitPrice": 5.99,
-        "store": "Provigo",
+        "unitPrice": 5,
+        "store": "Maxi",
         "format": "1 unité",
-        "price": 5.99,
+        "price": 5,
         "baseUnit": "unité",
-        "date": "2026-12-22"
+        "date": "2026-12-29"
       },
       "fromage_cottage": {
         "unitPrice": 0.8580000000000001,
@@ -1450,12 +1450,12 @@
         "date": "2026-12-22"
       },
       "boeuf": {
-        "unitPrice": 1,
-        "store": "Maxi",
-        "format": "450 g",
-        "price": 4.5,
+        "unitPrice": 0.598,
+        "store": "IGA",
+        "format": "500 g",
+        "price": 2.99,
         "baseUnit": "g",
-        "date": "2026-12-22"
+        "date": "2026-12-29"
       },
       "haut_de_cuisse": {
         "unitPrice": 6.99,
@@ -1490,12 +1490,12 @@
         "date": "2026-12-22"
       },
       "liquide_a_vaisselle": {
-        "unitPrice": 2.5,
-        "store": "Maxi",
+        "unitPrice": 2,
+        "store": "Provigo",
         "format": "1 unité",
-        "price": 2.5,
+        "price": 2,
         "baseUnit": "unité",
-        "date": "2026-12-22"
+        "date": "2026-12-29"
       },
       "filet_de_porc": {
         "unitPrice": 0.754,
@@ -1514,20 +1514,20 @@
         "date": "2026-12-22"
       },
       "amandes": {
-        "unitPrice": 3.77,
+        "unitPrice": 2.79,
         "store": "IGA",
         "format": "1 unité",
-        "price": 3.77,
+        "price": 2.79,
         "baseUnit": "unité",
-        "date": "2026-12-22"
+        "date": "2026-12-29"
       },
       "pacanes": {
-        "unitPrice": 13.99,
+        "unitPrice": 12.99,
         "store": "Metro",
         "format": "1 unité",
-        "price": 13.99,
+        "price": 12.99,
         "baseUnit": "unité",
-        "date": "2026-12-22"
+        "date": "2026-12-29"
       },
       "the": {
         "unitPrice": 1.25,
@@ -1554,28 +1554,28 @@
         "date": "2026-12-22"
       },
       "steak_b_uf": {
-        "unitPrice": 16.88,
-        "store": "Super C",
-        "format": "1 unité",
-        "price": 16.88,
-        "baseUnit": "unité",
-        "date": "2026-12-22"
-      },
-      "steak": {
-        "unitPrice": 13.99,
-        "store": "Maxi",
-        "format": "1 unité",
-        "price": 13.99,
-        "baseUnit": "unité",
-        "date": "2026-12-22"
-      },
-      "tomates_cerises": {
-        "unitPrice": 5.99,
+        "unitPrice": 10.99,
         "store": "Metro",
         "format": "1 unité",
-        "price": 5.99,
+        "price": 10.99,
         "baseUnit": "unité",
-        "date": "2026-12-23"
+        "date": "2026-12-29"
+      },
+      "steak": {
+        "unitPrice": 9.99,
+        "store": "Provigo",
+        "format": "1 unité",
+        "price": 9.99,
+        "baseUnit": "unité",
+        "date": "2026-12-29"
+      },
+      "tomates_cerises": {
+        "unitPrice": 5,
+        "store": "Maxi",
+        "format": "1 unité",
+        "price": 5,
+        "baseUnit": "unité",
+        "date": "2026-12-29"
       },
       "epinards": {
         "unitPrice": 4.77,
@@ -1608,8 +1608,72 @@
         "price": 2.97,
         "baseUnit": "ml",
         "date": "2026-12-23"
+      },
+      "pomme_de_terre": {
+        "unitPrice": 2.49,
+        "store": "IGA",
+        "format": "1 unité",
+        "price": 2.49,
+        "baseUnit": "unité",
+        "date": "2026-12-29"
+      },
+      "muffin_anglais": {
+        "unitPrice": 5,
+        "store": "IGA",
+        "format": "1 unité",
+        "price": 5,
+        "baseUnit": "unité",
+        "date": "2026-12-29"
+      },
+      "tomate": {
+        "unitPrice": 0.97,
+        "store": "Super C",
+        "format": "1 unité",
+        "price": 0.97,
+        "baseUnit": "unité",
+        "date": "2026-12-29"
+      },
+      "jus_orange": {
+        "unitPrice": 0.26,
+        "store": "Maxi",
+        "format": "2.5 L",
+        "price": 6.5,
+        "baseUnit": "ml",
+        "date": "2026-12-29"
+      },
+      "jus_pomme": {
+        "unitPrice": 0.49900000000000005,
+        "store": "Metro",
+        "format": "1 L",
+        "price": 4.99,
+        "baseUnit": "ml",
+        "date": "2026-12-29"
+      },
+      "kiwi": {
+        "unitPrice": 0.99,
+        "store": "IGA",
+        "format": "1 unité",
+        "price": 0.99,
+        "baseUnit": "unité",
+        "date": "2026-12-29"
+      },
+      "raisin": {
+        "unitPrice": 1.98,
+        "store": "Super C",
+        "format": "1 unité",
+        "price": 1.98,
+        "baseUnit": "unité",
+        "date": "2026-12-29"
+      },
+      "cantaloupe": {
+        "unitPrice": 4,
+        "store": "Provigo",
+        "format": "1 unité",
+        "price": 4,
+        "baseUnit": "unité",
+        "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798604454911
+    "stateUpdatedAt": 1798641300803
   }
 }
