@@ -568,15 +568,6 @@
       "purchased": false
     },
     {
-      "id": "wk_1798604454911_kpxjc",
-      "name": "Sauve hollandaise",
-      "normalizedKey": "sauve_hollandaise",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1798641314322_lsrpm",
       "name": "Crème à café",
       "normalizedKey": "creme_a_cafe",
@@ -1666,6 +1657,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798641855252
+    "stateUpdatedAt": 1798641865631
   }
 }
