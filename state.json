@@ -1253,7 +1253,9 @@
       "beurre": []
     },
     "groupMode": "aisle",
-    "customAisles": {},
+    "customAisles": {
+      "creton": "boucherie"
+    },
     "priceHistory": {
       "lait_2": {
         "unitPrice": 0.14975000000000002,
@@ -1712,6 +1714,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798644358453
+    "stateUpdatedAt": 1798644381477
   }
 }
