@@ -603,6 +603,15 @@
       "query": "Jus pomme",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "kiwi",
+      "name": "Kiwi",
+      "family": "kiwi",
+      "baseUnit": "unité",
+      "query": "Kiwi",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
