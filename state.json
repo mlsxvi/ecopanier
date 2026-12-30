@@ -485,6 +485,15 @@
       "source": "manual",
       "sourceLabel": "Manuel",
       "purchased": false
+    },
+    {
+      "id": "wk_1798604005575_gn6l6",
+      "name": "Broccoli",
+      "normalizedKey": "broccoli",
+      "qty": 1,
+      "source": "restock",
+      "sourceLabel": "Rachat inventaire",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1457,6 +1466,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798603992990
+    "stateUpdatedAt": 1798604005575
   }
 }
