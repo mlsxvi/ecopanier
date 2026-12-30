@@ -904,6 +904,12 @@
       "name": "Jus pomme",
       "normalizedKey": "jus_pomme",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798604311452_acx2w",
+      "name": "Kiwi",
+      "normalizedKey": "kiwi",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1550,6 +1556,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604270625
+    "stateUpdatedAt": 1798604311452
   }
 }
