@@ -511,7 +511,7 @@
       "qty": 1,
       "source": "reserve",
       "sourceLabel": "Liste produits",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798604241616_lpdfa",
@@ -1275,6 +1275,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-30T15:31:22.731Z"
+    },
+    {
+      "id": "inv_1798644926209_4wvyf",
+      "name": "Muffin anglais",
+      "normalizedKey": "muffin_anglais",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-30T15:35:26.209Z"
     }
   ],
   "settings": {
@@ -1745,6 +1753,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798644755884
+    "stateUpdatedAt": 1798644926209
   }
 }
