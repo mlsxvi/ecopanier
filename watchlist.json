@@ -594,6 +594,15 @@
       "query": "Jus orange",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "jus_pomme",
+      "name": "Jus pomme",
+      "family": "jus_pomme",
+      "baseUnit": "ml",
+      "query": "Jus pomme",
+      "defaultSize": 1000,
+      "defaultFormat": "1 L"
     }
   ]
 }
