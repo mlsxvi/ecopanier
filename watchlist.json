@@ -657,6 +657,15 @@
       "query": "Lait avoine",
       "defaultSize": 1000,
       "defaultFormat": "1 L"
+    },
+    {
+      "key": "sauce_bearnaise",
+      "name": "Sauce béarnaise",
+      "family": "sauce_bearnaise",
+      "baseUnit": "unité",
+      "query": "Sauce béarnaise",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
