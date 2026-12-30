@@ -538,7 +538,7 @@
       "qty": 1,
       "source": "reserve",
       "sourceLabel": "Liste produits",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798604341482_so929",
@@ -1204,6 +1204,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-23T21:19:20.279Z"
+    },
+    {
+      "id": "inv_1798644123915_j1uoc",
+      "name": "Jus pomme",
+      "normalizedKey": "jus_pomme",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-30T15:22:03.916Z"
     }
   ],
   "settings": {
@@ -1576,12 +1584,12 @@
         "date": "2026-12-29"
       },
       "epinards": {
-        "unitPrice": 4.77,
-        "store": "IGA",
+        "unitPrice": 2.94,
+        "store": "Walmart",
         "format": "1 unité",
-        "price": 4.77,
+        "price": 2.94,
         "baseUnit": "unité",
-        "date": "2026-12-23"
+        "date": "2026-12-30"
       },
       "huile_d_olive": {
         "unitPrice": 0.844,
@@ -1672,6 +1680,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798641876153
+    "stateUpdatedAt": 1798644123917
   }
 }
