@@ -529,7 +529,7 @@
       "qty": 1,
       "source": "reserve",
       "sourceLabel": "Liste produits",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798604270625_q193r",
@@ -1353,6 +1353,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-30T15:47:28.532Z"
+    },
+    {
+      "id": "inv_1798645653601_n6flq",
+      "name": "Jus orange",
+      "normalizedKey": "jus_orange",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-30T15:47:33.601Z"
     }
   ],
   "settings": {
@@ -1823,6 +1831,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798645648532
+    "stateUpdatedAt": 1798645653601
   }
 }
