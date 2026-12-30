@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T04:21:06.515187+00:00",
+  "updatedAt": "2026-12-30T14:44:48.533105+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 20,
+  "notFoundCount": 21,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Œufs gros",
@@ -22,7 +22,8 @@
     "Fraise congelée",
     "Bleuet congelé",
     "Framboise congelée",
-    "Sauve hollandaise"
+    "Sauve hollandaise",
+    "Sauce hollandaise"
   ],
   "catalog": [
     {
@@ -221,15 +222,6 @@
           "title": "POULET CRAPAUDINE FRAIS RICARDO"
         },
         {
-          "store": "Provigo",
-          "format": "455 g",
-          "size": 455.0,
-          "price": 5.0,
-          "onSale": true,
-          "validTo": "2027-02-01T04:59:59+00:00",
-          "title": "AILES DE POULET, 455 G | CHICKEN WINGS"
-        },
-        {
           "store": "Maxi",
           "format": "1.4 kg",
           "size": 1400.0,
@@ -237,6 +229,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "CUISSES DE POULET MAPLE LEAF PRIME | CHICKEN LEGS, JUSQU'À 1,4 KG"
+        },
+        {
+          "store": "Provigo",
+          "format": "455 g",
+          "size": 455.0,
+          "price": 5.0,
+          "onSale": true,
+          "validTo": "2027-02-01T04:59:59+00:00",
+          "title": "AILES DE POULET, 455 G | CHICKEN WINGS"
         }
       ],
       "notFound": false
@@ -257,6 +258,15 @@
           "title": "courge poivrée, buttercup, spaghetti ou musquée (butternut) | squashes"
         },
         {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 3.64,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Classico pasta sauce"
+        },
+        {
           "store": "Metro",
           "format": "500 g",
           "size": 500,
@@ -264,15 +274,6 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "SAUCE POUR PÂTES DÉLICES D'AUTREFOIS | DÉLICES D'AUTREFOIS PASTA SAUCE"
-        },
-        {
-          "store": "Provigo",
-          "format": "700 g",
-          "size": 700.0,
-          "price": 9.0,
-          "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "PÂTES OU GNOCCHI 500-700 G OU SAUCE POUR PÂTES 600 ML FORMAT FAMILIAL OLIVIERI | OLIVIERI FAMILY PACK PASTA OR GNOCCHI OR PASTA SAUCE"
         }
       ],
       "notFound": false
@@ -300,15 +301,6 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "cretons Gaspésien | Gaspésien cretons"
-        },
-        {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 5.0,
-          "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "CRETONS PAYSAN | PAYSAN CRETON, 150 G"
         },
         {
           "store": "Maxi",
@@ -374,6 +366,15 @@
           "title": "JAMBON BLANC CUIT TRANCHÉ"
         },
         {
+          "store": "Provigo",
+          "format": "100 g",
+          "size": 100.0,
+          "price": 3.2,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "JAMBONS CONCOCTÉ PAR NOS CHEFS™ | FROM OUR CHEFS HAMS"
+        },
+        {
           "store": "Maxi",
           "format": "700 g",
           "size": 700.0,
@@ -381,15 +382,6 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "JAMBON STYLE TOUPIE ROYAL | TOUPIE-STYLE HAM, 700 G"
-        },
-        {
-          "store": "Provigo",
-          "format": "100 g",
-          "size": 100.0,
-          "price": 2.5,
-          "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "JAMBON À L'ANCIENNE OU FORÊT NOIRE GASPÉSIEN | GASPESIEN OLD FASHIONED OR BLACK FOREST HAM"
         }
       ],
       "notFound": false
@@ -419,6 +411,15 @@
           "title": "BACON VALEUR PLUS"
         },
         {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 3.97,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Bacon Maple Leaf"
+        },
+        {
           "store": "Super C",
           "format": "500 g",
           "size": 500,
@@ -428,22 +429,13 @@
           "title": "BACON SELECTION | SELECTION BACON"
         },
         {
-          "store": "Walmart",
-          "format": "500 g",
-          "size": 500,
-          "price": 3.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Bacon Great Value"
-        },
-        {
           "store": "Provigo",
           "format": "375 g",
           "size": 375.0,
-          "price": 5.0,
+          "price": 7.0,
           "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "BACON PC | PC® BACON, 375 G"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BACON PC, 375 G | PC® BACON"
         }
       ],
       "notFound": false
@@ -505,8 +497,8 @@
           "size": 1,
           "price": 7.0,
           "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "BRIE DOUBLE CRÈME PC | PC® DOUBLE CREAM BRIE, 165-200 G"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "FROMAGE BRIE DOUBLE CRÈME OU CAMEMBERT PC, 165-200 G"
         },
         {
           "store": "IGA",
@@ -671,15 +663,6 @@
           "title": "BIÈRE DÉSALCOOLISÉE SELECTION | SELECTION DE-ALCOHOLIZED BEER"
         },
         {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 12.99,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "BIÈRE SANS ALCOOL CERO CORONA,6X330 ML | CORONA CERO ALCOHOL-FREE BEER"
-        },
-        {
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
@@ -687,6 +670,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "BIÈRE LAGABIÈRE, BORÉALE | BEER"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 12.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BIÈRE SANS ALCOOL CERO CORONA,6X330 ML | CORONA CERO ALCOHOL-FREE BEER"
         }
       ],
       "notFound": false
@@ -843,12 +835,12 @@
         },
         {
           "store": "Provigo",
-          "format": "30 rouleaus",
-          "size": 30,
-          "price": 13.99,
+          "format": "12 rouleaus",
+          "size": 12,
+          "price": 6.0,
           "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "PAPIER HYGIÉNIQUE, 30=60 ROULEAUX, ESSUIE-TOUT, 6=12 ROULEAUX OU MOUCHOIRS, 12 UN. ROYALE | ROYALE BATHROOM TISSUE, PAPER TOWELS OR FACIAL TISSUE"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "PAPIER HYGIÉNIQUE CASHMERE, 12 ROULEAUX DOUBLES, ESSUIE-TOUT SPONGETOWELS, 3=6 ROULEAUX OU MOUCHOIRS SCOTTIES, 6 UN."
         }
       ],
       "notFound": false
@@ -860,22 +852,22 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 4.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Dentifrice ordinaire 135 ml Sensodyne"
-        },
-        {
           "store": "Maxi",
           "format": "1 unité",
           "size": 1,
           "price": 1.0,
           "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "DENTIFRICE 50-100 ML CREST OU COLGATE OU BROSSE À DENTS MANUELLE 1 UN. ORAL-B OU COLGATE | TOOTHPASTE OR TOOTHBRUSH"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.27,
+          "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "DENTIFRICE CREST OU COLGATE, 50-100 ML OU BROSSE À DENTS MANUELLE ORAL-B OU COLGATE, 1 UN."
+          "title": "Dentifrice Crest protection anticarie 100 ml"
         },
         {
           "store": "Metro",
@@ -895,15 +887,6 @@
       "family": "papier_mouchoir",
       "baseUnit": "unité",
       "offers": [
-        {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 6.0,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "PAPIER HYGIÉNIQUE CASHMERE, 12 ROULEAUX DOUBLES, ESSUIE-TOUT SPONGETOWELS, 3=6 ROULEAUX OU MOUCHOIRS SCOTTIES, 6 UN."
-        },
         {
           "store": "Super C",
           "format": "1 unité",
@@ -930,6 +913,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "PAPIER HYGIÉNIQUE 8=16 ROULEAUX OU MOUCHOIRS 6X72/100 FEUILLES ROYALE | BATHROOM OR FACIAL TISSUE"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "PAPIER HYGIÉNIQUE CASHMERE, 12 ROULEAUX DOUBLES, ESSUIE-TOUT SPONGETOWELS, 3=6 ROULEAUX OU MOUCHOIRS SCOTTIES, 6 UN."
         }
       ],
       "notFound": false
@@ -1007,10 +999,10 @@
           "store": "Walmart",
           "format": "500 g",
           "size": 500,
-          "price": 8.97,
+          "price": 6.34,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Rôti de pointe de surlonge de bœuf Angus frais Mon marché fraîcheur"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Emb. économique de bœuf haché mi-maigre Mon marché fraîcheur"
         },
         {
           "store": "Super C",
@@ -1157,15 +1149,6 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 11.0,
-          "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "DÉTERGENT À LESSIVE LIQUIDE, 1,62/1,86 L OU CAPSULES DE DÉTERGENT À LESSIVE PODS, 18/23/31 UN. TIDE, ASSOUPLISSANT TEXTILE, 1,89-2,63 L OU REHAUSSEUR DE PARFUM DOWNY, GAIN, 379G OU FEUILLES POUR SÉCHEUSE BOUNCE, 120-200 UN."
-        },
-        {
           "store": "Maxi",
           "format": "1 unité",
           "size": 1,
@@ -1178,10 +1161,10 @@
           "store": "Walmart",
           "format": "1 unité",
           "size": 1,
-          "price": 15.97,
+          "price": 8.97,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Rehausseur de parfum pour lessive Leger 680 g, assouplissant textile Downy"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Assouplissant textile liquide 2,6 l de Fleecy"
         }
       ],
       "notFound": false
@@ -1337,15 +1320,6 @@
           "title": "AMANDES OU FRUITS ENROBÉS DE CHOCOLAT IRRÉSISTIBLE | CHOCOLATE COVERED ALMONDS OR FRUITS"
         },
         {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 6.49,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "AMANDES ENROBÉES DE CHOCOLAT AU LAIT PC | CHOCOLATE COVERED ALMOND, 340 G"
-        },
-        {
           "store": "Walmart",
           "format": "1 unité",
           "size": 1,
@@ -1353,6 +1327,15 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "Boisson aux amandes Simple Sip originale"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 6.49,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "AMANDES ENROBÉES DE CHOCOLAT AU LAIT PC | CHOCOLATE COVERED ALMOND, 340 G"
         }
       ],
       "notFound": false
@@ -1425,6 +1408,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "CHRISTIE OREO THE ORIGINAL, TRISCUIT ORIGINAUX, CRISPERS"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.47,
+          "onSale": true,
+          "validTo": "2027-01-28T04:59:59+00:00",
+          "title": "Paq. de 16 sachets de thé Yogi"
         }
       ],
       "notFound": false
@@ -1472,15 +1464,6 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 10.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Détergent à lessive liquide Sunlight"
-        },
-        {
           "store": "Super C",
           "format": "1 unité",
           "size": 1,
@@ -1490,13 +1473,22 @@
           "title": "détergent pour la lessive Gain | Gain laundry detergent"
         },
         {
-          "store": "Provigo",
+          "store": "Walmart",
           "format": "1 unité",
           "size": 1,
-          "price": 2.0,
+          "price": 3.97,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "SAVON LIQUIDE À VAISSELLE PALMOLIVE, 591/828 ML | PALMOLIVE DISHWASHING LIQUID"
+          "title": "Détergent à vaisselle EZ-Squeeze 535 - 650 ml ou recharge Superlavage 473 ml de Dawn"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.49,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "DÉTERGENT À VAISSELLE LIQUIDE COMPLIMENTS"
         },
         {
           "store": "Maxi",
@@ -1508,13 +1500,13 @@
           "title": "NETTOYANTS HERTEL 700/1,4 L OU LIQUIDE À VAISSELLE LA PARISIENNE 740 ML | CLEANER OR DISHWASHING LIQUID"
         },
         {
-          "store": "IGA",
+          "store": "Provigo",
           "format": "1 unité",
           "size": 1,
-          "price": 2.49,
+          "price": 2.0,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "DÉTERGENT À VAISSELLE LIQUIDE COMPLIMENTS"
+          "title": "SAVON LIQUIDE À VAISSELLE PALMOLIVE, 591/828 ML | PALMOLIVE DISHWASHING LIQUID"
         },
         {
           "store": "Metro",
@@ -1661,6 +1653,15 @@
       "baseUnit": "unité",
       "offers": [
         {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.94,
+          "onSale": true,
+          "validTo": "2027-01-28T04:59:59+00:00",
+          "title": "Épinards Popeye"
+        },
+        {
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
@@ -1742,6 +1743,15 @@
           "title": "CRÈME À CAFÉ À BASE DE PLANTES SILK"
         },
         {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.98,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Boisson végétale Protéines de Silk"
+        },
+        {
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
@@ -1767,6 +1777,15 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "CRÈME À CAFÉ 10 %, 1 L OU CRÈME 5-35 %, 237/473 ML SEALTEST OU QUÉBON | COFFEE CREAM OR CREAM"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 L",
+          "size": 1000,
+          "price": 6.98,
+          "onSale": true,
+          "validTo": "2027-01-28T04:59:59+00:00",
+          "title": "Crème à café Natrel à saveur de vanille, de caramel ou de noisette"
         },
         {
           "store": "IGA",
@@ -2012,13 +2031,13 @@
           "title": "JUS D'ORANGE RÉFRIGÉRÉ IRRÉSISTIBLE | IRRÉSISTIBLE REFRIGERATED ORANGE JUICE"
         },
         {
-          "store": "Provigo",
-          "format": "2.5 L",
-          "size": 2500.0,
-          "price": 7.0,
+          "store": "Super C",
+          "format": "1 L",
+          "size": 1000,
+          "price": 5.88,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "YOGOURT GREC PC®, 650-750 G ou JUS D'ORANGE PC®, 2,5 L"
+          "title": "JUS D'ORANGE RÉFRIGÉRÉ IRRÉSISTIBLE | IRRÉSISTIBLE REFRIGERATED ORANGE"
         },
         {
           "store": "IGA",
@@ -2030,15 +2049,6 @@
           "title": "JUS D'ORANGE OU DE CANNEBERGE RÉFRIGÉRÉS SIMPLY"
         },
         {
-          "store": "Super C",
-          "format": "1 L",
-          "size": 1000,
-          "price": 5.88,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "JUS D'ORANGE RÉFRIGÉRÉ IRRÉSISTIBLE | IRRÉSISTIBLE REFRIGERATED ORANGE"
-        },
-        {
           "store": "Maxi",
           "format": "2.5 L",
           "size": 2500.0,
@@ -2046,6 +2056,15 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "JUS D'ORANGE PC | ORANGE JUICE, 2,5 L"
+        },
+        {
+          "store": "Provigo",
+          "format": "2.5 L",
+          "size": 2500.0,
+          "price": 7.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "YOGOURT GREC PC®, 650-750 G ou JUS D'ORANGE PC®, 2,5 L"
         }
       ],
       "notFound": false
@@ -2152,8 +2171,8 @@
           "size": 1,
           "price": 4.5,
           "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "TRÈS GROS RAISINS VERTS OU ROUGES SANS PÉPINS PC | PC® EXTRA LARGE GREEN OR RED SEEDLESS GRAPES"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "TRÈS GROS RAISINS VERTS OU ROUGES SANS PÉPINS PC"
         }
       ],
       "notFound": false
@@ -2164,15 +2183,6 @@
       "family": "cantaloupe",
       "baseUnit": "unité",
       "offers": [
-        {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 4.0,
-          "onSale": true,
-          "validTo": "2026-12-30T04:59:59+00:00",
-          "title": "CANTALOUPS | CANTALOUPES"
-        },
         {
           "store": "Super C",
           "format": "1 unité",
@@ -2202,6 +2212,15 @@
       "offers": [],
       "notFound": true,
       "statusMessage": "Produit introuvable (Sauve hollandaise) — vérifiez l'orthographe ou utilisez un nom plus général"
+    },
+    {
+      "key": "sauce_hollandaise",
+      "name": "Sauce hollandaise",
+      "family": "sauce_hollandaise",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Sauce hollandaise) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
