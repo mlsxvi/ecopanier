@@ -575,6 +575,15 @@
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
       "purchased": false
+    },
+    {
+      "id": "wk_1798641876153_n8esb",
+      "name": "Sauce hollandaise",
+      "normalizedKey": "sauce_hollandaise",
+      "qty": 1,
+      "source": "manual",
+      "sourceLabel": "Manuel",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -954,6 +963,12 @@
       "id": "res_1798604454910_7e6mv",
       "name": "Sauve hollandaise",
       "normalizedKey": "sauve_hollandaise",
+      "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798641876152_x73d5",
+      "name": "Sauce hollandaise",
+      "normalizedKey": "sauce_hollandaise",
       "targetUnitPrice": null
     }
   ],
@@ -1657,6 +1672,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798641865631
+    "stateUpdatedAt": 1798641876153
   }
 }
