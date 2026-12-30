@@ -1179,7 +1179,7 @@
       "id": "inv_1798060495094_rc2xy",
       "name": "Crème à café",
       "normalizedKey": "creme_a_cafe",
-      "qty": 1,
+      "qty": 0,
       "unit": "unité",
       "updatedAt": "2026-12-23T21:14:55.094Z"
     },
@@ -1674,6 +1674,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798641300803
+    "stateUpdatedAt": 1798641311675
   }
 }
