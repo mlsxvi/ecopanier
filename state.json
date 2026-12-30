@@ -475,7 +475,7 @@
       "qty": 2,
       "source": "reserve",
       "sourceLabel": "Liste produits",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798604005575_gn6l6",
@@ -1329,6 +1329,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-30T15:40:20.678Z"
+    },
+    {
+      "id": "inv_1798645500199_3pur6",
+      "name": "Œufs gros",
+      "normalizedKey": "oeufs",
+      "qty": 2,
+      "unit": "unité",
+      "updatedAt": "2026-12-30T15:45:00.199Z"
     }
   ],
   "settings": {
@@ -1799,6 +1807,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798645220678
+    "stateUpdatedAt": 1798645500199
   }
 }
