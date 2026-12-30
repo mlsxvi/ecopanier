@@ -880,6 +880,12 @@
       "name": "Jus orange",
       "normalizedKey": "jus_orange",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798604264355_m7z0w",
+      "name": "Jus pomme",
+      "normalizedKey": "jus_pomme",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1526,6 +1532,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604257655
+    "stateUpdatedAt": 1798604264356
   }
 }
