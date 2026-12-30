@@ -512,6 +512,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798604203002_jtvmp",
+      "name": "Muffin anglais",
+      "normalizedKey": "muffin_anglais",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1496,6 +1505,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604190488
+    "stateUpdatedAt": 1798604203002
   }
 }
