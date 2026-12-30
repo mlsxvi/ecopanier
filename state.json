@@ -1211,7 +1211,7 @@
   ],
   "settings": {
     "maxStores": 4,
-    "minSave": 0,
+    "minSave": 10,
     "rejectedOffers": {
       "beurre": []
     },
@@ -1675,6 +1675,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798641656871
+    "stateUpdatedAt": 1798641702588
   }
 }
