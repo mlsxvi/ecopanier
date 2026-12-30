@@ -577,15 +577,6 @@
       "purchased": false
     },
     {
-      "id": "wk_1798641876153_n8esb",
-      "name": "Sauce hollandaise",
-      "normalizedKey": "sauce_hollandaise",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1798644755884_x297s",
       "name": "Lait avoine",
       "normalizedKey": "lait_avoine",
@@ -1777,6 +1768,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798644962779
+    "stateUpdatedAt": 1798645115132
   }
 }
