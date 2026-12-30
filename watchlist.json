@@ -576,6 +576,15 @@
       "query": "Muffin anglais",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "tomate",
+      "name": "Tomate",
+      "family": "tomate",
+      "baseUnit": "unité",
+      "query": "Tomate",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
