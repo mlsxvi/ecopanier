@@ -612,6 +612,15 @@
       "query": "Kiwi",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "raisin",
+      "name": "Raisin",
+      "family": "raisin",
+      "baseUnit": "unité",
+      "query": "Raisin",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
