@@ -994,7 +994,7 @@
       "id": "inv_1798059431455_5s7sa",
       "name": "Broccoli",
       "normalizedKey": "broccoli",
-      "qty": 1,
+      "qty": 0,
       "unit": "unité",
       "updatedAt": "2026-12-23T20:57:11.455Z"
     },
@@ -1457,6 +1457,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798481210425
+    "stateUpdatedAt": 1798603992990
   }
 }
