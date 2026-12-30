@@ -621,15 +621,6 @@
       "query": "Raisin",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
-    },
-    {
-      "key": "cantaloupe",
-      "name": "Cantaloupe",
-      "family": "cantaloupe",
-      "baseUnit": "unité",
-      "query": "Cantaloupe",
-      "defaultSize": 1,
-      "defaultFormat": "1 unité"
     }
   ]
 }
