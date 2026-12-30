@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:18:08.678745+00:00",
+  "updatedAt": "2026-12-30T04:18:46.872583+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 19,
   "notFoundProducts": [
@@ -2063,6 +2063,33 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "JUS DE POMME PÉTILLANT IRRÉSISTIBLE | IRRÉSISTIBLE SPARKLING APPLE JUICE"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "kiwi",
+      "name": "Kiwi",
+      "family": "kiwi",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 0.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "FRUIT DE LA PASSION MAUVE Produit de Colombie OU KIWI VERT"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "AVOCATS, 5 UN. OU KIWIS, 600 G DÉLICES DU MARCHÉ | AVOCADOS OR KIWI"
         }
       ],
       "notFound": false
