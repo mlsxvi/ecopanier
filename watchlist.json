@@ -639,6 +639,15 @@
       "query": "Sauve hollandaise",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "sauce_hollandaise",
+      "name": "Sauce hollandaise",
+      "family": "sauce_hollandaise",
+      "baseUnit": "unité",
+      "query": "Sauce hollandaise",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
