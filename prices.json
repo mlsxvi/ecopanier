@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T15:36:30.786639+00:00",
+  "updatedAt": "2026-12-30T15:38:59.561700+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 22,
+  "notFoundCount": 23,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Œufs gros",
@@ -24,7 +24,8 @@
     "Framboise congelée",
     "Sauve hollandaise",
     "Sauce hollandaise",
-    "Lait avoine"
+    "Lait avoine",
+    "Sauce béarnaise"
   ],
   "catalog": [
     {
@@ -418,7 +419,7 @@
           "price": 3.97,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "Bacon Maple Leaf"
+          "title": "Bacon Schneiders"
         },
         {
           "store": "Super C",
@@ -2231,6 +2232,15 @@
       "offers": [],
       "notFound": true,
       "statusMessage": "Produit introuvable (Lait avoine) — vérifiez l'orthographe ou utilisez un nom plus général"
+    },
+    {
+      "key": "sauce_bearnaise",
+      "name": "Sauce béarnaise",
+      "family": "sauce_bearnaise",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Sauce béarnaise) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
