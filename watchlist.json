@@ -585,6 +585,15 @@
       "query": "Tomate",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "jus_orange",
+      "name": "Jus orange",
+      "family": "jus_orange",
+      "baseUnit": "ml",
+      "query": "Jus orange",
+      "defaultSize": 1000,
+      "defaultFormat": "1 L"
     }
   ]
 }
