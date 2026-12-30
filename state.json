@@ -566,6 +566,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798604400813_h1o2x",
+      "name": "Cantaloupe",
+      "normalizedKey": "cantaloupe",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1586,6 +1595,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604396406
+    "stateUpdatedAt": 1798604400813
   }
 }
