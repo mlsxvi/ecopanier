@@ -493,7 +493,7 @@
       "qty": 1,
       "source": "reserve",
       "sourceLabel": "Liste produits",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798604110459_e2zkf",
@@ -1121,9 +1121,9 @@
       "id": "inv_1798036713669_ylkqe",
       "name": "Steak",
       "normalizedKey": "steak",
-      "qty": 1,
+      "qty": 2,
       "unit": "unité",
-      "updatedAt": "2026-12-23T14:38:33.671Z"
+      "updatedAt": "2026-12-30T15:29:12.456Z"
     },
     {
       "id": "inv_1798036749066_tv8qe",
@@ -1714,6 +1714,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798644381477
+    "stateUpdatedAt": 1798644552456
   }
 }
