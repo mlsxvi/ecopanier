@@ -494,6 +494,15 @@
       "source": "restock",
       "sourceLabel": "Rachat inventaire",
       "purchased": false
+    },
+    {
+      "id": "wk_1798604101757_sp2an",
+      "name": "Steak",
+      "normalizedKey": "steak",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1472,6 +1481,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604059769
+    "stateUpdatedAt": 1798604101757
   }
 }
