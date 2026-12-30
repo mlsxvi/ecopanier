@@ -844,6 +844,12 @@
       "name": "Pomme de terre",
       "normalizedKey": "pomme_de_terre",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798604190487_pryj1",
+      "name": "Muffin anglais",
+      "normalizedKey": "muffin_anglais",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1490,6 +1496,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604135329
+    "stateUpdatedAt": 1798604190488
   }
 }
