@@ -558,6 +558,15 @@
       "query": "Framboise congelée",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "pomme_de_terre",
+      "name": "Pomme de terre",
+      "family": "pomme_de_terre",
+      "baseUnit": "unité",
+      "query": "Pomme de terre",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
