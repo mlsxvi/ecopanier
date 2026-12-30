@@ -916,6 +916,12 @@
       "name": "Raisin",
       "normalizedKey": "raisin",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798604334584_5v3as",
+      "name": "Cantaloupe",
+      "normalizedKey": "cantaloupe",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1562,6 +1568,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604320526
+    "stateUpdatedAt": 1798604334585
   }
 }
