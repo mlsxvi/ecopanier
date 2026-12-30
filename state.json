@@ -172,15 +172,6 @@
       "purchased": true
     },
     {
-      "id": "wk_1797828536498_0u4tq",
-      "name": "Bières",
-      "normalizedKey": "bieres",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
-      "purchased": false
-    },
-    {
       "id": "wk_1797828545798_obm3x",
       "name": "Coca cola",
       "normalizedKey": "coca_cola",
@@ -1675,6 +1666,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798641820378
+    "stateUpdatedAt": 1798641855252
   }
 }
