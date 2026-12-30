@@ -521,6 +521,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798604241616_lpdfa",
+      "name": "Tomate",
+      "normalizedKey": "tomate",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1511,6 +1520,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604236609
+    "stateUpdatedAt": 1798604241616
   }
 }
