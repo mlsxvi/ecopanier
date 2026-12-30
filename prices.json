@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:18:46.872583+00:00",
+  "updatedAt": "2026-12-30T04:19:16.724045+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 19,
   "notFoundProducts": [
@@ -2090,6 +2090,105 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "AVOCATS, 5 UN. OU KIWIS, 600 G DÉLICES DU MARCHÉ | AVOCADOS OR KIWI"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "raisin",
+      "name": "Raisin",
+      "family": "raisin",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "RAISINS NOIRS SANS PÉPINS | SEEDLESS BLACK GRAPES"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.98,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "RAISINS ROUGES OU VERTS SANS PÉPINS | SEEDLESS RED OR GREEN GRAPES"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.77,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "RAISINS VERTS SANS PÉPINS"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.44,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "RAISINS VERTS OU ROUGES SANS PÉPINS"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.98,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "Raisins verts"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.5,
+          "onSale": true,
+          "validTo": "2026-12-30T04:59:59+00:00",
+          "title": "TRÈS GROS RAISINS VERTS OU ROUGES SANS PÉPINS PC | PC® EXTRA LARGE GREEN OR RED SEEDLESS GRAPES"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "cantaloupe",
+      "name": "Cantaloupe",
+      "family": "cantaloupe",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.0,
+          "onSale": true,
+          "validTo": "2026-12-30T04:59:59+00:00",
+          "title": "CANTALOUPS | CANTALOUPES"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.97,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "cantaloup | cantaloupe"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "MELON MIEL OU CANTALOUP | CANTALOUPE OR HONEYDEW"
         }
       ],
       "notFound": false
