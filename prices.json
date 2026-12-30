@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T04:19:59.709505+00:00",
+  "updatedAt": "2026-12-30T04:21:06.515187+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 19,
+  "notFoundCount": 20,
   "notFoundProducts": [
     "Café moulu Starbucks",
     "Œufs gros",
@@ -21,7 +21,8 @@
     "Piment broyé",
     "Fraise congelée",
     "Bleuet congelé",
-    "Framboise congelée"
+    "Framboise congelée",
+    "Sauve hollandaise"
   ],
   "catalog": [
     {
@@ -2151,11 +2152,56 @@
           "size": 1,
           "price": 4.5,
           "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "TRÈS GROS RAISINS VERTS OU ROUGES SANS PÉPINS PC"
+          "validTo": "2026-12-30T04:59:59+00:00",
+          "title": "TRÈS GROS RAISINS VERTS OU ROUGES SANS PÉPINS PC | PC® EXTRA LARGE GREEN OR RED SEEDLESS GRAPES"
         }
       ],
       "notFound": false
+    },
+    {
+      "key": "cantaloupe",
+      "name": "Cantaloupe",
+      "family": "cantaloupe",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.0,
+          "onSale": true,
+          "validTo": "2026-12-30T04:59:59+00:00",
+          "title": "CANTALOUPS | CANTALOUPES"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 4.97,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "cantaloup | cantaloupe"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "MELON MIEL OU CANTALOUP | CANTALOUPE OR HONEYDEW"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "sauve_hollandaise",
+      "name": "Sauve hollandaise",
+      "family": "sauve_hollandaise",
+      "baseUnit": "unité",
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Sauve hollandaise) — vérifiez l'orthographe ou utilisez un nom plus général"
     }
   ]
 }
