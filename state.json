@@ -520,7 +520,7 @@
       "qty": 1,
       "source": "reserve",
       "sourceLabel": "Liste produits",
-      "purchased": false
+      "purchased": true
     },
     {
       "id": "wk_1798604268479_g6oni",
@@ -1236,6 +1236,14 @@
       "qty": 1,
       "unit": "unité",
       "updatedAt": "2026-12-30T15:25:10.347Z"
+    },
+    {
+      "id": "inv_1798644358453_3f2cp",
+      "name": "Tomate",
+      "normalizedKey": "tomate",
+      "qty": 1,
+      "unit": "unité",
+      "updatedAt": "2026-12-30T15:25:58.453Z"
     }
   ],
   "settings": {
@@ -1704,6 +1712,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798644310347
+    "stateUpdatedAt": 1798644358453
   }
 }
