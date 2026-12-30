@@ -567,6 +567,15 @@
       "query": "Pomme de terre",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "muffin_anglais",
+      "name": "Muffin anglais",
+      "family": "muffin_anglais",
+      "baseUnit": "unité",
+      "query": "Muffin anglais",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
