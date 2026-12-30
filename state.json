@@ -910,6 +910,12 @@
       "name": "Kiwi",
       "normalizedKey": "kiwi",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798604320525_ezjbg",
+      "name": "Raisin",
+      "normalizedKey": "raisin",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1556,6 +1562,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604311452
+    "stateUpdatedAt": 1798604320526
   }
 }
