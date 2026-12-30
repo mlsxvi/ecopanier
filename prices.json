@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:17:31.736009+00:00",
+  "updatedAt": "2026-12-30T04:18:08.678745+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 19,
   "notFoundProducts": [
@@ -873,8 +873,8 @@
           "size": 1,
           "price": 1.0,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "DENTIFRICE 50-100 ML CREST OU COLGATE OU BROSSE À DENTS MANUELLE 1 UN. ORAL-B OU COLGATE | TOOTHPASTE OR TOOTHBRUSH"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "DENTIFRICE CREST OU COLGATE, 50-100 ML OU BROSSE À DENTS MANUELLE ORAL-B OU COLGATE, 1 UN."
         },
         {
           "store": "Metro",
@@ -1982,6 +1982,87 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "LÉGUMINEUSES TOMATES, 796 ML UNICO OU TOMATES PRIMO, 796 ML | UNICO BEANS OR TOMATOES OR PRIMO TOMATOES"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "jus_orange",
+      "name": "Jus orange",
+      "family": "jus_orange",
+      "baseUnit": "ml",
+      "offers": [
+        {
+          "store": "Walmart",
+          "format": "1.5 L",
+          "size": 1500.0,
+          "price": 4.97,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "Jus d'orange Oasis 1,5 L"
+        },
+        {
+          "store": "Metro",
+          "format": "1 L",
+          "size": 1000,
+          "price": 5.88,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "JUS D'ORANGE RÉFRIGÉRÉ IRRÉSISTIBLE | IRRÉSISTIBLE REFRIGERATED ORANGE JUICE"
+        },
+        {
+          "store": "Provigo",
+          "format": "2.5 L",
+          "size": 2500.0,
+          "price": 7.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "YOGOURT GREC PC®, 650-750 G ou JUS D'ORANGE PC®, 2,5 L"
+        },
+        {
+          "store": "IGA",
+          "format": "1 L",
+          "size": 1000,
+          "price": 5.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "JUS D'ORANGE OU DE CANNEBERGE RÉFRIGÉRÉS SIMPLY"
+        },
+        {
+          "store": "Super C",
+          "format": "1 L",
+          "size": 1000,
+          "price": 5.88,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "JUS D'ORANGE RÉFRIGÉRÉ IRRÉSISTIBLE | IRRÉSISTIBLE REFRIGERATED ORANGE"
+        },
+        {
+          "store": "Maxi",
+          "format": "2.5 L",
+          "size": 2500.0,
+          "price": 6.5,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "JUS D'ORANGE PC | ORANGE JUICE, 2,5 L"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "jus_pomme",
+      "name": "Jus pomme",
+      "family": "jus_pomme",
+      "baseUnit": "ml",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "1 L",
+          "size": 1000,
+          "price": 4.99,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "JUS DE POMME PÉTILLANT IRRÉSISTIBLE | IRRÉSISTIBLE SPARKLING APPLE JUICE"
         }
       ],
       "notFound": false
