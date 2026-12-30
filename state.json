@@ -548,6 +548,15 @@
       "source": "reserve",
       "sourceLabel": "Liste produits",
       "purchased": false
+    },
+    {
+      "id": "wk_1798604341482_so929",
+      "name": "Kiwi",
+      "normalizedKey": "kiwi",
+      "qty": 1,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
+      "purchased": false
     }
   ],
   "reserve": [
@@ -1568,6 +1577,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604334585
+    "stateUpdatedAt": 1798604341482
   }
 }
