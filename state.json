@@ -874,6 +874,12 @@
       "name": "Tomate",
       "normalizedKey": "tomate",
       "targetUnitPrice": null
+    },
+    {
+      "id": "res_1798604257655_kg2nb",
+      "name": "Jus orange",
+      "normalizedKey": "jus_orange",
+      "targetUnitPrice": null
     }
   ],
   "inventory": [
@@ -1520,6 +1526,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604241616
+    "stateUpdatedAt": 1798604257655
   }
 }
