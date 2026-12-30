@@ -1215,7 +1215,7 @@
     "rejectedOffers": {
       "beurre": []
     },
-    "groupMode": "aisle",
+    "groupMode": "store",
     "customAisles": {},
     "priceHistory": {
       "lait_2": {
@@ -1675,6 +1675,6 @@
         "date": "2026-12-29"
       }
     },
-    "stateUpdatedAt": 1798641770752
+    "stateUpdatedAt": 1798641783662
   }
 }
