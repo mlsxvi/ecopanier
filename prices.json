@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:16:47.380547+00:00",
+  "updatedAt": "2026-12-30T04:17:31.736009+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 19,
   "notFoundProducts": [
@@ -873,8 +873,8 @@
           "size": 1,
           "price": 1.0,
           "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "DENTIFRICE CREST OU COLGATE, 50-100 ML OU BROSSE À DENTS MANUELLE ORAL-B OU COLGATE, 1 UN."
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "DENTIFRICE 50-100 ML CREST OU COLGATE OU BROSSE À DENTS MANUELLE 1 UN. ORAL-B OU COLGATE | TOOTHPASTE OR TOOTHBRUSH"
         },
         {
           "store": "Metro",
@@ -1919,6 +1919,69 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "BAGELS OU MUFFINS ANGLAIS COMPLIMENTS"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "tomate",
+      "name": "Tomate",
+      "family": "tomate",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "TOMATES PASTENE"
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.49,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "SAUCE TOMATE SELECTION | SELECTION TOMATO SAUCE"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.24,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "Tomates en grappe en vrac"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 0.97,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "jus de tomate Selection | Selection tomato juice"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 1.59,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "TOMATES AYLMER, 540/796 ML"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.25,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "LÉGUMINEUSES TOMATES, 796 ML UNICO OU TOMATES PRIMO, 796 ML | UNICO BEANS OR TOMATOES OR PRIMO TOMATOES"
         }
       ],
       "notFound": false
