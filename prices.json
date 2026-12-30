@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:15:25.002699+00:00",
+  "updatedAt": "2026-12-30T04:16:47.380547+00:00",
   "postalCode": "J4M2Y2",
   "notFoundCount": 19,
   "notFoundProducts": [
@@ -1892,6 +1892,33 @@
           "onSale": true,
           "validTo": "2026-12-31T04:59:59+00:00",
           "title": "Galettes de pommes de terre ou rondelles d'oignon Les fermes Cavendish"
+        }
+      ],
+      "notFound": false
+    },
+    {
+      "key": "muffin_anglais",
+      "name": "Muffin anglais",
+      "family": "muffin_anglais",
+      "baseUnit": "unité",
+      "offers": [
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 8.0,
+          "onSale": true,
+          "validTo": "2026-12-31T04:59:59+00:00",
+          "title": "MUFFINS ANGLAIS POM | POM ENGLISH MUFFINS"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BAGELS OU MUFFINS ANGLAIS COMPLIMENTS"
         }
       ],
       "notFound": false
