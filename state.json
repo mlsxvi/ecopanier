@@ -481,9 +481,9 @@
       "id": "wk_1798481210425_yc7wn",
       "name": "Œufs gros",
       "normalizedKey": "oeufs",
-      "qty": 1,
-      "source": "manual",
-      "sourceLabel": "Manuel",
+      "qty": 2,
+      "source": "reserve",
+      "sourceLabel": "Liste produits",
       "purchased": false
     },
     {
@@ -1490,6 +1490,6 @@
         "date": "2026-12-23"
       }
     },
-    "stateUpdatedAt": 1798604110459
+    "stateUpdatedAt": 1798604135329
   }
 }
