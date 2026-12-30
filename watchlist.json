@@ -630,6 +630,15 @@
       "query": "Cantaloupe",
       "defaultSize": 1,
       "defaultFormat": "1 unité"
+    },
+    {
+      "key": "sauve_hollandaise",
+      "name": "Sauve hollandaise",
+      "family": "sauve_hollandaise",
+      "baseUnit": "unité",
+      "query": "Sauve hollandaise",
+      "defaultSize": 1,
+      "defaultFormat": "1 unité"
     }
   ]
 }
