@@ -1,19 +1,23 @@
 {
-  "updatedAt": "2026-12-30T15:47:40.505828+00:00",
+  "updatedAt": "2026-12-31T19:12:46.115688+00:00",
   "postalCode": "J4M2Y2",
-  "notFoundCount": 23,
+  "notFoundCount": 27,
   "notFoundProducts": [
+    "Lait 2%",
     "Café moulu Starbucks",
+    "Pâtes alimentaires",
     "Œufs gros",
     "Papier toilette",
     "aliment test",
     "test2",
     "Testtt",
+    "Fromage raclette",
     "Noix Hachés",
     "Spaghettini",
     "Thé vert",
     "Piment Cayenne broyé",
     "Fromage cottage",
+    "Haut de cuisse",
     "Saumon atlantique conserve",
     "Capsule fraîcheur",
     "Pain croûter",
@@ -33,27 +37,9 @@
       "name": "Lait 2%",
       "family": "lait",
       "baseUnit": "ml",
-      "offers": [
-        {
-          "store": "Maxi",
-          "format": "2 L",
-          "size": 2000.0,
-          "price": 4.77,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "LAIT PUR FILTRE 2 L OU SANS LACTOSE 1,5 L LACTANTIA | MILK"
-        },
-        {
-          "store": "IGA",
-          "format": "4 L",
-          "size": 4000,
-          "price": 5.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "ÉCORCES DE CHOCOLAT AU LAIT PANACHE"
-        }
-      ],
-      "notFound": false
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (lait 2%) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "beurre",
@@ -61,15 +47,6 @@
       "family": "beurre",
       "baseUnit": "g",
       "offers": [
-        {
-          "store": "Walmart",
-          "format": "396 g",
-          "size": 396.0,
-          "price": 4.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Rehausseur de café 946 ml ou mousse froide 369 – 396 g International Delight ou beurre salé ou non salé Great Value 454 g"
-        },
         {
           "store": "Maxi",
           "format": "454 g",
@@ -123,18 +100,9 @@
       "name": "Pâtes alimentaires",
       "family": "pates",
       "baseUnit": "g",
-      "offers": [
-        {
-          "store": "Maxi",
-          "format": "900 g",
-          "size": 900.0,
-          "price": 2.0,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "PÂTES SANS NOM® 900 G OU SAUCE PRIMO, 680 ML | PASTA OR SAUCE"
-        }
-      ],
-      "notFound": false
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (pâtes 900g) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "oeufs",
@@ -188,15 +156,6 @@
       "baseUnit": "g",
       "offers": [
         {
-          "store": "Walmart",
-          "format": "340 g",
-          "size": 340.0,
-          "price": 1.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Pain de viande Holiday 340 g ou flocons s D de poulet Maple Leaf 156 g"
-        },
-        {
           "store": "Metro",
           "format": "500 g",
           "size": 500,
@@ -218,10 +177,19 @@
           "store": "IGA",
           "format": "500 g",
           "size": 500,
-          "price": 6.49,
+          "price": 8.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "POULET CRAPAUDINE FRAIS RICARDO"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "LA CAGE FROZEN CHICKEN & PILONS AILES, BOUCHES, CROQUETTES, PATTES DE POULET PANÉS OU FRANKS"
+        },
+        {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 5.66,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Ailes de poulet frais fendues Olymel"
         },
         {
           "store": "Maxi",
@@ -251,13 +219,22 @@
       "baseUnit": "g",
       "offers": [
         {
+          "store": "Metro",
+          "format": "500 g",
+          "size": 500,
+          "price": 7.49,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "SAUCE POUR PÂTES DÉLICES D'AUTREFOIS | DÉLICES D'AUTREFOIS PASTA SAUCE"
+        },
+        {
           "store": "Super C",
           "format": "500 g",
           "size": 500,
-          "price": 1.49,
+          "price": 2.97,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "courge poivrée, buttercup, spaghetti ou musquée (butternut) | squashes"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "SAUCE POUR PÂTES CLASSICO | CLASSICO PASTA SAUCE"
         },
         {
           "store": "Walmart",
@@ -267,15 +244,6 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "Classico pasta sauce"
-        },
-        {
-          "store": "Metro",
-          "format": "500 g",
-          "size": 500,
-          "price": 7.49,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "SAUCE POUR PÂTES DÉLICES D'AUTREFOIS | DÉLICES D'AUTREFOIS PASTA SAUCE"
         }
       ],
       "notFound": false
@@ -290,28 +258,10 @@
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
-          "price": 2.19,
+          "price": 5.49,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "CRETONS"
-        },
-        {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 5.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "cretons Gaspésien | Gaspésien cretons"
-        },
-        {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 7.55,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "CRETON EN EMBALLAGE DOUBLE PAYSAN | CRETONS DUO PACK 300/550 G"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "CRETONS GASPÉSIEN"
         },
         {
           "store": "IGA",
@@ -321,6 +271,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "CRETONS GASPÉSIEN"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 7.55,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "CRETON EN EMBALLAGE DOUBLE PAYSAN | CRETONS DUO PACK, 300/550 G"
         }
       ],
       "notFound": false
@@ -331,24 +290,6 @@
       "family": "jambon",
       "baseUnit": "g",
       "offers": [
-        {
-          "store": "IGA",
-          "format": "500 g",
-          "size": 500,
-          "price": 4.99,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "JAMBON FUMÉ DÉSOSSÉ LAFLEUR"
-        },
-        {
-          "store": "Walmart",
-          "format": "800 g",
-          "size": 800.0,
-          "price": 8.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Mère Michel dinner ham 800 g or Maple Leaf or Schneiders ham 600 - 700 g"
-        },
         {
           "store": "Super C",
           "format": "500 g",
@@ -368,6 +309,15 @@
           "title": "JAMBON BLANC CUIT TRANCHÉ"
         },
         {
+          "store": "IGA",
+          "format": "500 g",
+          "size": 500,
+          "price": 4.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "JAMBON FUMÉ DÉSOSSÉ LAFLEUR"
+        },
+        {
           "store": "Provigo",
           "format": "100 g",
           "size": 100.0,
@@ -375,15 +325,6 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "JAMBONS CONCOCTÉ PAR NOS CHEFS™ | FROM OUR CHEFS HAMS"
-        },
-        {
-          "store": "Maxi",
-          "format": "700 g",
-          "size": 700.0,
-          "price": 6.79,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "JAMBON STYLE TOUPIE ROYAL | TOUPIE-STYLE HAM, 700 G"
         }
       ],
       "notFound": false
@@ -398,19 +339,19 @@
           "store": "Metro",
           "format": "500 g",
           "size": 500,
-          "price": 3.99,
+          "price": 6.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "BACON SELECTION"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "MAPLE LEAF BACON"
         },
         {
           "store": "IGA",
           "format": "500 g",
           "size": 500,
-          "price": 4.0,
+          "price": 7.49,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "BACON VALEUR PLUS"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BACON PRÉCUIT LAFLEUR"
         },
         {
           "store": "Walmart",
@@ -447,27 +388,9 @@
       "name": "Fromage raclette",
       "family": "fromage_raclette",
       "baseUnit": "g",
-      "offers": [
-        {
-          "store": "Super C",
-          "format": "500 g",
-          "size": 500,
-          "price": 10.0,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "duo de fromages à raclette Irrésistible | Irrésistible raclette cheese duo"
-        },
-        {
-          "store": "IGA",
-          "format": "500 g",
-          "size": 500,
-          "price": 11.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "FROMAGE RACLETTE DE COMPTON OU ALFRED FROMAGERIE LA STATION"
-        }
-      ],
-      "notFound": false
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Fromage raclette) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "brie",
@@ -475,33 +398,6 @@
       "family": "brie",
       "baseUnit": "unité",
       "offers": [
-        {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 4.98,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Brie double crème Mon marché fraîcheur ou fromage Boursin"
-        },
-        {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 8.44,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "FROMAGE CHAMPFLEURY, BRIE OU CAMEMBERT ALEXIS DE PORTNEUF OU CHEDDAR PERRON | CHEESE, 170-300 g"
-        },
-        {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 7.0,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "FROMAGE BRIE DOUBLE CRÈME OU CAMEMBERT PC, 165-200 G"
-        },
         {
           "store": "IGA",
           "format": "1 unité",
@@ -519,6 +415,24 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "IRRÉSISTIBLE ARTISAN BRIE CHEESE"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 7.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "FROMAGE BRIE DOUBLE CRÈME OU CAMEMBERT PC, 165-200 G"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 8.44,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "FROMAGE CHAMPFLEURY, BRIE OU CAMEMBERT ALEXIS DE PORTNEUF OU CHEDDAR PERRON | CHEESE, 170-300 g"
         }
       ],
       "notFound": false
@@ -538,15 +452,6 @@
       "family": "nutella",
       "baseUnit": "unité",
       "offers": [
-        {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 6.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Tartinade aux noisettes Nutella avec lait écrémé et cacao"
-        },
         {
           "store": "Metro",
           "format": "1 unité",
@@ -638,13 +543,22 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "IGA",
+          "store": "Metro",
           "format": "1 unité",
           "size": 1,
-          "price": 5.49,
+          "price": 3.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "BIÈRE LE TROU DU DIABLE"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BIÈRE LAGABIÈRE, BORÉALE | BEER"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 12.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BIÈRE SANS ALCOOL CERO CORONA,6X330 ML | CORONA CERO ALCOHOL-FREE BEER"
         },
         {
           "store": "Maxi",
@@ -665,22 +579,13 @@
           "title": "BIÈRE DÉSALCOOLISÉE SELECTION | SELECTION DE-ALCOHOLIZED BEER"
         },
         {
-          "store": "Metro",
+          "store": "IGA",
           "format": "1 unité",
           "size": 1,
-          "price": 3.99,
+          "price": 22.99,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "BIÈRE LAGABIÈRE, BORÉALE | BEER"
-        },
-        {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 12.99,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "BIÈRE SANS ALCOOL CERO CORONA,6X330 ML | CORONA CERO ALCOHOL-FREE BEER"
+          "title": "BIÈRE STELLA ARTOIS"
         }
       ],
       "notFound": false
@@ -692,24 +597,6 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "BOISSONS GAZEUSES PEPSI OU COCA-COLA, 6X710 ML."
-        },
-        {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.98,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Boisson gazeuse Coca-Cola"
-        },
-        {
           "store": "Super C",
           "format": "1 unité",
           "size": 1,
@@ -719,13 +606,13 @@
           "title": "boisson gazeuse Pepsi, Coke"
         },
         {
-          "store": "IGA",
+          "store": "Walmart",
           "format": "1 unité",
           "size": 1,
-          "price": 6.97,
+          "price": 3.98,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "COCA-COLA"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Boisson gazeuse Coca-Cola"
         },
         {
           "store": "Provigo",
@@ -735,6 +622,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "BOISSONS GAZEUSES COCA-COLA, CANADA DRY OU PEPSI, 2 L"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 14.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BOISSONS GAZEUSES PEPSI OU COCA-COLA, 24X355 ML"
         }
       ],
       "notFound": false
@@ -758,19 +654,10 @@
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
-          "price": 11.49,
+          "price": 11.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "VIN BLANC OU ROUGE PASSION PINOT"
-        },
-        {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 10.0,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "VIN OU BOISSON AU VIN NICOLAS LALOUX ROUGE BLANC OU ROSÉ EN MAGASIN 1 L"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "VIN BLANC OU ROUGE"
         },
         {
           "store": "Metro",
@@ -794,19 +681,10 @@
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
-          "price": 11.49,
+          "price": 11.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "VIN BLANC OU ROUGE PASSION PINOT"
-        },
-        {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 10.0,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "VIN OU BOISSON AU VIN NICOLAS LALOUX ROUGE BLANC OU ROSÉ EN MAGASIN 1 L"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "VIN BLANC OU ROUGE"
         },
         {
           "store": "Metro",
@@ -826,15 +704,6 @@
       "family": "papier_essuie_tout",
       "baseUnit": "rouleau",
       "offers": [
-        {
-          "store": "Maxi",
-          "format": "15 rouleaus",
-          "size": 15,
-          "price": 8.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "PAPIER HYGIÉNIQUE CASHMERE 15=30 ROULEAUX OU ESSUIE-TOUT SPONGE TOWELS ULTRA, 3=6 ROULEAUX | BATHROOM TISSUE OR PAPER TOWELS"
-        },
         {
           "store": "Provigo",
           "format": "12 rouleaus",
@@ -859,8 +728,8 @@
           "size": 1,
           "price": 1.0,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "DENTIFRICE 50-100 ML CREST OU COLGATE OU BROSSE À DENTS MANUELLE 1 UN. ORAL-B OU COLGATE | TOOTHPASTE OR TOOTHBRUSH"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "DENTIFRICE CREST OU COLGATE, 50-100 ML OU BROSSE À DENTS MANUELLE ORAL-B OU COLGATE, 1 UN."
         },
         {
           "store": "Walmart",
@@ -870,15 +739,6 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "Dentifrice Crest protection anticarie 100 ml"
-        },
-        {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 6.49,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "DENTIFRICE COLGATE"
         }
       ],
       "notFound": false
@@ -899,15 +759,6 @@
           "title": "PAPIERS MOUCHOIRS SCOTTIES | SCOTTIES FACIAL TISSUES"
         },
         {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 6.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "MOUCHOIRS DE PAPIER SCOTTIES"
-        },
-        {
           "store": "Maxi",
           "format": "1 unité",
           "size": 1,
@@ -915,6 +766,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "PAPIER HYGIÉNIQUE 8=16 ROULEAUX OU MOUCHOIRS 6X72/100 FEUILLES ROYALE | BATHROOM OR FACIAL TISSUE"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 11.97,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "MOUCHOIRS DE PAPIER SCOTTIES"
         },
         {
           "store": "Provigo",
@@ -953,15 +813,6 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Provigo",
-          "format": "1 unité",
-          "size": 1,
-          "price": 7.0,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "FROMAGE BRIE DOUBLE CRÈME OU CAMEMBERT PC, 165-200 G"
-        },
-        {
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
@@ -969,6 +820,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "FROMAGE BRIE DOUBLE CRÈME, BRIE TRIPLE CRÈME, CAMEMBERT OU FROMAGE STYLE HALLOUMI COMPLIMENTS"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 7.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "FROMAGE BRIE DOUBLE CRÈME OU CAMEMBERT PC, 165-200 G"
         },
         {
           "store": "Maxi",
@@ -992,19 +852,10 @@
           "store": "Metro",
           "format": "500 g",
           "size": 500,
-          "price": 5.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "BOEUF HACHÉ EXTRA-MAIGRE | EXTRA LEAN GROUND BEEF, ECONOMIC PACK"
-        },
-        {
-          "store": "Walmart",
-          "format": "500 g",
-          "size": 500,
-          "price": 6.34,
+          "price": 6.99,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "Emb. économique de bœuf haché mi-maigre Mon marché fraîcheur"
+          "title": "CUBES DE BOEUF BOURGUIGNON | BOURGUIGNON BEEF CUBES"
         },
         {
           "store": "Super C",
@@ -1014,15 +865,6 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "RÔTI DE BAS DE PALETTE DÉSOSSÉ COUPE EUROPÉENNE, POT-AU-FEU OU CUBES DE BOEUF À RAGOÛT | BONELESS BOTTOM BLADE ROAST, EUROPEAN CUT OR STEWING BEEF CUBES"
-        },
-        {
-          "store": "Maxi",
-          "format": "450 g",
-          "size": 450.0,
-          "price": 4.5,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "BŒUF HACHE MAIGRE, 450 G"
         },
         {
           "store": "IGA",
@@ -1035,12 +877,30 @@
         },
         {
           "store": "Provigo",
-          "format": "500 g",
-          "size": 500,
-          "price": 13.0,
+          "format": "340 g",
+          "size": 340.0,
+          "price": 7.0,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "RÔTI D'INTÉRIEUR DE RONDE DE BŒUF | BEEF INSIDE ROUND OVEN ROAST"
+          "title": "HACHÉ-VÉGÉ DE BŒUF À BASE DE PLANTES IMPOSSIBLE, 340 G | IMPOSSIBLE PLANT-BASED GROUND BEEF"
+        },
+        {
+          "store": "Maxi",
+          "format": "450 g",
+          "size": 450.0,
+          "price": 7.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "LEAN GROUND BEEF & PORK, 450 G"
+        },
+        {
+          "store": "Walmart",
+          "format": "500 g",
+          "size": 500,
+          "price": 6.34,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Emb. économique de bœuf haché mi-maigre Mon marché fraîcheur"
         }
       ],
       "notFound": false
@@ -1050,18 +910,9 @@
       "name": "Haut de cuisse",
       "family": "haut_de_cuisse",
       "baseUnit": "unité",
-      "offers": [
-        {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 13.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "HAUTS DE CUISSE DE POULET DÉSOSSÉS PANÉS SURGELÉS PINTY'S"
-        }
-      ],
-      "notFound": false
+      "offers": [],
+      "notFound": true,
+      "statusMessage": "Produit introuvable (Haut de cuisse) — vérifiez l'orthographe ou utilisez un nom plus général"
     },
     {
       "key": "broccoli",
@@ -1079,15 +930,6 @@
           "title": "BROCOLI | BROCCOLI"
         },
         {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.77,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "ANIS-FENOUIL ANDY BOY OU COURONNE DE BROCOLI | ANDY BOY ANISE (FENEL) OR BROCCOLI CROWN"
-        },
-        {
           "store": "Provigo",
           "format": "1 unité",
           "size": 1,
@@ -1095,6 +937,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "COURRONNES DE BROCOLI | BROCCOLI CROWNS"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.79,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "COURONNE DE BROCOLI | BROCCOLI CROWN"
         }
       ],
       "notFound": false
@@ -1109,10 +960,10 @@
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
-          "price": 2.99,
+          "price": 4.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "CAROTTES COUPÉES PELÉES, CHOU-FLEUR | PEELED BABY-CUT CARROTS OR CAULIFLOWER"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "CHOU-FLEUR"
         },
         {
           "store": "Walmart",
@@ -1120,26 +971,8 @@
           "size": 1,
           "price": 3.97,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Fleurons de brocoli ou de brocoli et de chou-fleur Mon marché fraîcheur"
-        },
-        {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "chou-fleur | cauliflower"
-        },
-        {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 5.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "CHOU-FLEUR | CAULIFLOWER"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "Sac de fleurons de brocoli ou de brocoli et chou-fleur Mon marché fraîcheur"
         }
       ],
       "notFound": false
@@ -1187,15 +1020,6 @@
           "title": "SAVON LIQUIDE À VAISSELLE PALMOLIVE, 591/828 ML | PALMOLIVE DISHWASHING LIQUID"
         },
         {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.49,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "DÉTERGENT À VAISSELLE LIQUIDE COMPLIMENTS"
-        },
-        {
           "store": "Maxi",
           "format": "1 unité",
           "size": 1,
@@ -1203,6 +1027,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "NETTOYANTS HERTEL 700/1,4 L OU LIQUIDE À VAISSELLE LA PARISIENNE 740 ML | CLEANER OR DISHWASHING LIQUID"
+        },
+        {
+          "store": "IGA",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.49,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "DÉTERGENT À VAISSELLE LIQUIDE COMPLIMENTS"
         }
       ],
       "notFound": false
@@ -1232,15 +1065,6 @@
           "title": "FILETS DE PORC FRAIS"
         },
         {
-          "store": "Super C",
-          "format": "500 g",
-          "size": 500,
-          "price": 3.77,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "filets de porc frais | fresh pork tenderloins"
-        },
-        {
           "store": "Provigo",
           "format": "500 g",
           "size": 500,
@@ -1259,13 +1083,13 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Maxi",
+          "store": "IGA",
           "format": "1 unité",
           "size": 1,
-          "price": 6.0,
+          "price": 9.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "NOIX MÉLANGÉES OU DE GRENOBLE PC | MIXED NUTS OR WALNUTS IN THE SHELL 454 G"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "AMANDES OU NOIX DE GRENOBLE COMPLIMENTS"
         },
         {
           "store": "Super C",
@@ -1275,15 +1099,6 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "noix de Grenoble moitiés et morceaux Irresistible"
-        },
-        {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 9.99,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "AMANDES OU NOIX DE GRENOBLE COMPLIMENTS"
         }
       ],
       "notFound": false
@@ -1304,31 +1119,22 @@
           "title": "BOISSON AUX AMANDES COMPLIMENTS"
         },
         {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 4.49,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "BOISSON AUX AMANDES RÉFRIGÉRÉE SILK | SILK REFRIGERATED ALMOND DRINK"
-        },
-        {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 6.49,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "AMANDES OU FRUITS ENROBÉS DE CHOCOLAT IRRÉSISTIBLE | CHOCOLATE COVERED ALMONDS OR FRUITS"
-        },
-        {
           "store": "Walmart",
           "format": "1 unité",
           "size": 1,
-          "price": 3.98,
+          "price": 4.97,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Boisson aux amandes Simple Sip originale"
+          "validTo": "2027-01-28T04:59:59+00:00",
+          "title": "Granola Kashi aux bleuets et aux amandes avec prébiotiques, probiotiques et fibres"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 9.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "amandes entières Mieux-être"
         },
         {
           "store": "Maxi",
@@ -1367,13 +1173,13 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "IGA",
+          "store": "Metro",
           "format": "1 unité",
           "size": 1,
-          "price": 3.99,
+          "price": 2.33,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "THÉ GLACÉ FUZE"
+          "title": "CHRISTIE OREO THE ORIGINAL, TRISCUIT ORIGINAUX, CRISPERS"
         },
         {
           "store": "Maxi",
@@ -1385,22 +1191,13 @@
           "title": "JUS OASIS OU DEL MONTE OU THÉ GLACÉ ARIZONA, 960 ML"
         },
         {
-          "store": "Super C",
+          "store": "IGA",
           "format": "1 unité",
           "size": 1,
-          "price": 3.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "FILETS DE POISSON PANÉS PRISE DU JOUR | CATCH OF THE DAY BREADED FISH FILLETS"
-        },
-        {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.33,
+          "price": 3.99,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "CHRISTIE OREO THE ORIGINAL, TRISCUIT ORIGINAUX, CRISPERS"
+          "title": "THÉ GLACÉ FUZE"
         },
         {
           "store": "Provigo",
@@ -1410,6 +1207,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "TOMATES DE SERRE SUR VIGNE | GREENHOUSE TOMATOES ON THE VINE"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "FROMAGE LA VACHE QUI RIT | THE LAUGHING COW CHEESE"
         },
         {
           "store": "Walmart",
@@ -1430,24 +1236,6 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.47,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "TISANES TWININGS | TWININGS HERBAL TEA"
-        },
-        {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 4.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "TISANES TWININGS | TWININGS HERBAL TEA"
-        },
-        {
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
@@ -1466,22 +1254,31 @@
       "baseUnit": "unité",
       "offers": [
         {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 13.99,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "DÉTERGENT POUR LA LESSIVE TIDE | TIDE LAUNDRY DETERGENT"
+        },
+        {
           "store": "Super C",
           "format": "1 unité",
           "size": 1,
-          "price": 13.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "détergent pour la lessive Gain | Gain laundry detergent"
-        },
-        {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.97,
+          "price": 19.99,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "Détergent à vaisselle EZ-Squeeze 535 - 650 ml ou recharge Superlavage 473 ml de Dawn"
+          "title": "51-80 cm³ détergent à lessive Tide, 345-3,9 L Tide Pods 45-76 po, Gain Flings 45-76 po, rehausseur de parfum Downy 835 g"
+        },
+        {
+          "store": "Provigo",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "SAVON LIQUIDE À VAISSELLE PALMOLIVE, 591/828 ML | PALMOLIVE DISHWASHING LIQUID"
         },
         {
           "store": "IGA",
@@ -1502,22 +1299,13 @@
           "title": "NETTOYANTS HERTEL 700/1,4 L OU LIQUIDE À VAISSELLE LA PARISIENNE 740 ML | CLEANER OR DISHWASHING LIQUID"
         },
         {
-          "store": "Provigo",
+          "store": "Walmart",
           "format": "1 unité",
           "size": 1,
-          "price": 2.0,
+          "price": 3.97,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "SAVON LIQUIDE À VAISSELLE PALMOLIVE, 591/828 ML | PALMOLIVE DISHWASHING LIQUID"
-        },
-        {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 13.99,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "DÉTERGENT POUR LA LESSIVE TIDE | TIDE LAUNDRY DETERGENT"
+          "title": "Détergent à vaisselle recharge Superlavage 473 ml de Dawn"
         }
       ],
       "notFound": false
@@ -1528,15 +1316,6 @@
       "family": "steak_b_uf",
       "baseUnit": "unité",
       "offers": [
-        {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 16.88,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "bifteck ou rôti de filet mignon | beef tenderloin steak or roast"
-        },
         {
           "store": "Maxi",
           "format": "1 unité",
@@ -1565,22 +1344,13 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "IGA",
+          "store": "Maxi",
           "format": "1 unité",
           "size": 1,
-          "price": 14.99,
+          "price": 11.88,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "ÉMINCÉ DE STEAK OU VIANDE FUMÉE TRANCHÉE LESTERS"
-        },
-        {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 16.88,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "bifteck ou rôti de filet mignon | beef tenderloin steak or roast"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BAVETTE DE BŒUF, FRAÎCHE, EMBALLAGE SOUS-VIDE | BEEF FLAP STEAK, FRESH, CRYOVAC PACKAGE, 275 G"
         },
         {
           "store": "Provigo",
@@ -1590,15 +1360,6 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "BIFTECK OU RÔTI DE CÔTE DÉSOSSÉ | BONELESS RIB STEAK OR ROAST"
-        },
-        {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 11.88,
-          "onSale": true,
-          "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "BAVETTE DE BŒUF, FRAÎCHE, EMBALLAGE SOUS-VIDE | BEEF FLAP STEAK, FRESH, CRYOVAC PACKAGE, 275 G"
         }
       ],
       "notFound": false
@@ -1622,19 +1383,10 @@
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
-          "price": 5.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "TOMATES CERISES, CERISES COLORÉES OU COCKTAILS SAVOURA"
-        },
-        {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 5.0,
+          "price": 9.99,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "TOMATES CERISES CHERTO | CHERRY TOMATOES, 340 G"
+          "title": "TOMATES RAISINS, CERISES OU MÉLANGÉES | GRAPE, CHERRY OR MEDLEY TOMATOES"
         },
         {
           "store": "Super C",
@@ -1644,6 +1396,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "TOMATES CERISE OU COCKTAIL SAVOURA | SAVOURA CHERRY OR COCKTAIL TOMATOES"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 5.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "TOMATES CERISES CHERTO | CHERRY TOMATOES, 340 G"
         }
       ],
       "notFound": false
@@ -1654,15 +1415,6 @@
       "family": "epinards",
       "baseUnit": "unité",
       "offers": [
-        {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.94,
-          "onSale": true,
-          "validTo": "2027-01-28T04:59:59+00:00",
-          "title": "Épinards Popeye"
-        },
         {
           "store": "IGA",
           "format": "1 unité",
@@ -1680,6 +1432,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "jeunes épinards Attitude, laitue croquante Good Leaf"
+        },
+        {
+          "store": "Walmart",
+          "format": "1 unité",
+          "size": 1,
+          "price": 2.94,
+          "onSale": true,
+          "validTo": "2027-01-28T04:59:59+00:00",
+          "title": "Épinards Popeye"
         },
         {
           "store": "Provigo",
@@ -1727,22 +1488,13 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.79,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "COLORANT À CAFÉ SILK | SILK COFFEE WHITENER"
-        },
-        {
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
-          "price": 3.33,
+          "price": 3.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "CRÈME À CAFÉ À BASE DE PLANTES SILK"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "BOISSON À BASE DE PLANTES SILK"
         },
         {
           "store": "Walmart",
@@ -1775,10 +1527,10 @@
           "store": "Maxi",
           "format": "1 L",
           "size": 1000.0,
-          "price": 3.44,
+          "price": 4.25,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "CRÈME À CAFÉ 10 %, 1 L OU CRÈME 5-35 %, 237/473 ML SEALTEST OU QUÉBON | COFFEE CREAM OR CREAM"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "CRÈME À CAFÉ 10% SANS NOM® | COFFEE CREAM, 1 L"
         },
         {
           "store": "Walmart",
@@ -1788,15 +1540,6 @@
           "onSale": true,
           "validTo": "2027-01-28T04:59:59+00:00",
           "title": "Crème à café Natrel à saveur de vanille, de caramel ou de noisette"
-        },
-        {
-          "store": "IGA",
-          "format": "1 L",
-          "size": 1000,
-          "price": 3.33,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "CRÈME À CAFÉ À BASE DE PLANTES SILK"
         }
       ],
       "notFound": false
@@ -1862,22 +1605,13 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.99,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "POMMES DE TERRE ROUGES, JAUNES OU RUSSET DÉLICES DU MARCHÉ MC, SAC DE 10 LB"
-        },
-        {
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
           "price": 4.98,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "POMMES DE TERRE | POTATOES"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "POMMES DE TERRE"
         },
         {
           "store": "IGA",
@@ -1889,15 +1623,6 @@
           "title": "POMMES DE TERRE GRELOTS ROUGES"
         },
         {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "pommes de terre frites Cavendish |Cavendish Potatoes"
-        },
-        {
           "store": "Provigo",
           "format": "1 unité",
           "size": 1,
@@ -1905,15 +1630,6 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "MINI-POMMES DE TERRE ASSORTIES, ROUSSES OU DORÉES PC LITTLE GEMS, 680 g | PC® LITTLE GEMS™ MINI MIXED,, RED OR YELLOW POTATOES"
-        },
-        {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 8.96,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Galettes de pommes de terre ou rondelles d'oignon Les fermes Cavendish"
         }
       ],
       "notFound": false
@@ -1925,15 +1641,6 @@
       "baseUnit": "unité",
       "offers": [
         {
-          "store": "Metro",
-          "format": "1 unité",
-          "size": 1,
-          "price": 8.0,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "MUFFINS ANGLAIS POM | POM ENGLISH MUFFINS"
-        },
-        {
           "store": "IGA",
           "format": "1 unité",
           "size": 1,
@@ -1941,6 +1648,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "BAGELS OU MUFFINS ANGLAIS COMPLIMENTS"
+        },
+        {
+          "store": "Metro",
+          "format": "1 unité",
+          "size": 1,
+          "price": 8.0,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "MUFFINS ANGLAIS POM"
         }
       ],
       "notFound": false
@@ -1964,28 +1680,10 @@
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
-          "price": 2.49,
+          "price": 3.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "SAUCE TOMATE SELECTION | SELECTION TOMATO SAUCE"
-        },
-        {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.24,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Tomates en grappe en vrac"
-        },
-        {
-          "store": "Super C",
-          "format": "1 unité",
-          "size": 1,
-          "price": 0.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "jus de tomate Selection | Selection tomato juice"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "TOMATES ROUGES EN GRAPPE | STEMMED RED TOMATOES"
         },
         {
           "store": "Maxi",
@@ -2004,6 +1702,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "LÉGUMINEUSES TOMATES, 796 ML UNICO OU TOMATES PRIMO, 796 ML | UNICO BEANS OR TOMATOES OR PRIMO TOMATOES"
+        },
+        {
+          "store": "Super C",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.49,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "tomates rouges en grappe"
         }
       ],
       "notFound": false
@@ -2015,31 +1722,13 @@
       "baseUnit": "ml",
       "offers": [
         {
-          "store": "Walmart",
-          "format": "1.5 L",
-          "size": 1500.0,
-          "price": 4.97,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Jus d'orange Oasis 1,5 L"
-        },
-        {
-          "store": "Metro",
-          "format": "1 L",
-          "size": 1000,
-          "price": 5.88,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "JUS D'ORANGE RÉFRIGÉRÉ IRRÉSISTIBLE | IRRÉSISTIBLE REFRIGERATED ORANGE JUICE"
-        },
-        {
-          "store": "Super C",
-          "format": "1 L",
-          "size": 1000,
-          "price": 5.88,
+          "store": "Provigo",
+          "format": "2.5 L",
+          "size": 2500.0,
+          "price": 7.0,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "JUS D'ORANGE RÉFRIGÉRÉ IRRÉSISTIBLE | IRRÉSISTIBLE REFRIGERATED ORANGE"
+          "title": "YOGOURT GREC PC®, 650-750 G ou JUS D'ORANGE PC®, 2,5 L"
         },
         {
           "store": "IGA",
@@ -2051,22 +1740,22 @@
           "title": "JUS D'ORANGE OU DE CANNEBERGE RÉFRIGÉRÉS SIMPLY"
         },
         {
-          "store": "Maxi",
-          "format": "2.5 L",
-          "size": 2500.0,
-          "price": 6.5,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "JUS D'ORANGE PC | ORANGE JUICE, 2,5 L"
-        },
-        {
-          "store": "Provigo",
-          "format": "2.5 L",
-          "size": 2500.0,
-          "price": 7.0,
+          "store": "Metro",
+          "format": "1 L",
+          "size": 1000,
+          "price": 5.99,
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
-          "title": "YOGOURT GREC PC®, 650-750 G ou JUS D'ORANGE PC®, 2,5 L"
+          "title": "JUS D'ORANGE REFROIDI SÉLECTION"
+        },
+        {
+          "store": "Super C",
+          "format": "1 L",
+          "size": 1000,
+          "price": 5.88,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "JUS D'ORANGE RÉFRIGÉRÉ IRRÉSISTIBLE | IRRÉSISTIBLE REFRIGERATED ORANGE"
         }
       ],
       "notFound": false
@@ -2083,7 +1772,7 @@
           "size": 1000,
           "price": 4.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
+          "validTo": "2027-01-07T04:59:59+00:00",
           "title": "JUS DE POMME PÉTILLANT IRRÉSISTIBLE | IRRÉSISTIBLE SPARKLING APPLE JUICE"
         }
       ],
@@ -2126,46 +1815,19 @@
           "store": "Metro",
           "format": "1 unité",
           "size": 1,
-          "price": 3.99,
+          "price": 5.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "RAISINS NOIRS SANS PÉPINS | SEEDLESS BLACK GRAPES"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "RAISINS COTTON CANDY VERTS SANS PÉPINS | SEEDLESS GREEN COTTON CANDY GRAPES"
         },
         {
           "store": "Super C",
           "format": "1 unité",
           "size": 1,
-          "price": 1.98,
+          "price": 3.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
+          "validTo": "2027-01-07T04:59:59+00:00",
           "title": "RAISINS ROUGES OU VERTS SANS PÉPINS | SEEDLESS RED OR GREEN GRAPES"
-        },
-        {
-          "store": "IGA",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.77,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "RAISINS VERTS SANS PÉPINS"
-        },
-        {
-          "store": "Maxi",
-          "format": "1 unité",
-          "size": 1,
-          "price": 2.44,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "RAISINS VERTS OU ROUGES SANS PÉPINS"
-        },
-        {
-          "store": "Walmart",
-          "format": "1 unité",
-          "size": 1,
-          "price": 3.98,
-          "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "Raisins verts"
         },
         {
           "store": "Provigo",
@@ -2175,6 +1837,15 @@
           "onSale": true,
           "validTo": "2027-01-07T04:59:59+00:00",
           "title": "TRÈS GROS RAISINS VERTS OU ROUGES SANS PÉPINS PC"
+        },
+        {
+          "store": "Maxi",
+          "format": "1 unité",
+          "size": 1,
+          "price": 3.88,
+          "onSale": true,
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "RAISINS VERTS OU ROUGES SANS PEPINS | GREEN OR RED SEEDLESS GRAPES"
         }
       ],
       "notFound": false
@@ -2189,10 +1860,10 @@
           "store": "Super C",
           "format": "1 unité",
           "size": 1,
-          "price": 4.97,
+          "price": 4.99,
           "onSale": true,
-          "validTo": "2026-12-31T04:59:59+00:00",
-          "title": "cantaloup | cantaloupe"
+          "validTo": "2027-01-07T04:59:59+00:00",
+          "title": "CANTALOUP O MELON MIEL | CANTALOUPE OR HONEYDEW"
         },
         {
           "store": "Maxi",
